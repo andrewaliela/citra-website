@@ -7,3 +7,31 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project role
+
+This repository is the Raven OS showcase at `citra.andrewaliela.com`. Its public surface is carried over from the source website's welcome page. It is a static site: there is no application backend, database, authentication or client-side application. Keep it that way unless the owner explicitly changes the scope.
+
+## Working rules
+
+- Treat `lib/dictionaries.ts` as the single source of public copy. Do not hardcode user-facing strings in components.
+- English is the only reviewed source copy. The other six locales are placeholders and must stay clearly marked; do not describe them as translations.
+- Do not add dependencies for animation, icons, analytics or external fonts. The showcase is static CSS and inline SVG.
+- Preserve the seven locales, canonical/hreflang tags, `sitemap.ts`, `robots.ts`, security headers and the `/login -> /` redirect (declared in `next.config.ts`, enforced in `nginx.conf`).
+- Remember that `output: "export"` has no Next.js server: config redirects, headers and meta-refresh cannot provide runtime behavior. Runtime routing and headers belong in `nginx.conf`.
+- Do not add secrets, environment files with credentials, or external service integrations.
+- No document in `docs/` may reference another project. Keep the twelve-document scaffold and the standard footer in each.
+- Documentation must state evidence status honestly: implemented and verified, approved intent, or scaffold/undefined. Where docs and verified behavior disagree, behavior wins and the doc is fixed.
+
+## Verification before claiming completion
+
+Run all of these and report the actual result:
+
+```bash
+npm run lint
+npm run build
+node scripts/check-secrets.mjs
+node scripts/check-i18n.mjs
+```
+
+Also assert that `out/sitemap.xml`, `out/robots.txt`, `out/index.html` and all six locale `index.html` files exist.

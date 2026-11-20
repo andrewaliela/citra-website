@@ -1,0 +1,23 @@
+# Isolated static Compose project. The host's shared Traefik edge routes here
+# via the edge external network; this project binds no host ports.
+services:
+  web:
+    build: { context: ., target: runtime }
+    image: raven-os-website:local
+    container_name: raven-os-website
+    restart: unless-stopped
+    networks:
+      - edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=edge"
+      - "traefik.http.routers.raven-os.rule=Host(`citra.andrewaliela.com`) || Host(`www.citra.andrewaliela.com`)"
+      - "traefik.http.routers.raven-os.entrypoints=websecure"
+      - "traefik.http.routers.raven-os.tls=true"
+      - "traefik.http.routers.raven-os.tls.certresolver=letsencrypt"
+      - "traefik.http.services.raven-os.loadbalancer.server.port=80"
+
+networks:
+  edge:
+    name: edge
+    external: true
