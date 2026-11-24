@@ -24,8 +24,8 @@ node scripts/check-i18n.mjs
 
 ## Content and locales
 
-- `lib/dictionaries.ts` holds all public copy. English is the reviewed source text.
-- The source provides no translations. The other six locales reuse the English text and display a visible placeholder notice; `scripts/check-i18n.mjs` reports which locales are reviewed versus placeholders. They must not be described as translated.
+- `lib/dictionaries.ts` holds all public copy, with distinct translations for all seven locales.
+- A first visit to `/` uses the browser language to select a supported locale; the compact header menu stores an explicit choice in localStorage so it wins over later detection. `scripts/check-i18n.mjs` verifies that every locale has distinct copy. Translations are agent-written and have not had external human-language review.
 - `lib/site.ts` defines the canonical origin (`NEXT_PUBLIC_SITE_ORIGIN` overrides the default) and locale URL paths.
 
 ## Assets

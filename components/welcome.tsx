@@ -1,6 +1,7 @@
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { dictionary } from "@/lib/dictionaries";
+import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/site";
-import { locales, localeNames, type Locale } from "@/lib/i18n";
 
 const BOOT_LINKS = {
   source: "https://github.com/andrewaliela/citra-os",
@@ -80,34 +81,9 @@ export function Welcome({ locale }: { locale: Locale }) {
           >
             <span className="text-emerald-500">$</span> {d.brand}
           </a>
-          <nav aria-label="Languages" className="flex flex-wrap items-center justify-end gap-3 text-xs">
-            {locales.map((l) => (
-              <a
-                key={l}
-                href={localePath(l)}
-                lang={l}
-                hrefLang={l}
-                className={
-                  l === locale
-                    ? "font-semibold text-emerald-400"
-                    : "text-zinc-500 hover:text-zinc-200"
-                }
-              >
-                {localeNames[l]}
-              </a>
-            ))}
-          </nav>
+          <LanguageSwitcher locale={locale} label={d.languageLabel} />
         </nav>
       </header>
-
-      {d.placeholderNotice ? (
-        <p
-          role="note"
-          className="border-b border-amber-900/60 bg-amber-950/40 px-6 py-2 text-center font-mono text-xs text-amber-300"
-        >
-          {d.placeholderNotice}
-        </p>
-      ) : null}
 
       <main>
         <section className="relative overflow-hidden">

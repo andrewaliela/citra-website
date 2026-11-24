@@ -15,7 +15,7 @@ This repository is the Raven OS showcase at `citra.andrewaliela.com`. Its public
 ## Working rules
 
 - Treat `lib/dictionaries.ts` as the single source of public copy. Do not hardcode user-facing strings in components.
-- English is the only reviewed source copy. The other six locales are placeholders and must stay clearly marked; do not describe them as translations.
+- All seven locales carry complete, distinct translated copy in `lib/dictionaries.ts`. Do not reintroduce placeholder notices or English fallback copy.
 - Do not add dependencies for animation, icons, analytics or external fonts. The showcase is static CSS and inline SVG.
 - Preserve the seven locales, canonical/hreflang tags, `sitemap.ts`, `robots.ts`, security headers and the `/login -> /` redirect (declared in `next.config.ts`, enforced in `nginx.conf`).
 - Remember that `output: "export"` has no Next.js server: config redirects, headers and meta-refresh cannot provide runtime behavior. Runtime routing and headers belong in `nginx.conf`.
