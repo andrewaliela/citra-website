@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
-import { dictionary } from "@/lib/dictionaries";
+import { Analytics } from "@/components/analytics";
 import { locales } from "@/lib/i18n";
 import { LOCALE_STORAGE_KEY } from "@/lib/locale-preference";
-import { localePath, site } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const d = dictionary(site.defaultLocale);
-
-export const metadata: Metadata = {
-  metadataBase: new URL(site.origin),
-  title: { default: d.metaTitle, template: `%s | ${site.name}` },
-  description: d.metaDescription,
-  alternates: {
-    canonical: "/",
-    languages: Object.fromEntries([
-      ...locales.map((l) => [l, localePath(l)]),
-      ["x-default", "/"],
-    ]),
-  },
-  icons: { icon: "/favicon.svg" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_GB" },
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = buildMetadata(site.defaultLocale);
 
 /**
  * Runs before hydration so a first-time visitor with, for example, a French
@@ -75,7 +60,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: browserLocaleScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Analytics />
+        {children}
+      </body>
     </html>
   );
 }

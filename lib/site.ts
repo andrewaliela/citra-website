@@ -4,7 +4,7 @@ import { locales, type Locale } from "./i18n";
 export const site = {
   name: "Raven Innovations",
   shortName: "Raven",
-  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://citra.andrewaliela.com",
+  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://citra.andrewaliela.com",
   locales,
   defaultLocale: "en" as Locale,
 } as const;

@@ -4,6 +4,16 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# NEXT_PUBLIC_* values are inlined at build time. All are optional: when left
+# unset the metadata stays at its canonical default and analytics are no-ops.
+ARG NEXT_PUBLIC_SITE_ORIGIN
+ARG NEXT_PUBLIC_META_PIXEL_ID
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID
+ARG NEXT_PUBLIC_GSC_VERIFICATION_TOKEN
+ENV NEXT_PUBLIC_SITE_ORIGIN=$NEXT_PUBLIC_SITE_ORIGIN \
+    NEXT_PUBLIC_META_PIXEL_ID=$NEXT_PUBLIC_META_PIXEL_ID \
+    NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
+    NEXT_PUBLIC_GSC_VERIFICATION_TOKEN=$NEXT_PUBLIC_GSC_VERIFICATION_TOKEN
 RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
