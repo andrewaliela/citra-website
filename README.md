@@ -20,7 +20,7 @@ node scripts/check-secrets.mjs
 node scripts/check-i18n.mjs
 ```
 
-`npm run build` writes a fully static site to `out/`, including `sitemap.xml`, `robots.txt` and a locale `index.html` for each of the seven languages. A warning that `redirects` are not applied under `output: "export"` is expected; the published `/login -> /` redirect is enforced in `nginx.conf`.
+`npm run build` prerenders the site, including the `sitemap.xml` and `robots.txt` routes and a page for each of the seven languages. The published `/login -> /` redirect is declared in `next.config.ts` and applied by Next.js on Vercel and by local `next start`.
 
 ## Content and locales
 
@@ -43,11 +43,11 @@ All integrations are disabled unless their build-time environment variable is se
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics measurement ID; loads `gtag.js` and sends the config event. |
 | `NEXT_PUBLIC_GSC_VERIFICATION_TOKEN` | Google Search Console HTML verification token; emitted as `google-site-verification` in the static head (the client copy is idempotent). |
 
-These are `NEXT_PUBLIC_*` values, so Next.js inlines them at build time. The Dockerfile accepts them as build arguments of the same name and forwards them to `npm run build`; local builds read them from the shell environment. Supply them only when the corresponding accounts and IDs are available — never commit them.
+These are `NEXT_PUBLIC_*` values, so Next.js inlines them at build time. Set them in the Vercel project's Environment Variables, or locally in the shell before `npm run build`. Supply them only when the corresponding accounts and IDs are available — never commit them.
 
 ## Deployment
 
-Docker Compose is the deployment unit. CI validates and builds on pull requests, then deploys the built image to Raven's own staging or production host on a push to the matching branch through the host's shared `deploy-project.sh`. No external provider is used.
+This is a Next.js application hosted on Vercel at `citra.andrewaliela.com`. Vercel builds and deploys production from `main` and creates preview deployments for pull requests; CI validates the source and deploys production with the Vercel CLI. The deploy step needs `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets.
 
 ## Documentation
 

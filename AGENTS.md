@@ -17,8 +17,8 @@ This repository is the Raven OS showcase at `citra.andrewaliela.com`. Its public
 - Treat `lib/dictionaries.ts` as the single source of public copy. Do not hardcode user-facing strings in components.
 - All seven locales carry complete, distinct translated copy in `lib/dictionaries.ts`. Do not reintroduce placeholder notices or English fallback copy.
 - Do not add dependencies for animation, icons, analytics or external fonts. The showcase is static CSS and inline SVG.
-- Preserve the seven locales, canonical/hreflang tags, `sitemap.ts`, `robots.ts`, security headers and the `/login -> /` redirect (declared in `next.config.ts`, enforced in `nginx.conf`).
-- Remember that `output: "export"` has no Next.js server: config redirects, headers and meta-refresh cannot provide runtime behavior. Runtime routing and headers belong in `nginx.conf`.
+- Preserve the seven locales, canonical/hreflang tags, `sitemap.ts`, `robots.ts`, security headers and the `/login -> /` redirect, all declared in `next.config.ts`.
+- The Next.js application runs on Vercel: `next.config.ts` headers and redirects are applied by Next.js on Vercel and by `next start` locally.
 - Do not add secrets, environment files with credentials, or external service integrations.
 - No document in `docs/` may reference another project. Keep the twelve-document scaffold and the standard footer in each.
 - Documentation must state evidence status honestly: implemented and verified, approved intent, or scaffold/undefined. Where docs and verified behavior disagree, behavior wins and the doc is fixed.
@@ -34,4 +34,4 @@ node scripts/check-secrets.mjs
 node scripts/check-i18n.mjs
 ```
 
-Also assert that `out/sitemap.xml`, `out/robots.txt`, `out/index.html` and all six locale `index.html` files exist.
+Also assert that `/sitemap.xml`, `/robots.txt`, `/` and all six locale routes are served by `npm run start`.

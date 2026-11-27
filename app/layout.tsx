@@ -12,8 +12,8 @@ export const metadata: Metadata = buildMetadata(site.defaultLocale);
  * Runs before hydration so a first-time visitor with, for example, a French
  * browser lands directly on /fr/ instead of flashing the English page. A
  * stored choice (set by the toggle) always wins over browser detection.
- * Static export has no server, so this belongs in the document, not in a
- * Next.js redirect or middleware.
+ * It runs in the document rather than a server redirect so the visitor never
+ * sees an English flash before the stored or detected locale is applied.
  */
 const browserLocaleScript = `
 (function () {
