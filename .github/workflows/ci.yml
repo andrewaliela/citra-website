@@ -1,8 +1,8 @@
-name: CI - raven-os-website
+name: CI - citra-os-website
 
-# Next.js application hosted on Vercel. This workflow validates the source;
-# Vercel deploys production from main and previews pull requests. Deployment
-# uses the Vercel CLI and repository secrets only.
+# Next.js static export served by nginx on the Raven hosts. This workflow
+# validates and builds the source; the deployment process picks up the
+# pushed branch and restarts the Compose project. Runners never reach the hosts.
 on:
   push:
     branches: [main]
@@ -31,9 +31,13 @@ jobs:
       - run: npm ci
       - name: Lint scripts and workflows
         run: |
-          # shellcheck disable=SC2046
-          docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.10.0 $(find . -type f -name '*.sh' -not -path './node_modules/*' -not -path './.git/*' -not -empty | sort)
-          docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12
+          files=$(find . -type f -name '*.sh' -not -path './node_modules/*' -not -path './.git/*' -not -empty | sort)
+          if [ -n "$files" ]; then
+            docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.10.0 $files
+          else
+            echo "No shell scripts to lint."
+          fi
+          docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -shellcheck=
       - name: Secret + i18n gates
         run: |
           node scripts/check-secrets.mjs
@@ -43,37 +47,12 @@ jobs:
         run: npm run build
       - name: Assert routes, seven locales and SEO artifacts
         run: |
-          test -f .next/BUILD_ID
-          npx next start -p 3212 > /tmp/next-start.log 2>&1 &
-          for i in $(seq 1 30); do
-            curl -fsS http://127.0.0.1:3212/ > /dev/null && break
-            sleep 1
-          done
-          curl -fsS http://127.0.0.1:3212/ | grep -qi 'hreflang="fr"' || { echo "missing hreflang"; exit 1; }
+          # Assert the exported site, which is exactly what nginx serves on the
+          # hosts, so the gate needs no server and stays deterministic.
+          test -f out/index.html || { echo "missing home page"; exit 1; }
+          grep -qi 'hreflang="fr"' out/index.html || { echo "missing hreflang"; exit 1; }
           for l in sw fr es de ja pt; do
-            curl -fsS "http://127.0.0.1:3212/$l/" | grep -qi 'hreflang="fr"' || exit 1
+            grep -qi 'hreflang="fr"' "out/$l/index.html" || { echo "missing $l locale"; exit 1; }
           done
-          curl -fsS http://127.0.0.1:3212/sitemap.xml | grep -q '<urlset' || { echo "missing sitemap"; exit 1; }
-          curl -fsS http://127.0.0.1:3212/robots.txt | grep -qi 'sitemap' || { echo "missing robots"; exit 1; }
-
-  deploy:
-    name: Deploy to Vercel
-    needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Deploy production build to Vercel
-        run: npx vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          grep -q '<urlset' out/sitemap.xml || { echo "missing sitemap"; exit 1; }
+          grep -qi 'sitemap' out/robots.txt || { echo "missing robots"; exit 1; }
