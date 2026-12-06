@@ -1,0 +1,157 @@
+---
+import { dictionary } from "../lib/dictionaries";
+import type { Locale } from "../lib/i18n";
+import { localeNames, locales } from "../lib/i18n";
+import { headFor, jsonLd } from "../lib/seo";
+import { localePath, site } from "../lib/site";
+import "../styles/global.css";
+
+const { locale } = Astro.props as { locale: Locale };
+const d = dictionary(locale);
+const head = headFor(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={head.canonical} />
+    {head.alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={head.ogLocale} />
+    <meta property="og:url" content={head.canonical} />
+    <meta property="og:title" content={head.ogTitle} />
+    <meta property="og:description" content={head.ogDescription} />
+    <meta property="og:image" content={`${site.origin}${site.ogImage}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={head.ogTitle} />
+    <meta name="twitter:description" content={head.ogDescription} />
+    <meta name="twitter:image" content={`${site.origin}${site.ogImage}`} />
+    <meta name="theme-color" content="#050607" />
+    <script type="application/ld+json" set:html={jsonLd(locale)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.aboutLabel.replace(/^\d+\s*-\s*/, "")}</a>
+
+    <div class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href={localePath(locale)}>
+          <span class="brand-mark" aria-hidden="true"></span>{d.brand}
+        </a>
+        <nav class="jump" aria-label={d.aboutLabel}>
+          <a href="#about">{d.aboutLabel.replace(/^\d+\s*-\s*/, "")}</a>
+          <a href="#features">{d.featuresLabel.replace(/^\d+\s*-\s*/, "")}</a>
+          <a href="#specs">{d.specsLabel.replace(/^\d+\s*-\s*/, "")}</a>
+          <a href="#boot">{d.ctaHeading}</a>
+        </nav>
+        <details class="lang">
+          <summary aria-label={d.languageLabel}>{localeNames[locale]}</summary>
+          <ul>
+            {locales.map((option) => (
+              <li><a href={localePath(option)} hreflang={option} lang={option} aria-current={option === locale ? "true" : undefined}>{localeNames[option]}</a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-inner">
+          <p class="prompt">{d.heroEyebrow}</p>
+          <h1><span>{d.heroTitle}</span><em>{d.heroTitleAccent}</em></h1>
+          <p class="tagline">{d.heroTagline}</p>
+          <p class="body">{d.heroBody}</p>
+          <div class="actions">
+            <a class="btn" href={site.source} target="_blank" rel="noopener noreferrer">{d.ctaPrimary}<span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="#boot">{d.ctaSecondary}<span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="terminal-section">
+        <div class="shell">
+          <div class="terminal" role="img" aria-label={d.terminalLabel}>
+            <div class="terminal-bar"><span></span><span></span><span></span><p>{d.terminalLabel}</p></div>
+            <pre><code>{d.bootLog.map((line) => (
+              <span class={`line ${line.kind}`}>{line.kind === "prompt" ? line.text : `[ OK ] ${line.text}`}</span>
+            ))}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="shell split">
+          <p class="label">{d.aboutLabel}</p>
+          <div>
+            <h2>{d.aboutHeading}</h2>
+            <p>{d.aboutBody1}</p>
+            <p>{d.aboutBody2}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="shell">
+          <p class="label">{d.featuresLabel}</p>
+          <h2>{d.featuresHeading}</h2>
+          <p class="section-body">{d.featuresBody}</p>
+          <div class="features">
+            {d.features.map((feature, index) => (
+              <article class="feature">
+                <span class="num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="specs">
+        <div class="shell split">
+          <div>
+            <p class="label">{d.specsLabel}</p>
+            <h2>{d.specsHeading}</h2>
+            <div class="config">
+              <p class="config-title">{d.configLabel} <span aria-hidden="true">· {d.configArch}</span></p>
+              <pre><code>{d.config}</code></pre>
+            </div>
+          </div>
+          <dl class="specs">
+            {d.specs.map((spec) => (
+              <div><dt>{spec.key}</dt><dd>{spec.value}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="boot" id="boot">
+        <div class="shell boot-inner">
+          <p class="label">{d.ctaLabel}</p>
+          <h2>{d.ctaHeading}</h2>
+          <p>{d.ctaBody}</p>
+          <div class="actions">
+            <a class="btn" href={site.source} target="_blank" rel="noopener noreferrer">{d.ctaPrimary}<span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href={`https://citra.andrewaliela.com${localePath(locale)}`} target="_blank" rel="noopener noreferrer">{d.ctaSecondary}<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="shell foot-inner">
+        <p>{d.footerLeft}</p>
+        <p>{d.footerRight}</p>
+      </div>
+    </footer>
+  </body>
+</html>

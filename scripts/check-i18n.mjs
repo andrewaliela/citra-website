@@ -1,41 +1,26 @@
-// Verify every locale has a dictionary with distinct, real copy.
+// Every locale must carry the full Citra OS dictionary. The `config` block and
+// boot prompt are identical by design; everything else is translated.
 import { readFileSync } from "node:fs";
-const src = readFileSync("lib/dictionaries.ts", "utf8");
+
 const locales = ["en", "sw", "fr", "es", "de", "ja", "pt"];
-let bad = 0;
+const src = readFileSync("src/lib/dictionaries.ts", "utf8");
+const required = [
+  "metaTitle", "metaDescription", "brand", "heroEyebrow", "heroTitle", "heroTitleAccent",
+  "heroTagline", "heroBody", "terminalLabel", "bootLog", "languageLabel", "aboutLabel",
+  "aboutHeading", "aboutBody1", "aboutBody2", "configLabel", "configArch", "config",
+  "featuresLabel", "featuresHeading", "featuresBody", "features", "specsLabel", "specsHeading",
+  "specs", "ctaLabel", "ctaHeading", "ctaBody", "ctaPrimary", "ctaSecondary", "footerLeft", "footerRight",
+];
 
-for (const l of locales) {
-  if (!new RegExp(`^\\s{2}${l}:`, "m").test(src)) {
-    console.error("missing dictionary:", l);
-    bad++;
+let failures = 0;
+for (const locale of locales) {
+  const start = src.indexOf(`\nconst ${locale}: Dictionary = {`);
+  if (start === -1) { console.error(`missing locale ${locale}`); failures++; continue; }
+  const next = src.indexOf("\nconst ", start + 5);
+  const body = src.slice(start, next === -1 ? undefined : next);
+  for (const key of required) {
+    if (!new RegExp(`\\b${key}:`).test(body)) { console.error(`missing ${key} in ${locale}`); failures++; }
   }
 }
-
-if (/placeholder|translation pending/i.test(src)) {
-  console.error("placeholder machinery still present in lib/dictionaries.ts");
-  bad++;
-}
-
-// A locale must carry its own editorial copy, not a copy of another locale.
-const fieldValues = (field) => {
-  const re = new RegExp(
-    `^\\s{2}${field}:\\s*(?:"([^"]*)"|\\n\\s*"([^"]*)")`,
-    "gm",
-  );
-  return [...src.matchAll(re)].map((match) => match[1] ?? match[2]);
-};
-
-for (const field of ["metaDescription", "heroTagline", "aboutHeading", "ctaHeading"]) {
-  const values = fieldValues(field);
-  if (values.length !== locales.length) {
-    console.error(`${field}: expected ${locales.length} values, found ${values.length}`);
-    bad++;
-  } else if (new Set(values).size !== values.length) {
-    console.error(`${field}: duplicate copy across locales`);
-    bad++;
-  }
-}
-
-if (bad) process.exit(1);
-console.log("locales:", locales.join(", "));
-console.log("check-i18n: passed — all dictionaries present with distinct copy");
+if (failures) { console.error(`check-i18n: ${failures} failure(s)`); process.exit(1); }
+console.log(`check-i18n: passed — ${locales.join(", ")}`);

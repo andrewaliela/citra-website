@@ -1,37 +1,33 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md — citra-os-website
 
-## This is NOT the Next.js you know
+## Role
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+Showcase for Citra OS, an independent Andrew Aliela project at
+`citra.andrewaliela.com`. It is not a company or product-marketing site; keep the
+technical, terminal-first voice.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Stack
 
-<!-- END:nextjs-agent-rules -->
+Static Astro, nginx runtime, no client-side JavaScript. English at the root and
+six locales under `/<locale>/`. Copy lives in `src/lib/dictionaries.ts`; the
+`config` block and the boot prompt are literal and identical in every locale.
 
-## Project role
+## Rules
 
-This repository is the Raven OS showcase at `citra.andrewaliela.com`. Its public surface is carried over from the source website's welcome page. It is a static site: there is no application backend, database, authentication or client-side application. Keep it that way unless the owner explicitly changes the scope.
+- Keep seven locales, canonical URLs, eight hreflang alternates, OpenGraph,
+  JSON-LD, `sitemap-index.xml` and `robots.txt` intact.
+- Do not add dependencies for animation, icons, analytics or fonts.
+- Security headers live in `nginx.conf`; do not weaken them.
+- No internal detail in public copy.
 
-## Working rules
-
-- Treat `lib/dictionaries.ts` as the single source of public copy. Do not hardcode user-facing strings in components.
-- All seven locales carry complete, distinct translated copy in `lib/dictionaries.ts`. Do not reintroduce placeholder notices or English fallback copy.
-- Do not add dependencies for animation, icons, analytics or external fonts. The showcase is static CSS and inline SVG.
-- Preserve the seven locales, canonical/hreflang tags, `sitemap.ts`, `robots.ts`, security headers and the `/login -> /` redirect, all declared in `next.config.ts`.
-- The Next.js application runs on Vercel: `next.config.ts` headers and redirects are applied by Next.js on Vercel and by `next start` locally.
-- Do not add secrets, environment files with credentials, or external service integrations.
-- No document in `docs/` may reference another project. Keep the twelve-document scaffold and the standard footer in each.
-- Documentation must state evidence status honestly: implemented and verified, approved intent, or scaffold/undefined. Where docs and verified behavior disagree, behavior wins and the doc is fixed.
-
-## Verification before claiming completion
-
-Run all of these and report the actual result:
+## Verification
 
 ```bash
-npm run lint
-npm run build
 node scripts/check-secrets.mjs
 node scripts/check-i18n.mjs
+npm run check
+npm run build
 ```
 
-Also assert that `/sitemap.xml`, `/robots.txt`, `/` and all six locale routes are served by `npm run start`.
+Then confirm `dist/index.html` plus `dist/<locale>/index.html` for the six
+non-English locales.

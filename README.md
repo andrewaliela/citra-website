@@ -1,54 +1,39 @@
-# raven-os-website
+# Citra OS website
 
-The Raven OS showcase at `citra.andrewaliela.com`.
+Showcase for Citra OS at `citra.andrewaliela.com`, served from the Raven
+production host.
 
-It serves one static, SEO-complete showcase page in seven languages (en, sw, fr, es, de, ja, pt). The public surface is carried over from the source website: a presentation of a bare-metal x86 operating system with a hero and boot log, about and architecture block, eight feature cards, six specifications, a get-started call to action and a footer. There is no backend, no database and no client-side application.
+Static **Astro** site in seven locales (English at the root; sw, fr, es, de, ja,
+pt under `/<locale>/`). The boot log and config panel are plain HTML and CSS;
+no client-side JavaScript ships.
 
-## Local development
+## Structure
+
+```
+src/lib/dictionaries.ts   copy in seven locales (boot log + config identical by design)
+src/layouts/Base.astro    head, top bar, language switch, all sections
+src/styles/global.css     terminal design system
+src/pages/index.astro     English
+src/pages/[locale]/       the other six locales
+```
+
+## Local work
 
 ```bash
 npm ci
-npm run dev      # http://localhost:3000
+npm run dev
 ```
 
-## Verification
+## Checks
 
 ```bash
-npm run lint
-npm run build
 node scripts/check-secrets.mjs
 node scripts/check-i18n.mjs
+npm run check
+npm run build
 ```
-
-`npm run build` prerenders the site, including the `sitemap.xml` and `robots.txt` routes and a page for each of the seven languages. The published `/login -> /` redirect is declared in `next.config.ts` and applied by Next.js on Vercel and by local `next start`.
-
-## Content and locales
-
-- `lib/dictionaries.ts` holds all public copy, with distinct translations for all seven locales.
-- A first visit to `/` uses the browser language to select a supported locale; the compact header menu stores an explicit choice in localStorage so it wins over later detection. `scripts/check-i18n.mjs` verifies that every locale has distinct copy. Translations are agent-written and have not had external human-language review.
-- `lib/site.ts` defines the canonical origin (default `https://citra.andrewaliela.com`, overridable at build time with `NEXT_PUBLIC_SITE_ORIGIN`) and locale URL paths.
-- `lib/seo.ts` builds the full metadata object for each locale from the dictionary: title, description, canonical, seven hreflang alternates plus `x-default`, complete OpenGraph and Twitter tags, robots, icons and the Andrew Aliela author attribution.
-
-## Assets
-
-`public/favicon.svg` was carried over verbatim. `public/apple-touch-icon.png` (180x180) and `public/og-image.png` (1200x630) are simple locally generated graphics, not photography and not copied from any other project's assets.
-
-## Optional analytics (build-time configuration)
-
-All integrations are disabled unless their build-time environment variable is set. Unset values produce no third-party IDs, tokens, scripts or verification tags in the built HTML; the client component renders nothing and performs no network calls.
-
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID; loads the vendor `fbevents.js` snippet and records a page view. |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics measurement ID; loads `gtag.js` and sends the config event. |
-| `NEXT_PUBLIC_GSC_VERIFICATION_TOKEN` | Google Search Console HTML verification token; emitted as `google-site-verification` in the static head (the client copy is idempotent). |
-
-These are `NEXT_PUBLIC_*` values, so Next.js inlines them at build time. Set them in the Vercel project's Environment Variables, or locally in the shell before `npm run build`. Supply them only when the corresponding accounts and IDs are available — never commit them.
 
 ## Deployment
 
-This is a Next.js application hosted on Vercel at `citra.andrewaliela.com`. Vercel builds and deploys production from `main` and creates preview deployments for pull requests; CI validates the source and deploys production with the Vercel CLI. The deploy step needs `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets.
-
-## Documentation
-
-`docs/` holds the twelve project documents. Start with `docs/prd.md` for scope and `docs/testing-plan.md` for verification evidence.
+Pushing `staging` or `production` deploys: the host-side agent builds
+`citra-os-website:local` from the branch and restarts the Compose project.

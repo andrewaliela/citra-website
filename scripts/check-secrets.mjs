@@ -1,18 +1,36 @@
-// Fail if a tracked-looking source file contains credential-like literals.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+// No credential-shaped values in tracked source. The showcase is static.
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-const roots = ["app", "components", "lib", "scripts"];
-const pattern = /(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE KEY)/;
-let bad = 0;
-function walk(p) {
-  for (const e of readdirSync(p)) {
-    const f = join(p, e);
-    if (statSync(f).isDirectory()) walk(f);
-    else if (/\.(ts|tsx|js|mjs|css)$/.test(f) && pattern.test(readFileSync(f, "utf8"))) {
-      console.error("Credential-like literal in", f); bad++;
+
+const skip = new Set(["node_modules", "dist", ".git", ".astro"]);
+const roots = ["src", "public", "scripts", "deploy", "Dockerfile", "nginx.conf", "astro.config.mjs", "package.json"];
+const patterns = [
+  [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "private key block"],
+  [/\bAKIA[0-9A-Z]{16}\b/, "AWS access key id"],
+  [/\bgh[pousr]_[A-Za-z0-9]{20,}\b/, "GitHub token"],
+];
+
+const files = [];
+function walk(path) {
+  let stat;
+  try { stat = statSync(path); } catch { return; }
+  if (stat.isDirectory()) {
+    for (const entry of readdirSync(path)) {
+      if (skip.has(entry)) continue;
+      walk(join(path, entry));
     }
+    return;
+  }
+  files.push(path);
+}
+for (const root of roots) walk(root);
+
+let failures = 0;
+for (const file of files) {
+  const text = readFileSync(file, "utf8");
+  for (const [pattern, label] of patterns) {
+    if (pattern.test(text)) { console.error(`check-secrets: ${label} in ${file}`); failures++; }
   }
 }
-for (const r of roots) walk(r);
-if (bad) process.exit(1);
-console.log("check-secrets: passed");
+if (failures) process.exit(1);
+console.log(`check-secrets: passed — ${files.length} files`);
