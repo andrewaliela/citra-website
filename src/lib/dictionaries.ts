@@ -75,7 +75,7 @@ security    = byte-pattern scanner
 shell       = 15 commands
 license     = mit`;
 
-const BOOT_PROMPT = "$ qemu-system-i386 -cdrom build/citra.iso -serial stdio";
+const BOOT_PROMPT = "$ qemu-system-i386 -cdrom build/citra.iso";
 
 const BOOT_LOG: BootLine[] = [
   { kind: "prompt", text: BOOT_PROMPT },
