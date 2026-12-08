@@ -5,7 +5,7 @@ export const site = {
   origin: "https://citra.andrewaliela.com",
   locales,
   defaultLocale: "en" as Locale,
-  source: "https://github.com/andrewaliela/citra-os",
+  source: "https://github.com/andrewaliela/citra-os-public",
   ogImage: "/og-image.png",
 } as const;
 

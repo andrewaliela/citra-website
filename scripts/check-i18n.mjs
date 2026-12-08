@@ -5,11 +5,15 @@ import { readFileSync } from "node:fs";
 const locales = ["en", "sw", "fr", "es", "de", "ja", "pt"];
 const src = readFileSync("src/lib/dictionaries.ts", "utf8");
 const required = [
-  "metaTitle", "metaDescription", "brand", "heroEyebrow", "heroTitle", "heroTitleAccent",
+  "metaTitle", "metaDescription", "brand", "navSource", "heroEyebrow", "heroTitle", "heroTitleAccent",
   "heroTagline", "heroBody", "terminalLabel", "bootLog", "languageLabel", "aboutLabel",
   "aboutHeading", "aboutBody1", "aboutBody2", "configLabel", "configArch", "config",
   "featuresLabel", "featuresHeading", "featuresBody", "features", "specsLabel", "specsHeading",
-  "specs", "ctaLabel", "ctaHeading", "ctaBody", "ctaPrimary", "ctaSecondary", "footerLeft", "footerRight",
+  "specs", "scannerLabel", "scannerHeading", "scannerBody", "scannerPoints", "evidenceLabel",
+  "evidenceHeading", "evidenceBody", "evidenceCaption", "evidenceNote", "limitsLabel",
+  "limitsHeading", "limitsBody", "limits", "roadmapLabel", "roadmapHeading", "roadmapBody",
+  "roadmap", "ctaLabel", "ctaHeading", "ctaBody", "ctaPrimary", "ctaSecondary", "footerLeft",
+  "footerRight", "disclaimer",
 ];
 
 let failures = 0;

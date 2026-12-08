@@ -8,6 +8,7 @@ export type Dictionary = {
   metaTitle: string;
   metaDescription: string;
   brand: string;
+  navSource: string;
   heroEyebrow: string;
   heroTitle: string;
   heroTitleAccent: string;
@@ -30,6 +31,23 @@ export type Dictionary = {
   specsLabel: string;
   specsHeading: string;
   specs: Spec[];
+  scannerLabel: string;
+  scannerHeading: string;
+  scannerBody: string;
+  scannerPoints: string[];
+  evidenceLabel: string;
+  evidenceHeading: string;
+  evidenceBody: string;
+  evidenceCaption: string;
+  evidenceNote: string;
+  limitsLabel: string;
+  limitsHeading: string;
+  limitsBody: string;
+  limits: string[];
+  roadmapLabel: string;
+  roadmapHeading: string;
+  roadmapBody: string;
+  roadmap: string[];
   ctaLabel: string;
   ctaHeading: string;
   ctaBody: string;
@@ -37,12 +55,12 @@ export type Dictionary = {
   ctaSecondary: string;
   footerLeft: string;
   footerRight: string;
+  disclaimer: string;
 };
 
 /**
- * The `config` block is a literal configuration file and the boot prompt is a
- * literal command, so they are intentionally identical in every locale. All
- * editorial copy below is translated per locale; nothing falls back to English.
+ * The `config` block and the serial boot log are literal machine output, so
+ * they are identical in every locale. All editorial copy is translated.
  */
 const CONFIG = `[kernel]
 name        = citra-os
@@ -52,703 +70,985 @@ boot        = multiboot (grub)
 display     = vga text 80x25
 heap        = 64 kb
 tasks       = 16
-fs          = in-memory inode
-security    = signature scanner
-shell       = 14 commands`;
+fs          = flat in-memory
+security    = byte-pattern scanner
+shell       = 15 commands
+license     = mit`;
 
-const BOOT_PROMPT = "$ qemu-system-i386 -kernel citra.bin";
+const BOOT_PROMPT = "$ qemu-system-i386 -cdrom build/citra.iso -serial stdio";
+
+const BOOT_LOG: BootLine[] = [
+  { kind: "prompt", text: BOOT_PROMPT },
+  { kind: "ok", text: "[CitraOS] Kernel starting..." },
+  { kind: "ok", text: "[IDT] Initialization complete!" },
+  { kind: "ok", text: "[CitraOS] Created default signature database" },
+  { kind: "ready", text: "[CitraOS] Boot complete!" },
+];
 
 const en: Dictionary = {
-  metaTitle: "CitraOS - Bare-Metal Operating System",
+  metaTitle: "CitraOS - Minimal i686 Kernel and Shell",
   metaDescription:
-    "CitraOS - A bare-metal x86 operating system built from scratch in C++ and x86 assembly.",
+    "CitraOS is an independent systems engineering project: a minimal freestanding x86 kernel and shell in C++17 and NASM. Source, limits and build instructions are published.",
   brand: "CitraOS",
+  navSource: "source",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "A bare-metal operating system built from scratch",
+  heroTagline: "A minimal freestanding x86 kernel and shell",
   heroBody:
-    "A minimalist x86 kernel written in C++17 and x86 assembly. It boots directly on hardware or under QEMU, with no host OS underneath.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: multiboot handoff" },
-    { kind: "ok", text: "citra: vga text mode 80x25" },
-    { kind: "ok", text: "citra: idt - 256 gates" },
-    { kind: "ok", text: "citra: heap allocator - 64 kb" },
-    { kind: "ok", text: "citra: scheduler - 16 tasks" },
-    { kind: "ok", text: "citra: in-memory filesystem" },
-    { kind: "ok", text: "citra: security scanner armed" },
-    { kind: "ready", text: "citra: shell ready - 14 commands" },
-  ],
+    "An independent systems engineering project: an i686 kernel written in C++17 and NASM assembly. It boots from GRUB under QEMU or on BIOS hardware, with no host operating system underneath.",
+  terminalLabel: "qemu - serial log",
+  bootLog: BOOT_LOG,
   languageLabel: "Language",
   aboutLabel: "01 - about",
   aboutHeading: "What is CitraOS?",
   aboutBody1:
-    "CitraOS is a from-scratch, bare-metal operating system for x86 (i686) hardware. It boots directly on real machines or under QEMU with no underlying operating system. Every byte of the kernel, from the GRUB handoff to the interactive shell, is hand-written in C++17 and x86 assembly.",
+    "CitraOS is an independent systems engineering project: a minimal freestanding operating-system prototype for x86 (i686). It boots from a GRUB Multiboot image under QEMU or on BIOS hardware. The kernel is written in C++17 and NASM assembly and exposes a text shell over a small set of kernel facilities.",
   aboutBody2:
-    "It is an open-source hobby project by Andrew Aliela, built to demonstrate the core concepts of operating systems: interrupts, memory management, multitasking, filesystems, and security. All of it fits in a few thousand lines of freestanding code.",
+    "The kernel, boot handoff, heap allocator, cooperative scheduler, in-memory filesystem and shell are original work built on GRUB/Multiboot and a standard i686-elf cross-compiler toolchain. It is a research prototype, not a general-purpose OS or a security product.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - features",
-  featuresHeading: "What's under the hood",
+  featuresHeading: "What is implemented",
   featuresBody:
-    "Every subsystem is implemented from scratch. No borrowed kernels, no legacy code. Just bare-metal engineering.",
+    "The kernel, boot handoff, allocator, scheduler, filesystem and shell are original work. The build stands on GRUB/Multiboot for boot and a standard i686-elf cross-compiler toolchain, NASM and CMake. Nothing here is a claim of production readiness.",
   features: [
     {
-      title: "Bare-Metal Boot",
+      title: "Bare-metal entry",
       description:
-        "Multiboot-compliant handoff via GRUB. Citra takes control of the machine from the first instruction, with no host OS underneath.",
+        "GRUB Multiboot handoff. boot.asm sets up the stack and calls kernel_main, which owns the machine from there.",
     },
     {
-      title: "Hardware Abstraction",
+      title: "Interrupts",
       description:
-        "Direct VGA text-mode display and PS/2 keyboard drivers talk to real hardware, with no BIOS calls after boot.",
+        "An IDT with 256 gates, PIC remapping, a 100 Hz PIT and assembly IRQ stubs.",
     },
     {
-      title: "Interrupt System",
+      title: "Keyboard and display",
       description:
-        "A full IDT with PIC remapping and IRQ handling routes every hardware interrupt through the kernel.",
+        "PS/2 scan-code set 1 translated on IRQ 1, and direct 80x25 VGA text output with 16 colours.",
     },
     {
-      title: "Memory Management",
+      title: "Heap allocator",
       description:
-        "A custom 64 KB heap allocator manages kernel memory with explicit allocation and release.",
+        "A 64 KB bitmap allocator: 1,024 fixed 64-byte blocks with explicit allocate and free.",
     },
     {
-      title: "Multitasking",
+      title: "Cooperative tasks",
       description:
-        "A cooperative scheduler juggles up to 16 concurrent tasks with full context switching.",
+        "16 task slots with yield, kill and a context switch. Scheduling is cooperative, not preemptive.",
     },
     {
-      title: "Filesystem",
+      title: "In-memory filesystem",
       description:
-        "An in-memory, inode-based filesystem provides hierarchical storage without a disk driver.",
+        "A flat table of 64 files, 32-character names and 4 KB each. No directories, no disk driver, no persistence.",
     },
     {
-      title: "Security Engine",
+      title: "Signature scanner",
       description:
-        "A signature-based scanner inspects loaded content against known-bad patterns at runtime.",
+        "Matches hex byte patterns against file contents and quarantines by renaming. Pattern matching only; no isolation.",
     },
     {
-      title: "Interactive Shell",
+      title: "Interactive shell",
       description:
-        "A built-in shell with 14 commands for exploring the system, including memory dumps and task listing.",
+        "15 built-in commands for memory, tasks, files, the scanner and reboot.",
     },
   ],
   specsLabel: "03 - tech stack",
   specsHeading: "System specifications",
   specs: [
     { key: "Architecture", value: "x86 (i686)" },
-    { key: "Language", value: "C++17 + x86 Assembly" },
-    { key: "Display", value: "VGA Text Mode 80x25" },
-    { key: "Memory", value: "64 KB custom heap" },
-    { key: "Tasks", value: "16 max" },
-    { key: "Compiler", value: "i686-elf-gcc/g++" },
+    { key: "Language", value: "C++17 + NASM assembly" },
+    { key: "Display", value: "VGA text mode 80x25" },
+    { key: "Memory", value: "64 KB heap" },
+    { key: "Tasks", value: "16 (cooperative)" },
+    { key: "Filesystem", value: "Flat, in-memory" },
+    { key: "Shell", value: "15 commands" },
+    { key: "Source", value: "2,888 lines / 24 files" },
+    { key: "License", value: "MIT" },
   ],
-  ctaLabel: "04 - get started",
-  ctaHeading: "Boot it yourself",
+  scannerLabel: "04 - scanner scope",
+  scannerHeading: "What the signature scanner does",
+  scannerBody:
+    "It is a byte-pattern matcher inside the kernel, not a security boundary. It reads files from the in-memory filesystem, searches for hex byte patterns loaded from a plain-text signature file, and reports the first match with a severity. Quarantine renames the file in the same table; monitor is a cooperative task that re-scans.",
+  scannerPoints: [
+    "Scans: file contents in the in-memory filesystem, in 4,096-byte buffers.",
+    "Signatures: Name|HexPattern|Severity lines from signatures.db, four examples by default.",
+    "Reports: first matching signature, offset and severity (LOW to CRITICAL).",
+    "Not provided: isolation, privilege separation, sandboxing, memory protection or a durable audit log.",
+  ],
+  evidenceLabel: "05 - evidence",
+  evidenceHeading: "Verified in QEMU",
+  evidenceBody:
+    "Real serial output from a build of this tree on 2026-12-09, using TCG with no KVM. The shell renders on the VGA console; only kernel diagnostics go to COM1.",
+  evidenceCaption:
+    "Build artifacts: citra.bin 42,764 bytes; citra.iso 5,109,760 bytes.",
+  evidenceNote:
+    "No photo, serial capture or boot log from physical hardware exists in the repository. The USB write procedure is documented there; hardware boot remains unverified. The full transcript and build steps are in the repository README.",
+  limitsLabel: "06 - limits",
+  limitsHeading: "Known limitations",
+  limitsBody:
+    "These limits are real and deliberate. CitraOS is a prototype, not a finished system.",
+  limits: [
+    "Cooperative scheduling: tasks must yield; there is no preemption or priority.",
+    "No memory protection: no paging, user mode or syscall boundary; everything runs in ring 0.",
+    "Flat in-memory filesystem: 64 files, 4 KB each; data is lost on reboot.",
+    "64 KB heap: 1,024 fixed 64-byte blocks.",
+    "Single core, text mode only, no networking.",
+    "The scanner is pattern matching only, with four example signatures.",
+    "Three arithmetic unit tests; no kernel or boot test suite.",
+    "No recorded hardware validation.",
+  ],
+  roadmapLabel: "07 - roadmap",
+  roadmapHeading: "Roadmap",
+  roadmapBody: "Ordered by usefulness, not promised dates.",
+  roadmap: [
+    "A QEMU kernel test harness driven by serial transcripts.",
+    "Paging, a user-mode address space and a syscall entry path.",
+    "Preemptive scheduling driven by the PIT.",
+    "An ATA PIO driver and a persistent on-disk filesystem.",
+    "Recorded hardware validation on a named machine.",
+    "A serial-backed shell mode for headless use.",
+  ],
+  ctaLabel: "08 - source",
+  ctaHeading: "Read the source",
   ctaBody:
-    "The source is open and the build is reproducible. Clone the repo, compile with the i686-elf toolchain, and boot it in QEMU, or follow along with the docs.",
-  ctaPrimary: "View on GitHub",
-  ctaSecondary: "Visit Live Site",
-  footerLeft: "$ citra-os - open-source hobby OS by Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "The public repository contains the full kernel, exact build and QEMU instructions, test evidence, limitations and roadmap. The shell command reference is in the README.",
+  ctaPrimary: "View the repository",
+  ctaSecondary: "Shell command reference",
+  footerLeft: "$ citra-os - independent systems engineering project by Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Not affiliated with the Citra emulator. The similar name is coincidental.",
 };
 
 const sw: Dictionary = {
-  metaTitle: "CitraOS - Mfumo wa Uendeshaji wa Bare-Metal",
+  metaTitle: "CitraOS - Kiini na Ganda Dogo la i686",
   metaDescription:
-    "CitraOS - Mfumo wa uendeshaji wa x86 wa bare-metal uliojengwa tangu mwanzo kwa C++ na x86 assembly.",
+    "CitraOS ni mradi huru wa uhandisi wa mifumo: kiini na ganda dogo vya x86 kwa C++17 na NASM. Chanzo, mipaka na maelekezo ya ujenzi vimechapishwa.",
   brand: "CitraOS",
+  navSource: "chanzo",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "Mfumo wa uendeshaji wa bare-metal uliojengwa tangu mwanzo",
+  heroTagline: "Kiini na ganda dogo vya x86 visivyotegemea mfumo mwingine",
   heroBody:
-    "Kiini kidogo cha x86 kilichoandikwa kwa C++17 na x86 assembly. Huanzisha moja kwa moja kwenye maunzi au chini ya QEMU, bila mfumo mwingine wa uendeshaji chini yake.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: mkabidhiano wa multiboot" },
-    { kind: "ok", text: "citra: hali ya maandishi ya VGA 80x25" },
-    { kind: "ok", text: "citra: idt - milango 256" },
-    { kind: "ok", text: "citra: kitenga kumbukumbu - KB 64" },
-    { kind: "ok", text: "citra: ratibu - kazi 16" },
-    { kind: "ok", text: "citra: mfumo wa faili kwenye kumbukumbu" },
-    { kind: "ok", text: "citra: skana ya usalama iko tayari" },
-    { kind: "ready", text: "citra: ganda liko tayari - amri 14" },
-  ],
+    "Mradi huru wa uhandisi wa mifumo: kiini cha i686 kilichoandikwa kwa C++17 na lugha ya mashine ya NASM. Huanza kutoka GRUB chini ya QEMU au kwenye maunzi ya BIOS, bila mfumo mwingine wa uendeshaji chini yake.",
+  terminalLabel: "qemu - kumbukumbu ya serial",
+  bootLog: BOOT_LOG,
   languageLabel: "Lugha",
   aboutLabel: "01 - kuhusu",
   aboutHeading: "CitraOS ni nini?",
   aboutBody1:
-    "CitraOS ni mfumo wa uendeshaji wa bare-metal wa x86 (i686) uliojengwa tangu mwanzo. Huanzisha moja kwa moja kwenye mashine halisi au chini ya QEMU bila mfumo mwingine wa uendeshaji. Kila baiti ya kiini, kutoka mkabidhiano wa GRUB hadi ganda la kuingiliana, imeandikwa kwa mkono kwa C++17 na x86 assembly.",
+    "CitraOS ni mradi huru wa uhandisi wa mifumo: mfano mdogo wa mfumo wa uendeshaji wa x86 (i686) usiotegemea mfumo mwingine. Huanza kutoka picha ya GRUB Multiboot chini ya QEMU au kwenye maunzi ya BIOS. Kiini kimeandikwa kwa C++17 na lugha ya mashine ya NASM na hutoa ganda la maandishi juu ya huduma chache za kiini.",
   aboutBody2:
-    "Ni mradi wa hobby wa chanzo wazi wa Andrew Aliela, uliojengwa ili kuonyesha dhana za msingi za mifumo ya uendeshaji: kukatiza, usimamizi wa kumbukumbu, kazi nyingi kwa wakati mmoja, mifumo ya faili na usalama. Yote hii inafaa katika maelfu machache ya mistari ya kanuni isiyoegemea mfumo.",
+    "Kiini, mkabidhiano wa kuanzisha, kitenga cha kumbukumbu, ratibu wa ushirikiano, mfumo wa faili kwenye kumbukumbu na ganda ni kazi ya awali iliyojengwa juu ya GRUB/Multiboot na zana ya kawaida ya kikusanyaji cha i686-elf. Ni mfano wa utafiti, si mfumo wa matumizi ya jumla wala bidhaa ya usalama.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - vipengele",
-  featuresHeading: "Kilicho ndani",
+  featuresHeading: "Kilichotekelezwa",
   featuresBody:
-    "Kila sehemu imetekelezwa tangu mwanzo. Hakuna kiini kilichokopwa, hakuna kanuni za zamani. Uhandisi wa bare-metal tu.",
+    "Kiini, mkabidhiano wa kuanzisha, kitenga, ratibu, mfumo wa faili na ganda ni kazi ya awali. Ujenzi unategemea GRUB/Multiboot kwa kuanzisha na zana ya kawaida ya i686-elf, NASM na CMake. Hakuna dai la utayari wa uzalishaji hapa.",
   features: [
     {
-      title: "Kuanzisha Bare-Metal",
+      title: "Kuingia bila mfumo mwingine",
       description:
-        "Mkabidhiano unaozingatia multiboot kupitia GRUB. Citra inachukua udhibiti wa mashine tangu maagizo ya kwanza, bila mfumo mwingine wa uendeshaji chini yake.",
+        "Mkabidhiano wa GRUB Multiboot. boot.asm huandaa rafu na kuita kernel_main, ambayo inamiliki mashine kuanzia hapo.",
     },
     {
-      title: "Tabaka la Kufupisha Maunzi",
+      title: "Kukatiza",
       description:
-        "Onyesho la maandishi la VGA moja kwa moja na viendeshi vya kibodi vya PS/2 huzungumza na maunzi halisi, bila simu za BIOS baada ya kuanzisha.",
+        "IDT yenye milango 256, uwekaji upya wa PIC, PIT ya 100 Hz na viunga vya IRQ vya lugha ya mashine.",
     },
     {
-      title: "Mfumo wa Kukatiza",
+      title: "Kibodi na onyesho",
       description:
-        "IDT kamili yenye uwekaji upya wa PIC na ushughulikiaji wa IRQ huelekeza kila kukatiza kwa maunzi kupitia kiini.",
+        "Msimbo wa skana wa PS/2 seti 1 unaotafsiriwa kwenye IRQ 1, na onyesho la maandishi la VGA 80x25 lenye rangi 16.",
     },
     {
-      title: "Usimamizi wa Kumbukumbu",
+      title: "Kitenga cha kumbukumbu",
       description:
-        "Kitenga kumbukumbu maalum cha KB 64 husimamia kumbukumbu ya kiini kwa ugawaji na uachishaji wazi.",
+        "Kitenga cha bitmap cha KB 64: vitalu 1,024 visivyobadilika vya baiti 64 na ugawaji na uachishaji wazi.",
     },
     {
-      title: "Kazi Nyingi",
+      title: "Kazi za ushirikiano",
       description:
-        "Ratibu wa ushirikiano hushughulikia hadi kazi 16 kwa wakati mmoja na ubadilishaji kamili wa muktadha.",
+        "Nafasi 16 za kazi zenye yield, kill na ubadilishaji wa muktadha. Ratibu ni wa ushirikiano, si wa kukaribisha.",
     },
     {
-      title: "Mfumo wa Faili",
+      title: "Mfumo wa faili kwenye kumbukumbu",
       description:
-        "Mfumo wa faili wa inode kwenye kumbukumbu hutoa hifadhi iliyopangwa kwa viwango bila kiendeshi cha diski.",
+        "Jedwali tambarare la faili 64, majina ya herufi 32 na KB 4 kila moja. Hakuna folda, kiendeshi cha diski wala uhifadhi wa kudumu.",
     },
     {
-      title: "Injini ya Usalama",
+      title: "Skana ya saini",
       description:
-        "Skana inayotumia saini hukagua maudhui yanayopakiwa dhidi ya mifumo inayojulikana kuwa hatari wakati wa uendeshaji.",
+        "Hulinganisha mifumo ya baiti za hex na maudhui ya faili na kuweka karantini kwa kubadilisha jina. Ulinganisho wa mifumo tu; hakuna kutenganisha.",
     },
     {
-      title: "Ganda la Kuingiliana",
+      title: "Ganda la kuingiliana",
       description:
-        "Ganda lililojengwa ndani lenye amri 14 za kuchunguza mfumo, ikiwa ni pamoja na kutupa kumbukumbu na orodha ya kazi.",
+        "Amri 15 zilizojengwa ndani kwa kumbukumbu, kazi, faili, skana na kuwasha upya.",
     },
   ],
-  specsLabel: "03 - teknolojia zilizotumika",
+  specsLabel: "03 - teknolojia",
   specsHeading: "Vipimo vya mfumo",
   specs: [
     { key: "Usanifu", value: "x86 (i686)" },
-    { key: "Lugha", value: "C++17 + x86 Assembly" },
+    { key: "Lugha", value: "C++17 + lugha ya mashine ya NASM" },
     { key: "Onyesho", value: "Hali ya maandishi ya VGA 80x25" },
-    { key: "Kumbukumbu", value: "Kitenga maalum cha KB 64" },
-    { key: "Kazi", value: "Hadi 16" },
-    { key: "Kikusanyaji", value: "i686-elf-gcc/g++" },
+    { key: "Kumbukumbu", value: "Kitenga cha KB 64" },
+    { key: "Kazi", value: "16 (ushirikiano)" },
+    { key: "Mfumo wa faili", value: "Tambarare, kwenye kumbukumbu" },
+    { key: "Ganda", value: "Amri 15" },
+    { key: "Chanzo", value: "Mistari 2,888 / faili 24" },
+    { key: "Leseni", value: "MIT" },
   ],
-  ctaLabel: "04 - anza",
-  ctaHeading: "Ianzishe mwenyewe",
+  scannerLabel: "04 - wigo wa skana",
+  scannerHeading: "Skana ya saini hufanya nini",
+  scannerBody:
+    "Ni kilinganishi cha mifumo ya baiti ndani ya kiini, si mpaka wa usalama. Husoma faili kutoka mfumo wa faili wa kumbukumbu, hutafuta mifumo ya baiti za hex iliyopakiwa kutoka faili ya saini ya maandishi, na huripoti ulinganifu wa kwanza pamoja na kiwango. Karantini hubadilisha jina la faili katika jedwali lilelile; monitor ni kazi ya ushirikiano inayoskena tena.",
+  scannerPoints: [
+    "Huskena: maudhui ya faili kwenye mfumo wa kumbukumbu, katika bafa za baiti 4,096.",
+    "Saini: mistari ya Name|HexPattern|Severity kutoka signatures.db, mifano minne kwa chaguo-msingi.",
+    "Huripoti: saini ya kwanza inayolingana, nafasi na kiwango (LOW hadi CRITICAL).",
+    "Haikutolewa: kutenganisha, kutenganisha mapendeleo, sandbox, ulinzi wa kumbukumbu au kumbukumbu ya ukaguzi ya kudumu.",
+  ],
+  evidenceLabel: "05 - ushahidi",
+  evidenceHeading: "Imethibitishwa katika QEMU",
+  evidenceBody:
+    "Matokeo halisi ya serial kutoka ujenzi wa mti huu tarehe 2026-12-09, kwa TCG bila KVM. Ganda huonekana kwenye konsoli ya VGA; ni uchunguzi wa kiini pekee unaoenda COM1.",
+  evidenceCaption:
+    "Matokeo ya ujenzi: citra.bin baiti 42,764; citra.iso baiti 5,109,760.",
+  evidenceNote:
+    "Hakuna picha, kumbukumbu ya serial au kumbukumbu ya kuanzisha kutoka maunzi halisi katika hazina. Utaratibu wa kuandika USB umeandikwa humo; kuanzisha kwenye maunzi hakuthibitishwa. Kumbukumbu kamili na hatua za ujenzi ziko kwenye README ya hazina.",
+  limitsLabel: "06 - mipaka",
+  limitsHeading: "Mipaka inayojulikana",
+  limitsBody:
+    "Mipaka hii ni halisi na ya kukusudia. CitraOS ni mfano, si mfumo kamili.",
+  limits: [
+    "Ratibu wa ushirikiano: kazi lazima zikubali kuachia; hakuna kukaribisha wala kipaumbele.",
+    "Hakuna ulinzi wa kumbukumbu: hakuna paging, hali ya mtumiaji wala mpaka wa syscall; kila kitu hukimbia katika ring 0.",
+    "Mfumo wa faili tambarare wa kumbukumbu: faili 64, KB 4 kila moja; data hupotea baada ya kuwasha upya.",
+    "Kitenga cha KB 64: vitalu 1,024 visivyobadilika vya baiti 64.",
+    "Msingi mmoja, hali ya maandishi pekee, hakuna mtandao.",
+    "Skana ni ulinganisho wa mifumo pekee, na saini nne za mfano.",
+    "Majaribio matatu ya hesabu; hakuna majaribio ya kiini wala ya kuanzisha.",
+    "Hakuna uthibitisho wa maunzi uliorekodiwa.",
+  ],
+  roadmapLabel: "07 - mpango",
+  roadmapHeading: "Mpango wa maendeleo",
+  roadmapBody: "Umepangwa kwa manufaa, si tarehe zilizoahidiwa.",
+  roadmap: [
+    "Zana ya majaribio ya kiini katika QEMU inayoendeshwa na kumbukumbu za serial.",
+    "Paging, nafasi ya anwani ya mtumiaji na njia ya kuingia ya syscall.",
+    "Ratibu wa kukaribisha unaoendeshwa na PIT.",
+    "Kiendeshi cha ATA PIO na mfumo wa faili wa kudumu kwenye diski.",
+    "Uthibitisho wa maunzi uliorekodiwa kwenye mashine iliyotajwa.",
+    "Hali ya ganda inayotumia serial kwa matumizi bila kichwa.",
+  ],
+  ctaLabel: "08 - chanzo",
+  ctaHeading: "Soma chanzo",
   ctaBody:
-    "Chanzo kiko wazi na ujenzi unaweza kurudiwa. Nakili hazina, ikusanye kwa zana ya i686-elf, na uianzishe kwenye QEMU, au fuata nyaraka.",
-  ctaPrimary: "Tazama kwenye GitHub",
-  ctaSecondary: "Tembelea Tovuti ya Moja kwa Moja",
-  footerLeft: "$ citra-os - mfumo wa hobby wa chanzo wazi wa Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "Hazina ya umma ina kiini kamili, maelekezo halisi ya ujenzi na QEMU, ushahidi wa majaribio, mipaka na mpango. Marejeleo ya amri za ganda yako kwenye README.",
+  ctaPrimary: "Tazama hazina",
+  ctaSecondary: "Marejeleo ya amri za ganda",
+  footerLeft: "$ citra-os - mradi huru wa uhandisi wa mifumo na Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Hauhusiani na emulator ya Citra. Kufanana kwa jina ni bahati mbaya.",
 };
 
 const fr: Dictionary = {
-  metaTitle: "CitraOS - Système d'exploitation bare-metal",
+  metaTitle: "CitraOS - Noyau et shell i686 minimalistes",
   metaDescription:
-    "CitraOS - Un système d'exploitation x86 bare-metal construit de zéro en C++ et assembleur x86.",
+    "CitraOS est un projet indépendant d'ingénierie système : un noyau et un shell x86 minimalistes en C++17 et NASM. Source, limites et instructions de compilation publiées.",
   brand: "CitraOS",
+  navSource: "source",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "Un système d'exploitation bare-metal construit de zéro",
+  heroTagline: "Un noyau et un shell x86 minimalistes, sans système hôte",
   heroBody:
-    "Un noyau x86 minimaliste écrit en C++17 et en assembleur x86. Il démarre directement sur le matériel ou sous QEMU, sans système d'exploitation hôte.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: transfert multiboot" },
-    { kind: "ok", text: "citra: mode texte VGA 80x25" },
-    { kind: "ok", text: "citra: idt - 256 portes" },
-    { kind: "ok", text: "citra: allocateur de tas - 64 Ko" },
-    { kind: "ok", text: "citra: ordonnanceur - 16 tâches" },
-    { kind: "ok", text: "citra: système de fichiers en mémoire" },
-    { kind: "ok", text: "citra: analyseur de sécurité armé" },
-    { kind: "ready", text: "citra: shell prêt - 14 commandes" },
-  ],
+    "Un projet indépendant d'ingénierie système : un noyau i686 écrit en C++17 et en assembleur NASM. Il démarre depuis GRUB sous QEMU ou sur du matériel BIOS, sans système d'exploitation hôte en dessous.",
+  terminalLabel: "qemu - journal série",
+  bootLog: BOOT_LOG,
   languageLabel: "Langue",
   aboutLabel: "01 - à propos",
   aboutHeading: "Qu'est-ce que CitraOS ?",
   aboutBody1:
-    "CitraOS est un système d'exploitation bare-metal pour matériel x86 (i686) construit de zéro. Il démarre directement sur de vraies machines ou sous QEMU, sans système d'exploitation sous-jacent. Chaque octet du noyau, du transfert GRUB au shell interactif, est écrit à la main en C++17 et en assembleur x86.",
+    "CitraOS est un projet indépendant d'ingénierie système : un prototype minimal de système d'exploitation pour x86 (i686). Il démarre depuis une image GRUB Multiboot sous QEMU ou sur du matériel BIOS. Le noyau est écrit en C++17 et en assembleur NASM et expose un shell texte au-dessus d'un petit ensemble de services noyau.",
   aboutBody2:
-    "C'est un projet de loisir open source d'Andrew Aliela, créé pour démontrer les concepts fondamentaux des systèmes d'exploitation : interruptions, gestion de la mémoire, multitâche, systèmes de fichiers et sécurité. Tout tient en quelques milliers de lignes de code autonome.",
+    "Le noyau, le transfert de démarrage, l'allocateur de tas, l'ordonnanceur coopératif, le système de fichiers en mémoire et le shell sont un travail original construit sur GRUB/Multiboot et une chaîne de compilation croisée i686-elf standard. C'est un prototype de recherche, pas un OS généraliste ni un produit de sécurité.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - fonctionnalités",
-  featuresHeading: "Sous le capot",
+  featuresHeading: "Ce qui est implémenté",
   featuresBody:
-    "Chaque sous-système est implémenté de zéro. Aucun noyau emprunté, aucun code hérité. Rien que de l'ingénierie bare-metal.",
+    "Le noyau, le transfert de démarrage, l'allocateur, l'ordonnanceur, le système de fichiers et le shell sont un travail original. La compilation repose sur GRUB/Multiboot pour le démarrage et sur une chaîne i686-elf standard, NASM et CMake. Rien ici ne prétend à une maturité de production.",
   features: [
     {
-      title: "Démarrage bare-metal",
+      title: "Entrée bare-metal",
       description:
-        "Transfert conforme multiboot via GRUB. Citra prend le contrôle de la machine dès la première instruction, sans système d'exploitation hôte.",
+        "Transfert GRUB Multiboot. boot.asm prépare la pile et appelle kernel_main, qui prend ensuite le contrôle de la machine.",
     },
     {
-      title: "Couche d'abstraction matérielle",
+      title: "Interruptions",
       description:
-        "L'affichage en mode texte VGA et les pilotes de clavier PS/2 parlent directement au matériel réel, sans appels BIOS après le démarrage.",
+        "Une IDT de 256 portes, un remappage du PIC, un PIT à 100 Hz et des stub IRQ en assembleur.",
     },
     {
-      title: "Système d'interruptions",
+      title: "Clavier et affichage",
       description:
-        "Une IDT complète avec remappage du PIC et gestion des IRQ achemine chaque interruption matérielle vers le noyau.",
+        "Le jeu de codes PS/2 1 traduit sur IRQ 1, et une sortie texte VGA 80x25 directe en 16 couleurs.",
     },
     {
-      title: "Gestion de la mémoire",
+      title: "Allocateur de tas",
       description:
-        "Un allocateur de tas personnalisé de 64 Ko gère la mémoire du noyau avec allocation et libération explicites.",
+        "Un allocateur bitmap de 64 Ko : 1 024 blocs fixes de 64 octets avec allocation et libération explicites.",
     },
     {
-      title: "Multitâche",
+      title: "Tâches coopératives",
       description:
-        "Un ordonnanceur coopératif jongle avec jusqu'à 16 tâches simultanées et un changement de contexte complet.",
+        "16 emplacements de tâches avec yield, kill et changement de contexte. L'ordonnancement est coopératif, pas préemptif.",
     },
     {
-      title: "Système de fichiers",
+      title: "Système de fichiers en mémoire",
       description:
-        "Un système de fichiers en mémoire basé sur les inodes offre un stockage hiérarchique sans pilote de disque.",
+        "Une table plate de 64 fichiers, noms de 32 caractères et 4 Ko chacun. Pas de répertoires, pas de pilote disque, pas de persistance.",
     },
     {
-      title: "Moteur de sécurité",
+      title: "Analyseur de signatures",
       description:
-        "Un analyseur basé sur les signatures inspecte le contenu chargé par rapport à des motifs connus comme malveillants pendant l'exécution.",
+        "Compare des motifs d'octets hexadécimaux au contenu des fichiers et met en quarantaine en renommant. Correspondance de motifs seulement ; aucune isolation.",
     },
     {
       title: "Shell interactif",
       description:
-        "Un shell intégré avec 14 commandes pour explorer le système, dont les vidages mémoire et la liste des tâches.",
+        "15 commandes intégrées pour la mémoire, les tâches, les fichiers, l'analyseur et le redémarrage.",
     },
   ],
   specsLabel: "03 - pile technique",
   specsHeading: "Spécifications du système",
   specs: [
     { key: "Architecture", value: "x86 (i686)" },
-    { key: "Langage", value: "C++17 + assembleur x86" },
+    { key: "Langage", value: "C++17 + assembleur NASM" },
     { key: "Affichage", value: "Mode texte VGA 80x25" },
-    { key: "Mémoire", value: "Tas personnalisé de 64 Ko" },
-    { key: "Tâches", value: "16 max." },
-    { key: "Compilateur", value: "i686-elf-gcc/g++" },
+    { key: "Mémoire", value: "Tas de 64 Ko" },
+    { key: "Tâches", value: "16 (coopératives)" },
+    { key: "Système de fichiers", value: "Plat, en mémoire" },
+    { key: "Shell", value: "15 commandes" },
+    { key: "Source", value: "2 888 lignes / 24 fichiers" },
+    { key: "Licence", value: "MIT" },
   ],
-  ctaLabel: "04 - pour commencer",
-  ctaHeading: "Démarrez-le vous-même",
+  scannerLabel: "04 - portée de l'analyseur",
+  scannerHeading: "Ce que fait l'analyseur de signatures",
+  scannerBody:
+    "C'est un comparateur de motifs d'octets dans le noyau, pas une frontière de sécurité. Il lit les fichiers du système en mémoire, cherche des motifs d'octets hexadécimaux chargés depuis un fichier de signatures texte, et signale la première correspondance avec une sévérité. La quarantaine renomme le fichier dans la même table ; le moniteur est une tâche coopérative qui réanalyse.",
+  scannerPoints: [
+    "Analyse : le contenu des fichiers du système en mémoire, par tampons de 4 096 octets.",
+    "Signatures : lignes Name|HexPattern|Severity de signatures.db, quatre exemples par défaut.",
+    "Signale : la première signature correspondante, son décalage et sa sévérité (LOW à CRITICAL).",
+    "Non fourni : isolation, séparation des privilèges, bac à sable, protection mémoire ou journal d'audit durable.",
+  ],
+  evidenceLabel: "05 - preuves",
+  evidenceHeading: "Vérifié dans QEMU",
+  evidenceBody:
+    "Sortie série réelle d'une compilation de cet arbre le 2026-12-09, avec TCG sans KVM. Le shell s'affiche sur la console VGA ; seuls les diagnostics du noyau passent par COM1.",
+  evidenceCaption:
+    "Artefacts : citra.bin 42 764 octets ; citra.iso 5 109 760 octets.",
+  evidenceNote:
+    "Aucune photo, capture série ou journal de démarrage matériel n'existe dans le dépôt. La procédure d'écriture USB y est documentée ; le démarrage matériel reste non vérifié. La transcription complète et les étapes de compilation sont dans le README du dépôt.",
+  limitsLabel: "06 - limites",
+  limitsHeading: "Limites connues",
+  limitsBody:
+    "Ces limites sont réelles et assumées. CitraOS est un prototype, pas un système fini.",
+  limits: [
+    "Ordonnancement coopératif : les tâches doivent céder ; ni préemption ni priorité.",
+    "Aucune protection mémoire : ni pagination, ni mode utilisateur, ni frontière syscall ; tout tourne en ring 0.",
+    "Système de fichiers plat en mémoire : 64 fichiers de 4 Ko ; données perdues au redémarrage.",
+    "Tas de 64 Ko : 1 024 blocs fixes de 64 octets.",
+    "Un seul cœur, mode texte uniquement, aucun réseau.",
+    "L'analyseur ne fait que de la correspondance de motifs, avec quatre signatures d'exemple.",
+    "Trois tests unitaires arithmétiques ; aucune suite de tests noyau ou démarrage.",
+    "Aucune validation matérielle enregistrée.",
+  ],
+  roadmapLabel: "07 - feuille de route",
+  roadmapHeading: "Feuille de route",
+  roadmapBody: "Classée par utilité, sans dates promises.",
+  roadmap: [
+    "Un banc de tests noyau dans QEMU piloté par les transcriptions série.",
+    "Pagination, espace d'adressage utilisateur et chemin d'entrée syscall.",
+    "Ordonnancement préemptif piloté par le PIT.",
+    "Un pilote ATA PIO et un système de fichiers persistant sur disque.",
+    "Une validation matérielle enregistrée sur une machine nommée.",
+    "Un mode shell sur série pour un usage sans écran.",
+  ],
+  ctaLabel: "08 - source",
+  ctaHeading: "Lire le source",
   ctaBody:
-    "Le source est ouvert et la compilation est reproductible. Clonez le dépôt, compilez avec la chaîne d'outils i686-elf et démarrez-le dans QEMU, ou suivez la documentation.",
-  ctaPrimary: "Voir sur GitHub",
-  ctaSecondary: "Visiter le site en direct",
-  footerLeft: "$ citra-os - OS de loisir open source par Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "Le dépôt public contient le noyau complet, les instructions exactes de compilation et QEMU, les preuves de test, les limites et la feuille de route. La référence des commandes du shell est dans le README.",
+  ctaPrimary: "Voir le dépôt",
+  ctaSecondary: "Référence des commandes",
+  footerLeft: "$ citra-os - projet indépendant d'ingénierie système par Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Non affilié à l'émulateur Citra. La ressemblance des noms est fortuite.",
 };
 
 const es: Dictionary = {
-  metaTitle: "CitraOS - Sistema operativo bare-metal",
+  metaTitle: "CitraOS - Núcleo y shell i686 minimalistas",
   metaDescription:
-    "CitraOS - Un sistema operativo x86 bare-metal construido desde cero en C++ y ensamblador x86.",
+    "CitraOS es un proyecto independiente de ingeniería de sistemas: un núcleo y un shell x86 minimalistas en C++17 y NASM. Código, límites e instrucciones de compilación publicados.",
   brand: "CitraOS",
+  navSource: "código",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "Un sistema operativo bare-metal construido desde cero",
+  heroTagline: "Un núcleo y un shell x86 minimalistas, sin sistema anfitrión",
   heroBody:
-    "Un kernel x86 minimalista escrito en C++17 y ensamblador x86. Arranca directamente en el hardware o bajo QEMU, sin ningún sistema operativo anfitrión.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: entrega multiboot" },
-    { kind: "ok", text: "citra: modo texto VGA 80x25" },
-    { kind: "ok", text: "citra: idt - 256 puertas" },
-    { kind: "ok", text: "citra: asignador de montón - 64 KB" },
-    { kind: "ok", text: "citra: planificador - 16 tareas" },
-    { kind: "ok", text: "citra: sistema de archivos en memoria" },
-    { kind: "ok", text: "citra: escáner de seguridad activado" },
-    { kind: "ready", text: "citra: shell listo - 14 comandos" },
-  ],
+    "Un proyecto independiente de ingeniería de sistemas: un núcleo i686 escrito en C++17 y ensamblador NASM. Arranca desde GRUB bajo QEMU o en hardware BIOS, sin sistema operativo anfitrión debajo.",
+  terminalLabel: "qemu - registro serie",
+  bootLog: BOOT_LOG,
   languageLabel: "Idioma",
   aboutLabel: "01 - acerca de",
   aboutHeading: "¿Qué es CitraOS?",
   aboutBody1:
-    "CitraOS es un sistema operativo bare-metal para hardware x86 (i686) construido desde cero. Arranca directamente en máquinas reales o bajo QEMU, sin ningún sistema operativo subyacente. Cada byte del kernel, desde la entrega de GRUB hasta el shell interactivo, está escrito a mano en C++17 y ensamblador x86.",
+    "CitraOS es un proyecto independiente de ingeniería de sistemas: un prototipo mínimo de sistema operativo para x86 (i686). Arranca desde una imagen GRUB Multiboot bajo QEMU o en hardware BIOS. El núcleo está escrito en C++17 y ensamblador NASM y expone un shell de texto sobre un pequeño conjunto de servicios del núcleo.",
   aboutBody2:
-    "Es un proyecto de afición de código abierto de Andrew Aliela, creado para demostrar los conceptos fundamentales de los sistemas operativos: interrupciones, gestión de memoria, multitarea, sistemas de archivos y seguridad. Todo cabe en unos pocos miles de líneas de código autónomo.",
+    "El núcleo, la entrega de arranque, el asignador de montón, el planificador cooperativo, el sistema de archivos en memoria y el shell son trabajo original construido sobre GRUB/Multiboot y una cadena de compilación cruzada i686-elf estándar. Es un prototipo de investigación, no un SO de propósito general ni un producto de seguridad.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - características",
-  featuresHeading: "Qué hay bajo el capó",
+  featuresHeading: "Lo que está implementado",
   featuresBody:
-    "Cada subsistema está implementado desde cero. Sin kernels prestados, sin código heredado. Pura ingeniería bare-metal.",
+    "El núcleo, la entrega de arranque, el asignador, el planificador, el sistema de archivos y el shell son trabajo original. La compilación se apoya en GRUB/Multiboot para el arranque y en una cadena i686-elf estándar, NASM y CMake. Nada aquí afirma madurez de producción.",
   features: [
     {
-      title: "Arranque bare-metal",
+      title: "Entrada bare-metal",
       description:
-        "Entrega compatible con multiboot mediante GRUB. Citra toma el control de la máquina desde la primera instrucción, sin sistema operativo anfitrión.",
+        "Entrega GRUB Multiboot. boot.asm prepara la pila y llama a kernel_main, que toma el control de la máquina desde ahí.",
     },
     {
-      title: "Capa de abstracción de hardware",
+      title: "Interrupciones",
       description:
-        "La pantalla en modo texto VGA y los controladores de teclado PS/2 se comunican con el hardware real, sin llamadas BIOS tras el arranque.",
+        "Una IDT de 256 puertas, remapeo del PIC, un PIT a 100 Hz y stubs de IRQ en ensamblador.",
     },
     {
-      title: "Sistema de interrupciones",
+      title: "Teclado y pantalla",
       description:
-        "Una IDT completa con remapeo del PIC y gestión de IRQ enruta cada interrupción de hardware a través del kernel.",
+        "El conjunto de códigos PS/2 1 traducido en IRQ 1, y salida de texto VGA 80x25 directa en 16 colores.",
     },
     {
-      title: "Gestión de memoria",
+      title: "Asignador de montón",
       description:
-        "Un asignador de montón personalizado de 64 KB gestiona la memoria del kernel con asignación y liberación explícitas.",
+        "Un asignador de mapa de bits de 64 KB: 1.024 bloques fijos de 64 bytes con reserva y liberación explícitas.",
     },
     {
-      title: "Multitarea",
+      title: "Tareas cooperativas",
       description:
-        "Un planificador cooperativo gestiona hasta 16 tareas simultáneas con cambio de contexto completo.",
+        "16 ranuras de tareas con yield, kill y cambio de contexto. La planificación es cooperativa, no apropiativa.",
     },
     {
-      title: "Sistema de archivos",
+      title: "Sistema de archivos en memoria",
       description:
-        "Un sistema de archivos en memoria basado en inodes ofrece almacenamiento jerárquico sin controlador de disco.",
+        "Una tabla plana de 64 archivos, nombres de 32 caracteres y 4 KB cada uno. Sin directorios, sin controlador de disco, sin persistencia.",
     },
     {
-      title: "Motor de seguridad",
+      title: "Escáner de firmas",
       description:
-        "Un escáner basado en firmas inspecciona el contenido cargado buscando patrones maliciosos conocidos en tiempo de ejecución.",
+        "Compara patrones de bytes hexadecimales con el contenido de los archivos y pone en cuarentena renombrando. Solo coincidencia de patrones; sin aislamiento.",
     },
     {
       title: "Shell interactivo",
       description:
-        "Un shell integrado con 14 comandos para explorar el sistema, incluidos volcados de memoria y listado de tareas.",
+        "15 comandos integrados para memoria, tareas, archivos, el escáner y reinicio.",
     },
   ],
-  specsLabel: "03 - stack tecnológico",
+  specsLabel: "03 - pila tecnológica",
   specsHeading: "Especificaciones del sistema",
   specs: [
     { key: "Arquitectura", value: "x86 (i686)" },
-    { key: "Lenguaje", value: "C++17 + ensamblador x86" },
+    { key: "Lenguaje", value: "C++17 + ensamblador NASM" },
     { key: "Pantalla", value: "Modo texto VGA 80x25" },
-    { key: "Memoria", value: "Montón personalizado de 64 KB" },
-    { key: "Tareas", value: "16 como máximo" },
-    { key: "Compilador", value: "i686-elf-gcc/g++" },
+    { key: "Memoria", value: "Montón de 64 KB" },
+    { key: "Tareas", value: "16 (cooperativas)" },
+    { key: "Sistema de archivos", value: "Plano, en memoria" },
+    { key: "Shell", value: "15 comandos" },
+    { key: "Código", value: "2.888 líneas / 24 archivos" },
+    { key: "Licencia", value: "MIT" },
   ],
-  ctaLabel: "04 - empezar",
-  ctaHeading: "Arráncalo tú mismo",
+  scannerLabel: "04 - alcance del escáner",
+  scannerHeading: "Qué hace el escáner de firmas",
+  scannerBody:
+    "Es un comparador de patrones de bytes dentro del núcleo, no una frontera de seguridad. Lee archivos del sistema en memoria, busca patrones de bytes hexadecimales cargados desde un archivo de firmas de texto y reporta la primera coincidencia con una severidad. La cuarentena renombra el archivo en la misma tabla; el monitor es una tarea cooperativa que vuelve a escanear.",
+  scannerPoints: [
+    "Escanea: el contenido de los archivos del sistema en memoria, en búferes de 4.096 bytes.",
+    "Firmas: líneas Name|HexPattern|Severity de signatures.db, cuatro ejemplos por defecto.",
+    "Reporta: la primera firma coincidente, su desplazamiento y su severidad (LOW a CRITICAL).",
+    "No incluye: aislamiento, separación de privilegios, sandbox, protección de memoria ni registro de auditoría duradero.",
+  ],
+  evidenceLabel: "05 - evidencia",
+  evidenceHeading: "Verificado en QEMU",
+  evidenceBody:
+    "Salida serie real de una compilación de este árbol el 2026-12-09, con TCG sin KVM. El shell se muestra en la consola VGA; solo los diagnósticos del núcleo van a COM1.",
+  evidenceCaption:
+    "Artefactos: citra.bin 42.764 bytes; citra.iso 5.109.760 bytes.",
+  evidenceNote:
+    "No existe en el repositorio ninguna foto, captura serie ni registro de arranque de hardware físico. El procedimiento de escritura USB está documentado allí; el arranque en hardware sigue sin verificar. La transcripción completa y los pasos de compilación están en el README del repositorio.",
+  limitsLabel: "06 - límites",
+  limitsHeading: "Limitaciones conocidas",
+  limitsBody:
+    "Estos límites son reales y deliberados. CitraOS es un prototipo, no un sistema terminado.",
+  limits: [
+    "Planificación cooperativa: las tareas deben ceder; no hay apropiamiento ni prioridad.",
+    "Sin protección de memoria: sin paginación, modo usuario ni frontera de syscall; todo corre en ring 0.",
+    "Sistema de archivos plano en memoria: 64 archivos de 4 KB; los datos se pierden al reiniciar.",
+    "Montón de 64 KB: 1.024 bloques fijos de 64 bytes.",
+    "Un solo núcleo, solo modo texto, sin red.",
+    "El escáner solo hace coincidencia de patrones, con cuatro firmas de ejemplo.",
+    "Tres pruebas unitarias aritméticas; sin suite de pruebas de núcleo ni de arranque.",
+    "Sin validación de hardware registrada.",
+  ],
+  roadmapLabel: "07 - hoja de ruta",
+  roadmapHeading: "Hoja de ruta",
+  roadmapBody: "Ordenada por utilidad, sin fechas prometidas.",
+  roadmap: [
+    "Un banco de pruebas de núcleo en QEMU guiado por transcripciones serie.",
+    "Paginación, espacio de direcciones de usuario y ruta de entrada de syscall.",
+    "Planificación apropiativa guiada por el PIT.",
+    "Un controlador ATA PIO y un sistema de archivos persistente en disco.",
+    "Validación de hardware registrada en una máquina concreta.",
+    "Un modo de shell por serie para uso sin pantalla.",
+  ],
+  ctaLabel: "08 - código",
+  ctaHeading: "Lee el código",
   ctaBody:
-    "El código está abierto y la compilación es reproducible. Clona el repositorio, compílalo con la cadena de herramientas i686-elf y arráncalo en QEMU, o sigue la documentación.",
-  ctaPrimary: "Ver en GitHub",
-  ctaSecondary: "Visitar el sitio en vivo",
-  footerLeft: "$ citra-os - OS de afición de código abierto por Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "El repositorio público contiene el núcleo completo, las instrucciones exactas de compilación y QEMU, la evidencia de pruebas, los límites y la hoja de ruta. La referencia de comandos del shell está en el README.",
+  ctaPrimary: "Ver el repositorio",
+  ctaSecondary: "Referencia de comandos",
+  footerLeft: "$ citra-os - proyecto independiente de ingeniería de sistemas por Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "No está afiliado al emulador Citra. La similitud del nombre es casual.",
 };
 
 const de: Dictionary = {
-  metaTitle: "CitraOS - Bare-Metal-Betriebssystem",
+  metaTitle: "CitraOS - Minimaler i686-Kernel und Shell",
   metaDescription:
-    "CitraOS - Ein von Grund auf in C++ und x86-Assembler entwickeltes Bare-Metal-x86-Betriebssystem.",
+    "CitraOS ist ein unabhängiges Systemtechnik-Projekt: ein minimaler freistehender x86-Kernel und eine Shell in C++17 und NASM. Quellcode, Grenzen und Bauanleitung sind veröffentlicht.",
   brand: "CitraOS",
+  navSource: "Quellcode",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "Ein von Grund auf entwickeltes Bare-Metal-Betriebssystem",
+  heroTagline: "Ein minimaler freistehender x86-Kernel und eine Shell",
   heroBody:
-    "Ein minimalistischer x86-Kernel, geschrieben in C++17 und x86-Assembler. Er startet direkt auf der Hardware oder unter QEMU, ohne ein darunter liegendes Betriebssystem.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: Multiboot-Übergabe" },
-    { kind: "ok", text: "citra: VGA-Textmodus 80x25" },
-    { kind: "ok", text: "citra: IDT - 256 Gates" },
-    { kind: "ok", text: "citra: Heap-Allocator - 64 KB" },
-    { kind: "ok", text: "citra: Scheduler - 16 Aufgaben" },
-    { kind: "ok", text: "citra: Dateisystem im Speicher" },
-    { kind: "ok", text: "citra: Security-Scanner aktiv" },
-    { kind: "ready", text: "citra: Shell bereit - 14 Befehle" },
-  ],
+    "Ein unabhängiges Systemtechnik-Projekt: ein i686-Kernel in C++17 und NASM-Assembler. Er startet über GRUB unter QEMU oder auf BIOS-Hardware, ohne darunterliegendes Host-Betriebssystem.",
+  terminalLabel: "qemu - serielles Protokoll",
+  bootLog: BOOT_LOG,
   languageLabel: "Sprache",
   aboutLabel: "01 - über",
   aboutHeading: "Was ist CitraOS?",
   aboutBody1:
-    "CitraOS ist ein von Grund auf entwickeltes Bare-Metal-Betriebssystem für x86-Hardware (i686). Es startet direkt auf echten Maschinen oder unter QEMU, ohne ein darunter liegendes Betriebssystem. Jedes Byte des Kerns, von der GRUB-Übergabe bis zur interaktiven Shell, ist von Hand in C++17 und x86-Assembler geschrieben.",
+    "CitraOS ist ein unabhängiges Systemtechnik-Projekt: ein minimaler freistehender Betriebssystem-Prototyp für x86 (i686). Er startet aus einem GRUB-Multiboot-Image unter QEMU oder auf BIOS-Hardware. Der Kernel ist in C++17 und NASM-Assembler geschrieben und bietet eine Text-Shell über wenige Kernel-Dienste.",
   aboutBody2:
-    "Es ist ein Open-Source-Hobbyprojekt von Andrew Aliela, das die Grundkonzepte von Betriebssystemen demonstrieren soll: Interrupts, Speicherverwaltung, Multitasking, Dateisysteme und Sicherheit. All das passt in ein paar tausend Zeilen freistehenden Code.",
+    "Kernel, Boot-Übergabe, Heap-Allocator, kooperativer Scheduler, Dateisystem im Speicher und Shell sind eigene Arbeit auf Basis von GRUB/Multiboot und einer standardmäßigen i686-elf-Cross-Toolchain. Es ist ein Forschungsprototyp, kein Allzweck-OS und kein Sicherheitsprodukt.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - funktionen",
-  featuresHeading: "Was unter der Haube steckt",
+  featuresHeading: "Was implementiert ist",
   featuresBody:
-    "Jedes Subsystem ist von Grund auf implementiert. Keine geliehenen Kerne, kein Altcode. Reine Bare-Metal-Entwicklung.",
+    "Kernel, Boot-Übergabe, Allocator, Scheduler, Dateisystem und Shell sind eigene Arbeit. Der Bau stützt sich für den Start auf GRUB/Multiboot und auf eine standardmäßige i686-elf-Toolchain, NASM und CMake. Nichts hiervon behauptet Produktionsreife.",
   features: [
     {
-      title: "Bare-Metal-Boot",
+      title: "Bare-Metal-Einstieg",
       description:
-        "Multiboot-konforme Übergabe über GRUB. Citra übernimmt die Maschine ab der ersten Anweisung, ohne ein darunter liegendes Betriebssystem.",
+        "GRUB-Multiboot-Übergabe. boot.asm richtet den Stack ein und ruft kernel_main auf, das die Maschine übernimmt.",
     },
     {
-      title: "Hardware-Abstraktion",
+      title: "Interrupts",
       description:
-        "Direkte VGA-Textmodus-Ausgabe und PS/2-Tastaturtreiber sprechen die echte Hardware an, ohne BIOS-Aufrufe nach dem Start.",
+        "Eine IDT mit 256 Gates, PIC-Neuzuordnung, ein 100-Hz-PIT und IRQ-Stubs in Assembler.",
     },
     {
-      title: "Interrupt-System",
+      title: "Tastatur und Anzeige",
       description:
-        "Eine vollständige IDT mit PIC-Neuzuordnung und IRQ-Behandlung leitet jeden Hardware-Interrupt durch den Kernel.",
+        "PS/2-Scan-Code-Set 1 auf IRQ 1 übersetzt, und direkte VGA-Textausgabe 80x25 mit 16 Farben.",
     },
     {
-      title: "Speicherverwaltung",
+      title: "Heap-Allocator",
       description:
-        "Ein eigener 64-KB-Heap-Allocator verwaltet den Kernelspeicher mit expliziter Zuweisung und Freigabe.",
+        "Ein 64-KB-Bitmap-Allocator: 1.024 feste Blöcke zu 64 Byte mit explizitem Belegen und Freigeben.",
     },
     {
-      title: "Multitasking",
+      title: "Kooperative Aufgaben",
       description:
-        "Ein kooperativer Scheduler verwaltet bis zu 16 gleichzeitige Aufgaben mit vollständigem Kontextwechsel.",
+        "16 Aufgabenplätze mit yield, kill und Kontextwechsel. Die Planung ist kooperativ, nicht präemptiv.",
     },
     {
-      title: "Dateisystem",
+      title: "Dateisystem im Speicher",
       description:
-        "Ein Inode-basiertes Dateisystem im Speicher bietet hierarchische Ablage ohne Festplattentreiber.",
+        "Eine flache Tabelle mit 64 Dateien, 32-Zeichen-Namen und je 4 KB. Keine Verzeichnisse, kein Festplattentreiber, keine Persistenz.",
     },
     {
-      title: "Sicherheits-Engine",
+      title: "Signatur-Scanner",
       description:
-        "Ein signaturbasierter Scanner prüft geladene Inhalte zur Laufzeit gegen bekannte Schadensmuster.",
+        "Vergleicht Hex-Byte-Muster mit Dateiinhalten und quarantäniert durch Umbenennen. Nur Musterabgleich; keine Isolation.",
     },
     {
       title: "Interaktive Shell",
       description:
-        "Eine eingebaute Shell mit 14 Befehlen zum Erkunden des Systems, einschließlich Speicherauszügen und Aufgabenliste.",
+        "15 eingebaute Befehle für Speicher, Aufgaben, Dateien, den Scanner und Neustart.",
     },
   ],
   specsLabel: "03 - technik-stack",
   specsHeading: "Systemspezifikationen",
   specs: [
     { key: "Architektur", value: "x86 (i686)" },
-    { key: "Sprache", value: "C++17 + x86-Assembler" },
+    { key: "Sprache", value: "C++17 + NASM-Assembler" },
     { key: "Anzeige", value: "VGA-Textmodus 80x25" },
-    { key: "Speicher", value: "Eigener 64-KB-Heap" },
-    { key: "Aufgaben", value: "Max. 16" },
-    { key: "Compiler", value: "i686-elf-gcc/g++" },
+    { key: "Speicher", value: "64-KB-Heap" },
+    { key: "Aufgaben", value: "16 (kooperativ)" },
+    { key: "Dateisystem", value: "Flach, im Speicher" },
+    { key: "Shell", value: "15 Befehle" },
+    { key: "Quellcode", value: "2.888 Zeilen / 24 Dateien" },
+    { key: "Lizenz", value: "MIT" },
   ],
-  ctaLabel: "04 - loslegen",
-  ctaHeading: "Starte es selbst",
+  scannerLabel: "04 - Umfang des Scanners",
+  scannerHeading: "Was der Signatur-Scanner tut",
+  scannerBody:
+    "Er ist ein Byte-Musterabgleich im Kernel, keine Sicherheitsgrenze. Er liest Dateien aus dem Speicher-Dateisystem, sucht Hex-Byte-Muster aus einer Text-Signaturdatei und meldet den ersten Treffer mit einer Schweregrad. Quarantäne benennt die Datei in derselben Tabelle um; der Monitor ist eine kooperative Aufgabe, die erneut scannt.",
+  scannerPoints: [
+    "Scannt: Dateiinhalte im Speicher-Dateisystem, in 4.096-Byte-Puffern.",
+    "Signaturen: Name|HexPattern|Severity-Zeilen aus signatures.db, standardmäßig vier Beispiele.",
+    "Meldet: erste passende Signatur, Offset und Schweregrad (LOW bis CRITICAL).",
+    "Nicht vorhanden: Isolation, Privilegientrennung, Sandbox, Speicherschutz oder dauerhaftes Auditprotokoll.",
+  ],
+  evidenceLabel: "05 - Nachweis",
+  evidenceHeading: "In QEMU verifiziert",
+  evidenceBody:
+    "Echte serielle Ausgabe eines Builds dieses Baums am 2026-12-09, mit TCG ohne KVM. Die Shell erscheint auf der VGA-Konsole; nur Kernel-Diagnosen gehen über COM1.",
+  evidenceCaption:
+    "Artefakte: citra.bin 42.764 Byte; citra.iso 5.109.760 Byte.",
+  evidenceNote:
+    "Im Repository existiert kein Foto, keine serielle Aufzeichnung und kein Boot-Protokoll von physischer Hardware. Das USB-Schreibverfahren ist dort dokumentiert; der Hardware-Start bleibt unverifiziert. Vollständige Transkription und Bauschritte stehen im README des Repositories.",
+  limitsLabel: "06 - grenzen",
+  limitsHeading: "Bekannte Grenzen",
+  limitsBody:
+    "Diese Grenzen sind real und beabsichtigt. CitraOS ist ein Prototyp, kein fertiges System.",
+  limits: [
+    "Kooperative Planung: Aufgaben müssen abgeben; keine Präemption und keine Priorität.",
+    "Kein Speicherschutz: kein Paging, kein Usermode, keine Syscall-Grenze; alles läuft in Ring 0.",
+    "Flaches Dateisystem im Speicher: 64 Dateien zu 4 KB; Daten gehen beim Neustart verloren.",
+    "64-KB-Heap: 1.024 feste Blöcke zu 64 Byte.",
+    "Ein Kern, nur Textmodus, kein Netzwerk.",
+    "Der Scanner macht nur Musterabgleich, mit vier Beispielsignaturen.",
+    "Drei arithmetische Unit-Tests; keine Kernel- oder Boot-Testsuite.",
+    "Keine aufgezeichnete Hardware-Validierung.",
+  ],
+  roadmapLabel: "07 - roadmap",
+  roadmapHeading: "Roadmap",
+  roadmapBody: "Nach Nutzen geordnet, ohne zugesagte Termine.",
+  roadmap: [
+    "Eine QEMU-Kernel-Testumgebung auf Basis serieller Transkripte.",
+    "Paging, ein Usermode-Adressraum und ein Syscall-Einstiegspfad.",
+    "Präemptive Planung über den PIT.",
+    "Ein ATA-PIO-Treiber und ein dauerhaftes Dateisystem auf der Platte.",
+    "Aufgezeichnete Hardware-Validierung auf einem benannten Rechner.",
+    "Ein serieller Shell-Modus für den Betrieb ohne Bildschirm.",
+  ],
+  ctaLabel: "08 - quellcode",
+  ctaHeading: "Den Quellcode lesen",
   ctaBody:
-    "Der Quellcode ist offen und der Build reproduzierbar. Klone das Repository, kompiliere es mit der i686-elf-Toolchain und starte es in QEMU oder folge der Dokumentation.",
-  ctaPrimary: "Auf GitHub ansehen",
-  ctaSecondary: "Live-Seite besuchen",
-  footerLeft: "$ citra-os - Open-Source-Hobby-OS von Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "Das öffentliche Repository enthält den vollständigen Kernel, genaue Bau- und QEMU-Anweisungen, Testnachweise, Grenzen und Roadmap. Die Shell-Befehlsreferenz steht im README.",
+  ctaPrimary: "Repository ansehen",
+  ctaSecondary: "Shell-Befehlsreferenz",
+  footerLeft: "$ citra-os - unabhängiges Systemtechnik-Projekt von Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Nicht mit dem Citra-Emulator verbunden. Die Namensähnlichkeit ist zufällig.",
 };
 
 const ja: Dictionary = {
-  metaTitle: "CitraOS - ベアメタルオペレーティングシステム",
+  metaTitle: "CitraOS - 最小限のi686カーネルとシェル",
   metaDescription:
-    "CitraOS - C++とx86アセンブリでゼロから構築したベアメタルx86オペレーティングシステムです。",
+    "CitraOSは独立したシステムエンジニアリングプロジェクトです。C++17とNASMで書かれた最小限のx86カーネルとシェル。ソース、制約、ビルド手順を公開しています。",
   brand: "CitraOS",
+  navSource: "ソース",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "ゼロから構築したベアメタルオペレーティングシステム",
+  heroTagline: "最小限のx86カーネルとシェル",
   heroBody:
-    "C++17とx86アセンブリで書かれた最小限のx86カーネルです。ホストOSなしでハードウェア上またはQEMU上で直接起動します。",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: マルチブート引き渡し" },
-    { kind: "ok", text: "citra: VGAテキストモード 80x25" },
-    { kind: "ok", text: "citra: IDT - 256ゲート" },
-    { kind: "ok", text: "citra: ヒープアロケータ - 64 KB" },
-    { kind: "ok", text: "citra: スケジューラ - 16タスク" },
-    { kind: "ok", text: "citra: メモリ内ファイルシステム" },
-    { kind: "ok", text: "citra: セキュリティスキャナ起動" },
-    { kind: "ready", text: "citra: シェル準備完了 - 14コマンド" },
-  ],
+    "独立したシステムエンジニアリングプロジェクトです。i686カーネルをC++17とNASMアセンブリで記述しています。QEMUまたはBIOSハードウェア上でGRUBから起動し、下にホストOSはありません。",
+  terminalLabel: "qemu - シリアルログ",
+  bootLog: BOOT_LOG,
   languageLabel: "言語",
   aboutLabel: "01 - 概要",
   aboutHeading: "CitraOSとは？",
   aboutBody1:
-    "CitraOSはx86（i686）ハードウェア向けにゼロから構築されたベアメタルオペレーティングシステムです。実際のマシンやQEMU上で、基盤となるOSなしに直接起動します。GRUBからの引き渡しから対話型シェルまで、カーネルのすべてのバイトをC++17とx86アセンブリで手書きしています。",
+    "CitraOSは独立したシステムエンジニアリングプロジェクトで、x86（i686）向けの最小限のベアメタルOSプロトタイプです。QEMUまたはBIOSハードウェア上でGRUB Multibootイメージから起動します。カーネルはC++17とNASMアセンブリで書かれ、少数のカーネル機能の上にテキストシェルを提供します。",
   aboutBody2:
-    "これはAndrew Alielaによるオープンソースの趣味プロジェクトで、オペレーティングシステムの基本概念（割り込み、メモリ管理、マルチタスク、ファイルシステム、セキュリティ）を示すために作られました。すべて数千行の独立したコードに収まります。",
+    "カーネル、ブート引き渡し、ヒープアロケータ、協調型スケジューラ、メモリ内ファイルシステム、シェルは、GRUB/Multibootと標準的なi686-elfクロスコンパイラツールチェーン上に構築した独自の成果物です。研究用プロトタイプであり、汎用OSでもセキュリティ製品でもありません。",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - 機能",
-  featuresHeading: "内部の仕組み",
+  featuresHeading: "実装されているもの",
   featuresBody:
-    "すべてのサブシステムをゼロから実装しています。借りたカーネルもレガシーコードもありません。純粋なベアメタル開発です。",
+    "カーネル、ブート引き渡し、アロケータ、スケジューラ、ファイルシステム、シェルは独自の成果物です。ビルドは起動にGRUB/Multiboot、標準的なi686-elfツールチェーン、NASM、CMakeに依存します。本番品質を主張するものではありません。",
   features: [
     {
       title: "ベアメタル起動",
       description:
-        "GRUBによるマルチブート準拠の引き渡し。Citraは最初の命令からマシンの制御を握り、ホストOSは存在しません。",
+        "GRUB Multibootの引き渡し。boot.asmがスタックを用意してkernel_mainを呼び、そこからマシンを制御します。",
     },
     {
-      title: "ハードウェア抽象化",
+      title: "割り込み",
       description:
-        "VGAテキストモード表示とPS/2キーボードドライバが実際のハードウェアと直接通信し、起動後はBIOS呼び出しを行いません。",
+        "256ゲートのIDT、PICの再マッピング、100 HzのPIT、アセンブリのIRQスタブ。",
     },
     {
-      title: "割り込みシステム",
+      title: "キーボードと表示",
       description:
-        "PICの再マッピングとIRQ処理を備えた完全なIDTが、すべてのハードウェア割り込みをカーネルへルーティングします。",
+        "IRQ 1でPS/2スキャンコードセット1を変換し、16色のVGAテキストを80x25で直接出力します。",
     },
     {
-      title: "メモリ管理",
+      title: "ヒープアロケータ",
       description:
-        "独自の64 KBヒープアロケータが、明示的な割り当てと解放でカーネルメモリを管理します。",
+        "64 KBのビットマップアロケータ。64バイト固定ブロック1,024個を明示的に確保・解放します。",
     },
     {
-      title: "マルチタスク",
+      title: "協調型タスク",
       description:
-        "協調型スケジューラが完全なコンテキスト切り替えで最大16個の同時タスクを扱います。",
+        "16個のタスクスロットとyield、kill、コンテキスト切り替え。スケジューリングは協調型で、プリエンプティブではありません。",
     },
     {
-      title: "ファイルシステム",
+      title: "メモリ内ファイルシステム",
       description:
-        "inodeベースのメモリ内ファイルシステムが、ディスクドライバなしで階層的なストレージを提供します。",
+        "64ファイル、32文字の名前、各4 KBのフラットなテーブル。ディレクトリ、ディスクドライバ、永続化はありません。",
     },
     {
-      title: "セキュリティエンジン",
+      title: "シグネチャスキャナ",
       description:
-        "シグネチャベースのスキャナが、実行時に読み込まれた内容を既知の悪意あるパターンと照合します。",
+        "16進バイトパターンをファイル内容と照合し、名前変更で隔離します。パターン照合のみで、分離は行いません。",
     },
     {
       title: "対話型シェル",
       description:
-        "システムを探索するための14コマンドを備えた組み込みシェル。メモリダンプやタスク一覧も含まれます。",
+        "メモリ、タスク、ファイル、スキャナ、再起動のための15個の組み込みコマンド。",
     },
   ],
   specsLabel: "03 - 技術スタック",
   specsHeading: "システム仕様",
   specs: [
     { key: "アーキテクチャ", value: "x86 (i686)" },
-    { key: "言語", value: "C++17 + x86アセンブリ" },
+    { key: "言語", value: "C++17 + NASMアセンブリ" },
     { key: "表示", value: "VGAテキストモード 80x25" },
-    { key: "メモリ", value: "独自64 KBヒープ" },
-    { key: "タスク", value: "最大16" },
-    { key: "コンパイラ", value: "i686-elf-gcc/g++" },
+    { key: "メモリ", value: "64 KBヒープ" },
+    { key: "タスク", value: "16（協調型）" },
+    { key: "ファイルシステム", value: "フラット、メモリ内" },
+    { key: "シェル", value: "15コマンド" },
+    { key: "ソース", value: "2,888行 / 24ファイル" },
+    { key: "ライセンス", value: "MIT" },
   ],
-  ctaLabel: "04 - はじめる",
-  ctaHeading: "自分で起動してみる",
+  scannerLabel: "04 - スキャナの範囲",
+  scannerHeading: "シグネチャスキャナが行うこと",
+  scannerBody:
+    "これはカーネル内のバイトパターン照合器であり、セキュリティ境界ではありません。メモリ内ファイルシステムからファイルを読み、テキストのシグネチャファイルから読み込んだ16進バイトパターンを検索し、最初の一致を重大度とともに報告します。隔離は同じテーブル内で名前を変更するだけです。モニターは再スキャンする協調型タスクです。",
+  scannerPoints: [
+    "スキャン対象：メモリ内ファイルシステムのファイル内容、4,096バイトのバッファ単位。",
+    "シグネチャ：signatures.dbのName|HexPattern|Severity行。既定では4件の例。",
+    "報告：最初に一致したシグネチャ、オフセット、重大度（LOW〜CRITICAL）。",
+    "提供しないもの：分離、特権分離、サンドボックス、メモリ保護、永続的な監査ログ。",
+  ],
+  evidenceLabel: "05 - 証拠",
+  evidenceHeading: "QEMUで検証済み",
+  evidenceBody:
+    "2026-12-09にこのツリーをビルドした際の実際のシリアル出力です。KVMなしのTCGを使用。シェルはVGAコンソールに表示され、カーネル診断のみがCOM1に送られます。",
+  evidenceCaption:
+    "ビルド成果物：citra.bin 42,764バイト、citra.iso 5,109,760バイト。",
+  evidenceNote:
+    "物理ハードウェアの写真、シリアル記録、起動ログはリポジトリに存在しません。USB書き込み手順はそこに記載されていますが、ハードウェア起動は未検証です。完全な記録とビルド手順はリポジトリのREADMEにあります。",
+  limitsLabel: "06 - 制約",
+  limitsHeading: "既知の制約",
+  limitsBody:
+    "これらの制約は現実的で意図的なものです。CitraOSはプロトタイプであり、完成したシステムではありません。",
+  limits: [
+    "協調型スケジューリング：タスクは明示的に譲る必要があり、プリエンプションや優先度はありません。",
+    "メモリ保護なし：ページング、ユーザーモード、syscall境界がなく、すべてリング0で動作します。",
+    "フラットなメモリ内ファイルシステム：64ファイル、各4 KB。再起動でデータは失われます。",
+    "64 KBヒープ：64バイト固定ブロック1,024個。",
+    "シングルコア、テキストモードのみ、ネットワークなし。",
+    "スキャナはパターン照合のみで、例示的なシグネチャ4件。",
+    "算術ユニットテスト3件のみ。カーネルや起動のテストスイートはありません。",
+    "記録されたハードウェア検証はありません。",
+  ],
+  roadmapLabel: "07 - ロードマップ",
+  roadmapHeading: "ロードマップ",
+  roadmapBody: "約束した日付ではなく、有用性の順に並べています。",
+  roadmap: [
+    "シリアル記録で判定するQEMUカーネルテストハーネス。",
+    "ページング、ユーザーモードアドレス空間、syscall入口。",
+    "PITによるプリエンプティブスケジューリング。",
+    "ATA PIOドライバと永続的なディスクファイルシステム。",
+    "特定のマシンでの記録されたハードウェア検証。",
+    "ヘッドレス利用のためのシリアル対応シェルモード。",
+  ],
+  ctaLabel: "08 - ソース",
+  ctaHeading: "ソースを読む",
   ctaBody:
-    "ソースは公開され、ビルドは再現可能です。リポジトリをクローンし、i686-elfツールチェーンでコンパイルしてQEMUで起動するか、ドキュメントに従ってください。",
-  ctaPrimary: "GitHubで見る",
-  ctaSecondary: "ライブサイトを訪れる",
-  footerLeft: "$ citra-os - Andrew Alielaによるオープンソースの趣味OS",
-  footerRight: "c++17 · x86 asm · i686",
+    "公開リポジトリには、完全なカーネル、正確なビルドとQEMUの手順、テスト証拠、制約、ロードマップがあります。シェルコマンドのリファレンスはREADMEにあります。",
+  ctaPrimary: "リポジトリを見る",
+  ctaSecondary: "シェルコマンド一覧",
+  footerLeft: "$ citra-os - Andrew Alielaによる独立したシステムエンジニアリングプロジェクト",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Citraエミュレータとは無関係です。名前の類似は偶然です。",
 };
 
 const pt: Dictionary = {
-  metaTitle: "CitraOS - Sistema operacional bare-metal",
+  metaTitle: "CitraOS - Núcleo e shell i686 minimalistas",
   metaDescription:
-    "CitraOS - Um sistema operacional x86 bare-metal construído do zero em C++ e assembly x86.",
+    "CitraOS é um projeto independente de engenharia de sistemas: um núcleo e um shell x86 minimalistas em C++17 e NASM. Código, limites e instruções de compilação publicados.",
   brand: "CitraOS",
+  navSource: "código",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
-  heroTagline: "Um sistema operacional bare-metal construído do zero",
+  heroTagline: "Um núcleo e um shell x86 minimalistas, sem sistema anfitrião",
   heroBody:
-    "Um kernel x86 minimalista escrito em C++17 e assembly x86. Ele inicializa diretamente no hardware ou no QEMU, sem nenhum sistema operacional host.",
-  terminalLabel: "citra - boot.log",
-  bootLog: [
-    { kind: "prompt", text: BOOT_PROMPT },
-    { kind: "ok", text: "citra: entrega multiboot" },
-    { kind: "ok", text: "citra: modo texto VGA 80x25" },
-    { kind: "ok", text: "citra: idt - 256 portas" },
-    { kind: "ok", text: "citra: alocador de heap - 64 KB" },
-    { kind: "ok", text: "citra: agendador - 16 tarefas" },
-    { kind: "ok", text: "citra: sistema de arquivos em memória" },
-    { kind: "ok", text: "citra: scanner de segurança ativado" },
-    { kind: "ready", text: "citra: shell pronto - 14 comandos" },
-  ],
+    "Um projeto independente de engenharia de sistemas: um núcleo i686 escrito em C++17 e assembly NASM. Ele inicia a partir do GRUB no QEMU ou em hardware BIOS, sem sistema operacional anfitrião por baixo.",
+  terminalLabel: "qemu - registro serial",
+  bootLog: BOOT_LOG,
   languageLabel: "Idioma",
   aboutLabel: "01 - sobre",
   aboutHeading: "O que é o CitraOS?",
   aboutBody1:
-    "O CitraOS é um sistema operacional bare-metal para hardware x86 (i686) construído do zero. Ele inicializa diretamente em máquinas reais ou no QEMU, sem nenhum sistema operacional subjacente. Cada byte do kernel, desde a entrega pelo GRUB até o shell interativo, foi escrito à mão em C++17 e assembly x86.",
+    "CitraOS é um projeto independente de engenharia de sistemas: um protótipo mínimo de sistema operacional para x86 (i686). Ele inicia a partir de uma imagem GRUB Multiboot no QEMU ou em hardware BIOS. O núcleo é escrito em C++17 e assembly NASM e expõe um shell de texto sobre um pequeno conjunto de serviços do núcleo.",
   aboutBody2:
-    "É um projeto de hobby de código aberto de Andrew Aliela, criado para demonstrar os conceitos fundamentais de sistemas operacionais: interrupções, gerenciamento de memória, multitarefa, sistemas de arquivos e segurança. Tudo isso cabe em alguns milhares de linhas de código autônomo.",
+    "O núcleo, a entrega de boot, o alocador de heap, o agendador cooperativo, o sistema de arquivos em memória e o shell são trabalho original construído sobre GRUB/Multiboot e uma toolchain cruzada i686-elf padrão. É um protótipo de pesquisa, não um SO de propósito geral nem um produto de segurança.",
   configLabel: "arch.cfg",
   configArch: "i686",
   config: CONFIG,
   featuresLabel: "02 - recursos",
-  featuresHeading: "O que há sob o capô",
+  featuresHeading: "O que está implementado",
   featuresBody:
-    "Cada subsistema foi implementado do zero. Nenhum kernel emprestado, nenhum código legado. Apenas engenharia bare-metal.",
+    "O núcleo, a entrega de boot, o alocador, o agendador, o sistema de arquivos e o shell são trabalho original. A compilação depende do GRUB/Multiboot para o boot e de uma toolchain i686-elf padrão, NASM e CMake. Nada aqui afirma maturidade de produção.",
   features: [
     {
-      title: "Inicialização bare-metal",
+      title: "Entrada bare-metal",
       description:
-        "Entrega compatível com multiboot via GRUB. O Citra assume o controle da máquina desde a primeira instrução, sem sistema operacional host.",
+        "Entrega GRUB Multiboot. boot.asm prepara a pilha e chama kernel_main, que assume a máquina a partir daí.",
     },
     {
-      title: "Camada de abstração de hardware",
+      title: "Interrupções",
       description:
-        "A exibição em modo texto VGA e os drivers de teclado PS/2 falam diretamente com o hardware real, sem chamadas de BIOS após a inicialização.",
+        "Uma IDT com 256 portas, remapeamento do PIC, um PIT de 100 Hz e stubs de IRQ em assembly.",
     },
     {
-      title: "Sistema de interrupções",
+      title: "Teclado e tela",
       description:
-        "Uma IDT completa com remapeamento do PIC e tratamento de IRQ encaminha cada interrupção de hardware pelo kernel.",
+        "O conjunto de códigos PS/2 1 traduzido na IRQ 1, e saída de texto VGA 80x25 direta em 16 cores.",
     },
     {
-      title: "Gerenciamento de memória",
+      title: "Alocador de heap",
       description:
-        "Um alocador de heap personalizado de 64 KB gerencia a memória do kernel com alocação e liberação explícitas.",
+        "Um alocador de bitmap de 64 KB: 1.024 blocos fixos de 64 bytes com alocação e liberação explícitas.",
     },
     {
-      title: "Multitarefa",
+      title: "Tarefas cooperativas",
       description:
-        "Um agendador cooperativo lida com até 16 tarefas simultâneas com troca de contexto completa.",
+        "16 vagas de tarefas com yield, kill e troca de contexto. O agendamento é cooperativo, não preemptivo.",
     },
     {
-      title: "Sistema de arquivos",
+      title: "Sistema de arquivos em memória",
       description:
-        "Um sistema de arquivos em memória baseado em inodes oferece armazenamento hierárquico sem driver de disco.",
+        "Uma tabela plana de 64 arquivos, nomes de 32 caracteres e 4 KB cada. Sem diretórios, sem driver de disco, sem persistência.",
     },
     {
-      title: "Motor de segurança",
+      title: "Scanner de assinaturas",
       description:
-        "Um scanner baseado em assinaturas inspeciona o conteúdo carregado em busca de padrões maliciosos conhecidos em tempo de execução.",
+        "Compara padrões de bytes hexadecimais com o conteúdo dos arquivos e coloca em quarentena renomeando. Apenas correspondência de padrões; sem isolamento.",
     },
     {
       title: "Shell interativo",
       description:
-        "Um shell embutido com 14 comandos para explorar o sistema, incluindo despejos de memória e listagem de tarefas.",
+        "15 comandos embutidos para memória, tarefas, arquivos, o scanner e reinicialização.",
     },
   ],
-  specsLabel: "03 - stack tecnológica",
+  specsLabel: "03 - pilha tecnológica",
   specsHeading: "Especificações do sistema",
   specs: [
     { key: "Arquitetura", value: "x86 (i686)" },
-    { key: "Linguagem", value: "C++17 + assembly x86" },
+    { key: "Linguagem", value: "C++17 + assembly NASM" },
     { key: "Exibição", value: "Modo texto VGA 80x25" },
-    { key: "Memória", value: "Heap personalizado de 64 KB" },
-    { key: "Tarefas", value: "Máx. 16" },
-    { key: "Compilador", value: "i686-elf-gcc/g++" },
+    { key: "Memória", value: "Heap de 64 KB" },
+    { key: "Tarefas", value: "16 (cooperativas)" },
+    { key: "Sistema de arquivos", value: "Plano, em memória" },
+    { key: "Shell", value: "15 comandos" },
+    { key: "Código", value: "2.888 linhas / 24 arquivos" },
+    { key: "Licença", value: "MIT" },
   ],
-  ctaLabel: "04 - comece agora",
-  ctaHeading: "Inicialize você mesmo",
+  scannerLabel: "04 - escopo do scanner",
+  scannerHeading: "O que o scanner de assinaturas faz",
+  scannerBody:
+    "É um comparador de padrões de bytes dentro do núcleo, não uma fronteira de segurança. Ele lê arquivos do sistema em memória, procura padrões de bytes hexadecimais carregados de um arquivo de assinaturas de texto e reporta a primeira correspondência com uma severidade. A quarentena renomeia o arquivo na mesma tabela; o monitor é uma tarefa cooperativa que reexamina.",
+  scannerPoints: [
+    "Examina: o conteúdo dos arquivos do sistema em memória, em buffers de 4.096 bytes.",
+    "Assinaturas: linhas Name|HexPattern|Severity de signatures.db, quatro exemplos por padrão.",
+    "Reporta: a primeira assinatura correspondente, o deslocamento e a severidade (LOW a CRITICAL).",
+    "Não fornece: isolamento, separação de privilégios, sandbox, proteção de memória ou registro de auditoria durável.",
+  ],
+  evidenceLabel: "05 - evidência",
+  evidenceHeading: "Verificado no QEMU",
+  evidenceBody:
+    "Saída serial real de uma compilação desta árvore em 2026-12-09, com TCG sem KVM. O shell aparece no console VGA; apenas diagnósticos do núcleo vão para a COM1.",
+  evidenceCaption:
+    "Artefatos: citra.bin 42.764 bytes; citra.iso 5.109.760 bytes.",
+  evidenceNote:
+    "Não existe no repositório nenhuma foto, captura serial ou registro de boot de hardware físico. O procedimento de gravação USB está documentado ali; o boot em hardware continua não verificado. A transcrição completa e os passos de compilação estão no README do repositório.",
+  limitsLabel: "06 - limites",
+  limitsHeading: "Limitações conhecidas",
+  limitsBody:
+    "Estes limites são reais e deliberados. O CitraOS é um protótipo, não um sistema pronto.",
+  limits: [
+    "Agendamento cooperativo: as tarefas precisam ceder; não há preempção nem prioridade.",
+    "Sem proteção de memória: sem paginação, modo usuário ou fronteira de syscall; tudo roda no ring 0.",
+    "Sistema de arquivos plano em memória: 64 arquivos de 4 KB; os dados são perdidos ao reiniciar.",
+    "Heap de 64 KB: 1.024 blocos fixos de 64 bytes.",
+    "Um núcleo, apenas modo texto, sem rede.",
+    "O scanner faz apenas correspondência de padrões, com quatro assinaturas de exemplo.",
+    "Três testes unitários aritméticos; sem suíte de testes de núcleo ou boot.",
+    "Nenhuma validação de hardware registrada.",
+  ],
+  roadmapLabel: "07 - roteiro",
+  roadmapHeading: "Roteiro",
+  roadmapBody: "Ordenado por utilidade, sem datas prometidas.",
+  roadmap: [
+    "Uma bancada de testes de núcleo no QEMU guiada por transcrições seriais.",
+    "Paginação, espaço de endereços de usuário e caminho de entrada de syscall.",
+    "Agendamento preemptivo guiado pelo PIT.",
+    "Um driver ATA PIO e um sistema de arquivos persistente em disco.",
+    "Validação de hardware registrada em uma máquina nomeada.",
+    "Um modo de shell via serial para uso sem tela.",
+  ],
+  ctaLabel: "08 - código",
+  ctaHeading: "Leia o código",
   ctaBody:
-    "O código-fonte é aberto e a compilação é reproduzível. Clone o repositório, compile com a toolchain i686-elf e inicialize no QEMU ou siga a documentação.",
-  ctaPrimary: "Ver no GitHub",
-  ctaSecondary: "Visitar o site ao vivo",
-  footerLeft: "$ citra-os - OS hobby de código aberto por Andrew Aliela",
-  footerRight: "c++17 · x86 asm · i686",
+    "O repositório público contém o núcleo completo, instruções exatas de compilação e QEMU, evidência de testes, limites e roteiro. A referência de comandos do shell está no README.",
+  ctaPrimary: "Ver o repositório",
+  ctaSecondary: "Referência de comandos",
+  footerLeft: "$ citra-os - projeto independente de engenharia de sistemas por Andrew Aliela",
+  footerRight: "MIT · c++17 · x86 asm · i686",
+  disclaimer:
+    "Não é afiliado ao emulador Citra. A semelhança de nome é coincidência.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = {

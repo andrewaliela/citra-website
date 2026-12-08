@@ -8,9 +8,30 @@ const { locale } = Astro.props as { locale: Locale };
 const d = dictionary(locale);
 
 const BOOT_LINKS = {
-  source: "https://github.com/andrewaliela/citra-os",
-  live: "https://citra.andrewaliela.com",
+  source: "https://github.com/andrewaliela/citra-os-public",
+  commands:
+    "https://github.com/andrewaliela/citra-os-public/blob/main/README.md#shell-commands",
 } as const;
+
+const EVIDENCE_CMD =
+  "qemu-system-i386 -cdrom build/citra.iso -display none -serial stdio -monitor none -no-reboot";
+
+const EVIDENCE_LOG = `[CitraOS] Kernel starting...
+[DEBUG] isr_timer address: 0x00101010
+[IDT] Initializing IDT...
+[IDT] IDT base address: 0x0014DA20
+[IDT] IDT limit: 0x000007FF
+[IDT] Installing timer handler at entry 32...
+[IDT] isr_timer function address: 0x00101010
+[IDT] Installing keyboard handler at entry 33...
+[IDT] Setting gate 0x00000021 -> handler at 0x00101040
+[IDT] Verified: offset_low=0x00001040, offset_high=0x00000010, reconstructed=0x00101040
+[IDT] Setting gate 0x00000020 -> handler at 0x00101010
+[IDT] Verified: offset_low=0x00001010, offset_high=0x00000010, reconstructed=0x00101010
+[IDT] Loading IDT with LIDT instruction...
+[IDT] Initialization complete!
+[CitraOS] Created default signature database
+[CitraOS] Boot complete!`;
 
 const sectionLabel = "font-mono text-sm text-zinc-500 [&_span]:text-emerald-500";
 const sectionHeading = "mt-4 font-mono text-3xl font-bold text-zinc-100 sm:text-4xl";
@@ -29,7 +50,15 @@ const tone = {
         <a href={localePath(locale)} class="font-mono text-sm font-semibold text-zinc-100 hover:text-emerald-400">
           <span class="text-emerald-500">$</span> {d.brand}
         </a>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-4">
+          <a
+            href={BOOT_LINKS.source}
+            target="_blank"
+            rel="noreferrer noopener"
+            class="font-mono text-xs text-zinc-400 hover:text-emerald-400"
+          >
+            {d.navSource} <span aria-hidden="true">↗</span>
+          </a>
           <label class="select-label">
             <span class="sr-only">{d.languageLabel}</span>
             <select class="header-select" data-locale-select>
@@ -126,6 +155,67 @@ const tone = {
       </section>
 
       <section class="border-t border-zinc-900 bg-[#0c0c0c]">
+        <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+          <p class={sectionLabel}><span>{"//"}</span> {d.scannerLabel}</p>
+          <h2 class={sectionHeading}>{d.scannerHeading}</h2>
+          <p class={sectionBody}>{d.scannerBody}</p>
+          <ul class="mt-8 max-w-3xl space-y-3">
+            {d.scannerPoints.map((point) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                <span aria-hidden="true" class="mt-0.5 font-mono text-emerald-500">&gt;</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <p class={sectionLabel}><span>{"//"}</span> {d.evidenceLabel}</p>
+        <h2 class={sectionHeading}>{d.evidenceHeading}</h2>
+        <p class={sectionBody}>{d.evidenceBody}</p>
+
+        <div class="mt-10 overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d0d]">
+          <div class="border-b border-zinc-800/80 px-5 py-3">
+            <code class="block overflow-x-auto whitespace-pre font-mono text-xs text-emerald-400">{EVIDENCE_CMD}</code>
+          </div>
+          <pre class="overflow-x-auto px-5 py-4 font-mono text-[12px] leading-relaxed text-zinc-300">{EVIDENCE_LOG}</pre>
+        </div>
+        <p class="mt-4 font-mono text-xs text-zinc-500">{d.evidenceCaption}</p>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400">{d.evidenceNote}</p>
+      </section>
+
+      <section class="border-t border-zinc-900 bg-[#0c0c0c]">
+        <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+          <p class={sectionLabel}><span>{"//"}</span> {d.limitsLabel}</p>
+          <h2 class={sectionHeading}>{d.limitsHeading}</h2>
+          <p class={sectionBody}>{d.limitsBody}</p>
+          <ul class="mt-8 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
+            {d.limits.map((limit) => (
+              <li class="flex gap-3 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-4 py-3 text-[13px] leading-relaxed text-zinc-400">
+                <span aria-hidden="true" class="font-mono text-zinc-600">[!]</span>
+                <span>{limit}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <p class={sectionLabel}><span>{"//"}</span> {d.roadmapLabel}</p>
+        <h2 class={sectionHeading}>{d.roadmapHeading}</h2>
+        <p class={sectionBody}>{d.roadmapBody}</p>
+        <ol class="mt-8 max-w-3xl space-y-4">
+          {d.roadmap.map((item, index) => (
+            <li class="flex gap-4 border-b border-zinc-900 pb-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <span class="font-mono text-xs text-emerald-500">{String(index + 1).padStart(2, "0")}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="border-t border-zinc-900 bg-[#0c0c0c]">
         <div class="relative mx-auto max-w-6xl px-6 py-24 text-center md:py-32">
           <p class={sectionLabel}><span>{"//"}</span> {d.ctaLabel}</p>
           <h2 class={sectionHeading}>{d.ctaHeading}</h2>
@@ -134,7 +224,7 @@ const tone = {
             <a href={BOOT_LINKS.source} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-6 py-3 font-mono text-sm font-semibold text-[#0a0a0a] hover:bg-emerald-400">
               {d.ctaPrimary} <span aria-hidden="true">↗</span>
             </a>
-            <a href={BOOT_LINKS.live} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-6 py-3 font-mono text-sm text-zinc-200 hover:border-emerald-500/60 hover:text-emerald-400">
+            <a href={BOOT_LINKS.commands} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-6 py-3 font-mono text-sm text-zinc-200 hover:border-emerald-500/60 hover:text-emerald-400">
               {d.ctaSecondary} <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -143,9 +233,12 @@ const tone = {
     </main>
 
     <footer class="border-t border-zinc-900">
-      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-        <p class="font-mono text-xs text-zinc-500">{d.footerLeft}</p>
-        <p class="font-mono text-xs text-zinc-500">{d.footerRight}</p>
+      <div class="mx-auto max-w-6xl px-6 py-8">
+        <p class="text-center font-mono text-xs leading-relaxed text-zinc-600">{d.disclaimer}</p>
+        <div class="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p class="font-mono text-xs text-zinc-500">{d.footerLeft}</p>
+          <p class="font-mono text-xs text-zinc-500">{d.footerRight}</p>
+        </div>
       </div>
     </footer>
   </div>
