@@ -45,49 +45,10 @@ const skip: Record<Locale, string> = {
     <meta name="twitter:image" content={`${site.origin}${site.ogImage}`} />
     <meta name="theme-color" content="#0a0a0a" />
     <script type="application/ld+json" set:html={jsonLd(locale)} />
-    <script is:inline>
-      (function () {
-        try {
-          var c = localStorage.getItem("iyrin-theme");
-          var m = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-          var r = c === "light" || c === "dark" ? c : m;
-          document.documentElement.dataset.theme = r;
-          document.documentElement.dataset.themeChoice = c === "light" || c === "dark" ? c : "system";
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body class="selection:bg-emerald-500/30 selection:text-emerald-100">
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
     <slot />
 
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        var buttons = document.querySelectorAll("[data-theme-choice]");
-        function resolve(choice) {
-          if (choice === "light" || choice === "dark") return choice;
-          return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        function paint(choice) {
-          root.dataset.theme = resolve(choice);
-          root.dataset.themeChoice = choice;
-          buttons.forEach(function (button) {
-            button.setAttribute("aria-pressed", String(button.getAttribute("data-theme-choice") === choice));
-          });
-        }
-        paint(root.dataset.themeChoice || "system");
-        buttons.forEach(function (button) {
-          button.addEventListener("click", function () {
-            var choice = button.getAttribute("data-theme-choice") || "system";
-            try { localStorage.setItem("iyrin-theme", choice); } catch (e) {}
-            paint(choice);
-          });
-        });
-        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () {
-          if ((root.dataset.themeChoice || "system") === "system") paint("system");
-        });
-      })();
-    </script>
   </body>
 </html>

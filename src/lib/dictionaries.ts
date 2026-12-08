@@ -59,10 +59,10 @@ shell       = 14 commands`;
 const BOOT_PROMPT = "$ qemu-system-i386 -kernel citra.bin";
 
 const en: Dictionary = {
-  metaTitle: "Citra OS - Bare-Metal Operating System",
+  metaTitle: "CitraOS - Bare-Metal Operating System",
   metaDescription:
-    "Citra OS - A bare-metal x86 operating system built from scratch in C++ and x86 assembly.",
-  brand: "Citra OS",
+    "CitraOS - A bare-metal x86 operating system built from scratch in C++ and x86 assembly.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -83,9 +83,9 @@ const en: Dictionary = {
   ],
   languageLabel: "Language",
   aboutLabel: "01 - about",
-  aboutHeading: "What is Citra OS?",
+  aboutHeading: "What is CitraOS?",
   aboutBody1:
-    "Citra OS is a from-scratch, bare-metal operating system for x86 (i686) hardware. It boots directly on real machines or under QEMU with no underlying operating system. Every byte of the kernel, from the GRUB handoff to the interactive shell, is hand-written in C++17 and x86 assembly.",
+    "CitraOS is a from-scratch, bare-metal operating system for x86 (i686) hardware. It boots directly on real machines or under QEMU with no underlying operating system. Every byte of the kernel, from the GRUB handoff to the interactive shell, is hand-written in C++17 and x86 assembly.",
   aboutBody2:
     "It is an open-source hobby project by Andrew Aliela, built to demonstrate the core concepts of operating systems: interrupts, memory management, multitasking, filesystems, and security. All of it fits in a few thousand lines of freestanding code.",
   configLabel: "arch.cfg",
@@ -158,10 +158,10 @@ const en: Dictionary = {
 };
 
 const sw: Dictionary = {
-  metaTitle: "Citra OS - Mfumo wa Uendeshaji wa Bare-Metal",
+  metaTitle: "CitraOS - Mfumo wa Uendeshaji wa Bare-Metal",
   metaDescription:
-    "Citra OS - Mfumo wa uendeshaji wa x86 wa bare-metal uliojengwa tangu mwanzo kwa C++ na x86 assembly.",
-  brand: "Citra OS",
+    "CitraOS - Mfumo wa uendeshaji wa x86 wa bare-metal uliojengwa tangu mwanzo kwa C++ na x86 assembly.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -182,9 +182,9 @@ const sw: Dictionary = {
   ],
   languageLabel: "Lugha",
   aboutLabel: "01 - kuhusu",
-  aboutHeading: "Citra OS ni nini?",
+  aboutHeading: "CitraOS ni nini?",
   aboutBody1:
-    "Citra OS ni mfumo wa uendeshaji wa bare-metal wa x86 (i686) uliojengwa tangu mwanzo. Huanzisha moja kwa moja kwenye mashine halisi au chini ya QEMU bila mfumo mwingine wa uendeshaji. Kila baiti ya kiini, kutoka mkabidhiano wa GRUB hadi ganda la kuingiliana, imeandikwa kwa mkono kwa C++17 na x86 assembly.",
+    "CitraOS ni mfumo wa uendeshaji wa bare-metal wa x86 (i686) uliojengwa tangu mwanzo. Huanzisha moja kwa moja kwenye mashine halisi au chini ya QEMU bila mfumo mwingine wa uendeshaji. Kila baiti ya kiini, kutoka mkabidhiano wa GRUB hadi ganda la kuingiliana, imeandikwa kwa mkono kwa C++17 na x86 assembly.",
   aboutBody2:
     "Ni mradi wa hobby wa chanzo wazi wa Andrew Aliela, uliojengwa ili kuonyesha dhana za msingi za mifumo ya uendeshaji: kukatiza, usimamizi wa kumbukumbu, kazi nyingi kwa wakati mmoja, mifumo ya faili na usalama. Yote hii inafaa katika maelfu machache ya mistari ya kanuni isiyoegemea mfumo.",
   configLabel: "arch.cfg",
@@ -257,10 +257,10 @@ const sw: Dictionary = {
 };
 
 const fr: Dictionary = {
-  metaTitle: "Citra OS - Système d'exploitation bare-metal",
+  metaTitle: "CitraOS - Système d'exploitation bare-metal",
   metaDescription:
-    "Citra OS - Un système d'exploitation x86 bare-metal construit de zéro en C++ et assembleur x86.",
-  brand: "Citra OS",
+    "CitraOS - Un système d'exploitation x86 bare-metal construit de zéro en C++ et assembleur x86.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -281,9 +281,9 @@ const fr: Dictionary = {
   ],
   languageLabel: "Langue",
   aboutLabel: "01 - à propos",
-  aboutHeading: "Qu'est-ce que Citra OS ?",
+  aboutHeading: "Qu'est-ce que CitraOS ?",
   aboutBody1:
-    "Citra OS est un système d'exploitation bare-metal pour matériel x86 (i686) construit de zéro. Il démarre directement sur de vraies machines ou sous QEMU, sans système d'exploitation sous-jacent. Chaque octet du noyau, du transfert GRUB au shell interactif, est écrit à la main en C++17 et en assembleur x86.",
+    "CitraOS est un système d'exploitation bare-metal pour matériel x86 (i686) construit de zéro. Il démarre directement sur de vraies machines ou sous QEMU, sans système d'exploitation sous-jacent. Chaque octet du noyau, du transfert GRUB au shell interactif, est écrit à la main en C++17 et en assembleur x86.",
   aboutBody2:
     "C'est un projet de loisir open source d'Andrew Aliela, créé pour démontrer les concepts fondamentaux des systèmes d'exploitation : interruptions, gestion de la mémoire, multitâche, systèmes de fichiers et sécurité. Tout tient en quelques milliers de lignes de code autonome.",
   configLabel: "arch.cfg",
@@ -356,10 +356,10 @@ const fr: Dictionary = {
 };
 
 const es: Dictionary = {
-  metaTitle: "Citra OS - Sistema operativo bare-metal",
+  metaTitle: "CitraOS - Sistema operativo bare-metal",
   metaDescription:
-    "Citra OS - Un sistema operativo x86 bare-metal construido desde cero en C++ y ensamblador x86.",
-  brand: "Citra OS",
+    "CitraOS - Un sistema operativo x86 bare-metal construido desde cero en C++ y ensamblador x86.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -380,9 +380,9 @@ const es: Dictionary = {
   ],
   languageLabel: "Idioma",
   aboutLabel: "01 - acerca de",
-  aboutHeading: "¿Qué es Citra OS?",
+  aboutHeading: "¿Qué es CitraOS?",
   aboutBody1:
-    "Citra OS es un sistema operativo bare-metal para hardware x86 (i686) construido desde cero. Arranca directamente en máquinas reales o bajo QEMU, sin ningún sistema operativo subyacente. Cada byte del kernel, desde la entrega de GRUB hasta el shell interactivo, está escrito a mano en C++17 y ensamblador x86.",
+    "CitraOS es un sistema operativo bare-metal para hardware x86 (i686) construido desde cero. Arranca directamente en máquinas reales o bajo QEMU, sin ningún sistema operativo subyacente. Cada byte del kernel, desde la entrega de GRUB hasta el shell interactivo, está escrito a mano en C++17 y ensamblador x86.",
   aboutBody2:
     "Es un proyecto de afición de código abierto de Andrew Aliela, creado para demostrar los conceptos fundamentales de los sistemas operativos: interrupciones, gestión de memoria, multitarea, sistemas de archivos y seguridad. Todo cabe en unos pocos miles de líneas de código autónomo.",
   configLabel: "arch.cfg",
@@ -455,10 +455,10 @@ const es: Dictionary = {
 };
 
 const de: Dictionary = {
-  metaTitle: "Citra OS - Bare-Metal-Betriebssystem",
+  metaTitle: "CitraOS - Bare-Metal-Betriebssystem",
   metaDescription:
-    "Citra OS - Ein von Grund auf in C++ und x86-Assembler entwickeltes Bare-Metal-x86-Betriebssystem.",
-  brand: "Citra OS",
+    "CitraOS - Ein von Grund auf in C++ und x86-Assembler entwickeltes Bare-Metal-x86-Betriebssystem.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -479,9 +479,9 @@ const de: Dictionary = {
   ],
   languageLabel: "Sprache",
   aboutLabel: "01 - über",
-  aboutHeading: "Was ist Citra OS?",
+  aboutHeading: "Was ist CitraOS?",
   aboutBody1:
-    "Citra OS ist ein von Grund auf entwickeltes Bare-Metal-Betriebssystem für x86-Hardware (i686). Es startet direkt auf echten Maschinen oder unter QEMU, ohne ein darunter liegendes Betriebssystem. Jedes Byte des Kerns, von der GRUB-Übergabe bis zur interaktiven Shell, ist von Hand in C++17 und x86-Assembler geschrieben.",
+    "CitraOS ist ein von Grund auf entwickeltes Bare-Metal-Betriebssystem für x86-Hardware (i686). Es startet direkt auf echten Maschinen oder unter QEMU, ohne ein darunter liegendes Betriebssystem. Jedes Byte des Kerns, von der GRUB-Übergabe bis zur interaktiven Shell, ist von Hand in C++17 und x86-Assembler geschrieben.",
   aboutBody2:
     "Es ist ein Open-Source-Hobbyprojekt von Andrew Aliela, das die Grundkonzepte von Betriebssystemen demonstrieren soll: Interrupts, Speicherverwaltung, Multitasking, Dateisysteme und Sicherheit. All das passt in ein paar tausend Zeilen freistehenden Code.",
   configLabel: "arch.cfg",
@@ -554,10 +554,10 @@ const de: Dictionary = {
 };
 
 const ja: Dictionary = {
-  metaTitle: "Citra OS - ベアメタルオペレーティングシステム",
+  metaTitle: "CitraOS - ベアメタルオペレーティングシステム",
   metaDescription:
-    "Citra OS - C++とx86アセンブリでゼロから構築したベアメタルx86オペレーティングシステムです。",
-  brand: "Citra OS",
+    "CitraOS - C++とx86アセンブリでゼロから構築したベアメタルx86オペレーティングシステムです。",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -578,9 +578,9 @@ const ja: Dictionary = {
   ],
   languageLabel: "言語",
   aboutLabel: "01 - 概要",
-  aboutHeading: "Citra OSとは？",
+  aboutHeading: "CitraOSとは？",
   aboutBody1:
-    "Citra OSはx86（i686）ハードウェア向けにゼロから構築されたベアメタルオペレーティングシステムです。実際のマシンやQEMU上で、基盤となるOSなしに直接起動します。GRUBからの引き渡しから対話型シェルまで、カーネルのすべてのバイトをC++17とx86アセンブリで手書きしています。",
+    "CitraOSはx86（i686）ハードウェア向けにゼロから構築されたベアメタルオペレーティングシステムです。実際のマシンやQEMU上で、基盤となるOSなしに直接起動します。GRUBからの引き渡しから対話型シェルまで、カーネルのすべてのバイトをC++17とx86アセンブリで手書きしています。",
   aboutBody2:
     "これはAndrew Alielaによるオープンソースの趣味プロジェクトで、オペレーティングシステムの基本概念（割り込み、メモリ管理、マルチタスク、ファイルシステム、セキュリティ）を示すために作られました。すべて数千行の独立したコードに収まります。",
   configLabel: "arch.cfg",
@@ -653,10 +653,10 @@ const ja: Dictionary = {
 };
 
 const pt: Dictionary = {
-  metaTitle: "Citra OS - Sistema operacional bare-metal",
+  metaTitle: "CitraOS - Sistema operacional bare-metal",
   metaDescription:
-    "Citra OS - Um sistema operacional x86 bare-metal construído do zero em C++ e assembly x86.",
-  brand: "Citra OS",
+    "CitraOS - Um sistema operacional x86 bare-metal construído do zero em C++ e assembly x86.",
+  brand: "CitraOS",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
@@ -677,9 +677,9 @@ const pt: Dictionary = {
   ],
   languageLabel: "Idioma",
   aboutLabel: "01 - sobre",
-  aboutHeading: "O que é o Citra OS?",
+  aboutHeading: "O que é o CitraOS?",
   aboutBody1:
-    "O Citra OS é um sistema operacional bare-metal para hardware x86 (i686) construído do zero. Ele inicializa diretamente em máquinas reais ou no QEMU, sem nenhum sistema operacional subjacente. Cada byte do kernel, desde a entrega pelo GRUB até o shell interativo, foi escrito à mão em C++17 e assembly x86.",
+    "O CitraOS é um sistema operacional bare-metal para hardware x86 (i686) construído do zero. Ele inicializa diretamente em máquinas reais ou no QEMU, sem nenhum sistema operacional subjacente. Cada byte do kernel, desde a entrega pelo GRUB até o shell interativo, foi escrito à mão em C++17 e assembly x86.",
   aboutBody2:
     "É um projeto de hobby de código aberto de Andrew Aliela, criado para demonstrar os conceitos fundamentais de sistemas operacionais: interrupções, gerenciamento de memória, multitarefa, sistemas de arquivos e segurança. Tudo isso cabe em alguns milhares de linhas de código autônomo.",
   configLabel: "arch.cfg",

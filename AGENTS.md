@@ -1,4 +1,4 @@
-# AGENTS.md — citra-os-website
+# AGENTS.md, citra-os-website
 
 ## Role
 
