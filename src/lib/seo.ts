@@ -17,6 +17,11 @@ export function alternates() {
   ];
 }
 
+/** Every other locale, in Open Graph form, for `og:locale:alternate`. */
+export function alternateOgLocales(locale: Locale): string[] {
+  return locales.filter((other) => other !== locale).map((other) => ogLocales[other]);
+}
+
 export function headFor(locale: Locale) {
   const d = dictionary(locale);
   return {
@@ -25,8 +30,14 @@ export function headFor(locale: Locale) {
     canonical: pageUrl(locale),
     alternates: alternates(),
     ogLocale: ogLocales[locale],
+    ogAlternateLocales: alternateOgLocales(locale),
     ogTitle: d.metaTitle,
     ogDescription: d.metaDescription,
+    ogImage: `${site.origin}${site.ogImage}`,
+    ogImageType: "image/png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: `${d.brand}: ${d.heroTagline}`,
   };
 }
 

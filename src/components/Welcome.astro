@@ -60,6 +60,20 @@ const tone = {
             {d.navSource} <span aria-hidden="true">↗</span>
           </a>
           <label class="select-label">
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4 shrink-0 text-zinc-500"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
             <span class="sr-only">{d.languageLabel}</span>
             <select class="header-select" data-locale-select>
               {locales.map((option) => (

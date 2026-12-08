@@ -79,7 +79,22 @@ body { background: #0a0a0a; color: #e4e4e7; }
   animation: citra-blink 1.05s steps(2, start) infinite;
 }
 @keyframes citra-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.select-label { display: inline-flex; }
+/* Screen-reader-only utility. Defined here rather than relying on the
+   generated Tailwind layer so the skip link and the language label stay hidden
+   even if the utility class is not emitted for a given build. */
+.sr-only:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.select-label { display: inline-flex; align-items: center; gap: 0.4rem; }
 .header-select {
   padding: 0.28rem 0.5rem;
   border: 1px solid rgb(63 63 70 / 60%);
