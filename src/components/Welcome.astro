@@ -17,21 +17,11 @@ const EVIDENCE_CMD =
   "qemu-system-i386 -cdrom build/citra.iso -display none -serial stdio -monitor none -no-reboot";
 
 const EVIDENCE_LOG = `[CitraOS] Kernel starting...
-[DEBUG] isr_timer address: 0x00101010
-[IDT] Initializing IDT...
-[IDT] IDT base address: 0x0014DA20
-[IDT] IDT limit: 0x000007FF
-[IDT] Installing timer handler at entry 32...
-[IDT] isr_timer function address: 0x00101010
-[IDT] Installing keyboard handler at entry 33...
-[IDT] Setting gate 0x00000021 -> handler at 0x00101040
-[IDT] Verified: offset_low=0x00001040, offset_high=0x00000010, reconstructed=0x00101040
-[IDT] Setting gate 0x00000020 -> handler at 0x00101010
-[IDT] Verified: offset_low=0x00001010, offset_high=0x00000010, reconstructed=0x00101010
-[IDT] Loading IDT with LIDT instruction...
-[IDT] Initialization complete!
+[CitraOS] GDT: flat 3-entry table loaded (0x08 code, 0x10 data)
+[CitraOS] IDT: 34 gates installed (0-31 exceptions, 32 timer, 33 keyboard)
 [CitraOS] Created default signature database
-[CitraOS] Boot complete!`;
+[CitraOS] Boot complete!
+[CitraOS] shell ready`;
 
 const sectionLabel = "font-mono text-sm text-zinc-500 [&_span]:text-emerald-500";
 const sectionHeading = "mt-4 font-mono text-3xl font-bold text-zinc-100 sm:text-4xl";

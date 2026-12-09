@@ -33,4 +33,4 @@ for (const file of files) {
   }
 }
 if (failures) process.exit(1);
-console.log(`check-secrets: passed — ${files.length} files`);
+console.log(`check-secrets: passed: ${files.length} files`);

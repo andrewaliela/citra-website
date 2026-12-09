@@ -27,4 +27,4 @@ for (const locale of locales) {
   }
 }
 if (failures) { console.error(`check-i18n: ${failures} failure(s)`); process.exit(1); }
-console.log(`check-i18n: passed — ${locales.join(", ")}`);
+console.log(`check-i18n: passed: ${locales.join(", ")}`);
