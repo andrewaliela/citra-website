@@ -1,0 +1,4 @@
+Contact: mailto:andrew@andrewaliela.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, sw, fr, es, de, ja, pt
+Canonical: https://citra.andrewaliela.com/.well-known/security.txt
