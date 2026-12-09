@@ -113,7 +113,7 @@ const en: Dictionary = {
   aboutLabel: "01 - about",
   aboutHeading: "What is CitraOS?",
   aboutBody1:
-    "CitraOS is an independent systems engineering project: a minimal freestanding operating-system prototype for x86 (i686). It boots from a GRUB Multiboot image under QEMU. BIOS hardware is the intended target but remains unverified. The kernel is written in C++17 and NASM assembly and exposes a text shell over a small set of kernel facilities.",
+    "CitraOS is an independent systems engineering project: a minimal freestanding kernel and shell for x86 (i686). It boots from a GRUB Multiboot image under QEMU. BIOS hardware is the intended target but remains unverified. The kernel is written in C++17 and NASM assembly and exposes a text shell over a small set of kernel facilities.",
   aboutBody2:
     "The kernel, boot handoff, heap allocator, callback task registry, in-memory filesystem and shell are original work built on GRUB/Multiboot and a standard i686-elf cross-compiler toolchain. It is a research prototype, not a general-purpose OS or a security product.",
   configLabel: "arch.cfg",
