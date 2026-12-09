@@ -48,6 +48,12 @@ export type Dictionary = {
   roadmapHeading: string;
   roadmapBody: string;
   roadmap: string[];
+  releaseLabel: string;
+  releaseHeading: string;
+  releaseBody: string;
+  releaseTagLabel: string;
+  releaseCommitLabel: string;
+  releaseLink: string;
   ctaLabel: string;
   ctaHeading: string;
   ctaBody: string;
@@ -215,7 +221,14 @@ const en: Dictionary = {
     "Recorded hardware validation on a named machine.",
     "A serial-backed shell mode for headless use.",
   ],
-  ctaLabel: "08 - source",
+  releaseLabel: "08 - release",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "A source release cut from main after the 2026-12-09 accuracy pass. The tag points at commit df7a66d. QEMU is the only recorded boot environment.",
+  releaseTagLabel: "tag",
+  releaseCommitLabel: "commit",
+  releaseLink: "Read the source at this tag",
+  ctaLabel: "09 - source",
   ctaHeading: "Read the source",
   ctaBody:
     "The public repository contains the full kernel, exact build and QEMU instructions, host and boot test evidence, limitations and roadmap. The shell command reference is in the README.",
@@ -353,7 +366,14 @@ const sw: Dictionary = {
     "Uthibitisho wa maunzi uliorekodiwa kwenye mashine iliyotajwa.",
     "Hali ya ganda inayotumia serial kwa matumizi bila kichwa.",
   ],
-  ctaLabel: "08 - chanzo",
+  releaseLabel: "08 - toleo",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "Toleo la chanzo lililotolewa kutoka main baada ya marekebisho ya usahihi ya 2026-12-09. Lebo inaelekeza kwenye commit df7a66d. QEMU ndiyo mazingira pekee ya kuwasha yaliyorekodiwa.",
+  releaseTagLabel: "lebo",
+  releaseCommitLabel: "commit",
+  releaseLink: "Soma chanzo kwenye lebo hii",
+  ctaLabel: "09 - chanzo",
   ctaHeading: "Soma chanzo",
   ctaBody:
     "Hazina ya umma ina kiini kamili, maelekezo halisi ya ujenzi na QEMU, ushahidi wa majaribio ya mwenyeji na ya kuanzisha, mipaka na mpango. Marejeleo ya amri za ganda yako kwenye README.",
@@ -491,8 +511,14 @@ const fr: Dictionary = {
     "Une validation matérielle enregistrée sur une machine nommée.",
     "Un mode shell sur série pour un usage sans écran.",
   ],
-  ctaLabel: "08 - source",
-  ctaHeading: "Lire le source",
+  releaseLabel: "08 - version",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "Version source coupée depuis main après la passe d’exactitude du 2026-12-09. L’étiquette pointe sur le commit df7a66d. QEMU est le seul environnement de démarrage enregistré.",
+  releaseTagLabel: "étiquette",
+  releaseCommitLabel: "commit",
+  releaseLink: "Lire la source à cette étiquette",
+  ctaLabel: "09 - version",
   ctaBody:
     "Le dépôt public contient le noyau complet, les instructions exactes de compilation et QEMU, les preuves des tests hôtes et de démarrage, les limites et la feuille de route. La référence des commandes du shell est dans le README.",
   ctaPrimary: "Voir le dépôt",
@@ -629,8 +655,14 @@ const es: Dictionary = {
     "Validación de hardware registrada en una máquina concreta.",
     "Un modo de shell por serie para uso sin pantalla.",
   ],
-  ctaLabel: "08 - código",
-  ctaHeading: "Lee el código",
+  releaseLabel: "08 - versión",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "Versión del código cortada desde main tras la revisión de exactitud del 2026-12-09. La etiqueta apunta al commit df7a66d. QEMU es el único entorno de arranque registrado.",
+  releaseTagLabel: "etiqueta",
+  releaseCommitLabel: "commit",
+  releaseLink: "Leer el código en esta etiqueta",
+  ctaLabel: "09 - código",
   ctaBody:
     "El repositorio público contiene el núcleo completo, las instrucciones exactas de compilación y QEMU, la evidencia de pruebas de host y de arranque, los límites y la hoja de ruta. La referencia de comandos del shell está en el README.",
   ctaPrimary: "Ver el repositorio",
@@ -767,7 +799,14 @@ const de: Dictionary = {
     "Aufgezeichnete Hardware-Validierung auf einem benannten Rechner.",
     "Ein serieller Shell-Modus für den Betrieb ohne Bildschirm.",
   ],
-  ctaLabel: "08 - quellcode",
+  releaseLabel: "08 - version",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "Quellversion aus main nach der Genauigkeitsprüfung vom 2026-12-09. Das Tag zeigt auf Commit df7a66d. QEMU ist die einzige dokumentierte Startumgebung.",
+  releaseTagLabel: "Tag",
+  releaseCommitLabel: "Commit",
+  releaseLink: "Quellcode an diesem Tag lesen",
+  ctaLabel: "09 - quellcode",
   ctaHeading: "Den Quellcode lesen",
   ctaBody:
     "Das öffentliche Repository enthält den vollständigen Kernel, genaue Bau- und QEMU-Anweisungen, Nachweise aus Host- und Boot-Tests, Grenzen und Roadmap. Die Shell-Befehlsreferenz steht im README.",
@@ -905,7 +944,14 @@ const ja: Dictionary = {
     "特定のマシンでの記録されたハードウェア検証。",
     "ヘッドレス利用のためのシリアル対応シェルモード。",
   ],
-  ctaLabel: "08 - ソース",
+  releaseLabel: "08 - リリース",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "2026-12-09 の正確性レビュー後に main から切ったソースリリースです。タグはコミット df7a66d を指します。記録された起動環境は QEMU のみです。",
+  releaseTagLabel: "タグ",
+  releaseCommitLabel: "コミット",
+  releaseLink: "このタグのソースを読む",
+  ctaLabel: "09 - ソース",
   ctaHeading: "ソースを読む",
   ctaBody:
     "公開リポジトリには、完全なカーネル、正確なビルドとQEMUの手順、ホストテストと起動テストの証拠、制約、ロードマップがあります。シェルコマンドのリファレンスはREADMEにあります。",
@@ -1043,8 +1089,14 @@ const pt: Dictionary = {
     "Validação de hardware registrada em uma máquina nomeada.",
     "Um modo de shell via serial para uso sem tela.",
   ],
-  ctaLabel: "08 - código",
-  ctaHeading: "Leia o código",
+  releaseLabel: "08 - versão",
+  releaseHeading: "v0.1.1",
+  releaseBody:
+    "Versão do código cortada de main após a revisão de exatidão de 2026-12-09. A etiqueta aponta para o commit df7a66d. O QEMU é o único ambiente de arranque registado.",
+  releaseTagLabel: "etiqueta",
+  releaseCommitLabel: "commit",
+  releaseLink: "Ler o código nesta etiqueta",
+  ctaLabel: "09 - versão",
   ctaBody:
     "O repositório público contém o núcleo completo, instruções exatas de compilação e QEMU, evidência de testes de host e de boot, limites e roteiro. A referência de comandos do shell está no README.",
   ctaPrimary: "Ver o repositório",
