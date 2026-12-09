@@ -519,6 +519,7 @@ const fr: Dictionary = {
   releaseCommitLabel: "commit",
   releaseLink: "Lire la source à cette étiquette",
   ctaLabel: "09 - version",
+  ctaHeading: "Lire le source",
   ctaBody:
     "Le dépôt public contient le noyau complet, les instructions exactes de compilation et QEMU, les preuves des tests hôtes et de démarrage, les limites et la feuille de route. La référence des commandes du shell est dans le README.",
   ctaPrimary: "Voir le dépôt",
@@ -663,6 +664,7 @@ const es: Dictionary = {
   releaseCommitLabel: "commit",
   releaseLink: "Leer el código en esta etiqueta",
   ctaLabel: "09 - código",
+  ctaHeading: "Lee el código",
   ctaBody:
     "El repositorio público contiene el núcleo completo, las instrucciones exactas de compilación y QEMU, la evidencia de pruebas de host y de arranque, los límites y la hoja de ruta. La referencia de comandos del shell está en el README.",
   ctaPrimary: "Ver el repositorio",
@@ -1097,6 +1099,7 @@ const pt: Dictionary = {
   releaseCommitLabel: "commit",
   releaseLink: "Ler o código nesta etiqueta",
   ctaLabel: "09 - versão",
+  ctaHeading: "Leia o código",
   ctaBody:
     "O repositório público contém o núcleo completo, instruções exatas de compilação e QEMU, evidência de testes de host e de boot, limites e roteiro. A referência de comandos do shell está no README.",
   ctaPrimary: "Ver o repositório",
