@@ -63,7 +63,14 @@ const skip: Record<Locale, string> = {
     <meta name="twitter:image:alt" content={head.ogImageAlt} />
     <meta name="theme-color" content="#0a0a0a" />
     <script type="application/ld+json" set:html={jsonLd(locale)} />
-  </head>
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-0000000000"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0000000000');
+    </script>
+</head>
   <body class="selection:bg-emerald-500/30 selection:text-emerald-100">
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
     <slot />
