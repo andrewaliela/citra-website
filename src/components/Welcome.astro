@@ -29,7 +29,7 @@ const EVIDENCE_LOG = `[CitraOS] Kernel starting...
 [CitraOS] Boot complete!
 [CitraOS] shell ready`;
 
-const sectionLabel = "font-mono text-sm text-zinc-500 [&_span]:text-emerald-500";
+const sectionLabel = "font-mono text-sm text-zinc-400 [&_span]:text-emerald-500";
 const sectionHeading = "mt-4 font-mono text-3xl font-bold text-zinc-100 sm:text-4xl";
 const sectionBody = "mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400 sm:text-base";
 const tone = {
@@ -58,7 +58,7 @@ const tone = {
           <label class="select-label">
             <svg
               viewBox="0 0 24 24"
-              class="h-4 w-4 shrink-0 text-zinc-500"
+              class="h-4 w-4 shrink-0 text-zinc-400"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -98,7 +98,7 @@ const tone = {
                 <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
                 <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
                 <span class="h-3 w-3 rounded-full bg-zinc-700"></span>
-                <span class="ml-3 font-mono text-xs text-zinc-500">{d.terminalLabel}</span>
+                <span class="ml-3 font-mono text-xs text-zinc-400">{d.terminalLabel}</span>
               </div>
               <div class="space-y-1.5 px-5 py-4 font-mono text-[13px] leading-relaxed">
                 {d.bootLog.map((entry) => (
@@ -120,7 +120,7 @@ const tone = {
 
         <div class="mt-12 overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d0d]">
           <div class="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3">
-            <span class="font-mono text-xs text-zinc-500">{d.configLabel}</span>
+            <span class="font-mono text-xs text-zinc-400">{d.configLabel}</span>
             <span class="font-mono text-xs text-emerald-500">{d.configArch}</span>
           </div>
           <pre class="overflow-x-auto px-5 py-4 font-mono text-[13px] leading-relaxed text-zinc-300">{d.config}</pre>
@@ -131,7 +131,7 @@ const tone = {
         <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
           <p class={sectionLabel}><span>{"//"}</span> {d.featuresLabel}</p>
           <h2 class={sectionHeading}>{d.featuresHeading}</h2>
-          <p class={sectionBody}>{d.featuresBody}</p>
+          {d.featuresBody && <p class={sectionBody}>{d.featuresBody}</p>}
 
           <div class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {d.features.map((feature, index) => (
@@ -140,7 +140,7 @@ const tone = {
                   <svg viewBox="0 0 24 24" class="h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M8 5l7 7-7 7" />
                   </svg>
-                  <span class="font-mono text-xs text-zinc-600">[{String(index + 1).padStart(2, "0")}]</span>
+                  <span class="font-mono text-xs text-zinc-400">[{String(index + 1).padStart(2, "0")}]</span>
                 </div>
                 <h3 class="mt-5 font-mono text-sm font-semibold text-zinc-100 lg:text-base">{feature.title}</h3>
                 <p class="mt-2 text-[13px] leading-relaxed text-zinc-400 lg:text-sm">{feature.description}</p>
@@ -157,7 +157,7 @@ const tone = {
         <div class="mt-12 overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d0d]">
           {d.specs.map((spec, index) => (
             <div class={`flex items-center justify-between gap-4 px-5 py-4 font-mono text-sm ${index !== 0 ? "border-t border-zinc-800/60" : ""}`}>
-              <span class="text-zinc-500">{spec.key}</span>
+              <span class="text-zinc-400">{spec.key}</span>
               <span class="text-right text-zinc-200">{spec.value}</span>
             </div>
           ))}
@@ -183,7 +183,7 @@ const tone = {
       <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <p class={sectionLabel}><span>{"//"}</span> {d.evidenceLabel}</p>
         <h2 class={sectionHeading}>{d.evidenceHeading}</h2>
-        <p class={sectionBody}>{d.evidenceBody}</p>
+        {d.evidenceBody && <p class={sectionBody}>{d.evidenceBody}</p>}
 
         <div class="mt-10 overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d0d]">
           <div class="border-b border-zinc-800/80 px-5 py-3">
@@ -191,19 +191,19 @@ const tone = {
           </div>
           <pre class="overflow-x-auto px-5 py-4 font-mono text-[12px] leading-relaxed text-zinc-300">{EVIDENCE_LOG}</pre>
         </div>
-        <p class="mt-4 font-mono text-xs text-zinc-500">{d.evidenceCaption}</p>
-        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400">{d.evidenceNote}</p>
+        <p class="mt-4 font-mono text-xs text-zinc-400">{d.evidenceCaption}</p>
+        {d.evidenceNote && <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400">{d.evidenceNote}</p>}
       </section>
 
       <section class="border-t border-zinc-900 bg-[#0c0c0c]">
         <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
           <p class={sectionLabel}><span>{"//"}</span> {d.limitsLabel}</p>
           <h2 class={sectionHeading}>{d.limitsHeading}</h2>
-          <p class={sectionBody}>{d.limitsBody}</p>
+          {d.limitsBody && <p class={sectionBody}>{d.limitsBody}</p>}
           <ul class="mt-8 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
             {d.limits.map((limit) => (
               <li class="flex gap-3 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-4 py-3 text-[13px] leading-relaxed text-zinc-400">
-                <span aria-hidden="true" class="font-mono text-zinc-600">[!]</span>
+                <span aria-hidden="true" class="font-mono text-zinc-400">[!]</span>
                 <span>{limit}</span>
               </li>
             ))}
@@ -214,7 +214,7 @@ const tone = {
       <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <p class={sectionLabel}><span>{"//"}</span> {d.roadmapLabel}</p>
         <h2 class={sectionHeading}>{d.roadmapHeading}</h2>
-        <p class={sectionBody}>{d.roadmapBody}</p>
+        {d.roadmapBody && <p class={sectionBody}>{d.roadmapBody}</p>}
         <ol class="mt-8 max-w-3xl space-y-4">
           {d.roadmap.map((item, index) => (
             <li class="flex gap-4 border-b border-zinc-900 pb-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
@@ -228,14 +228,14 @@ const tone = {
       <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <p class={sectionLabel}><span>{"//"}</span> {d.releaseLabel}</p>
         <h2 class={sectionHeading}>{d.releaseHeading}</h2>
-        <p class={sectionBody}>{d.releaseBody}</p>
+        {d.releaseBody && <p class={sectionBody}>{d.releaseBody}</p>}
         <dl class="mt-8 max-w-2xl overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d0d] font-mono text-sm">
           <div class="flex items-center justify-between gap-4 border-b border-zinc-800/60 px-5 py-3">
-            <dt class="text-zinc-500">{d.releaseTagLabel}</dt>
+            <dt class="text-zinc-400">{d.releaseTagLabel}</dt>
             <dd class="text-zinc-200">{RELEASE.tag}</dd>
           </div>
           <div class="flex items-center justify-between gap-4 px-5 py-3">
-            <dt class="text-zinc-500">{d.releaseCommitLabel}</dt>
+            <dt class="text-zinc-400">{d.releaseCommitLabel}</dt>
             <dd>
               <a class="text-emerald-400 hover:text-emerald-300" href={RELEASE.href} target="_blank" rel="noreferrer noopener"><code>{RELEASE.commit}</code></a>
             </dd>
@@ -250,7 +250,7 @@ const tone = {
         <div class="relative mx-auto max-w-6xl px-6 py-24 text-center md:py-32">
           <p class={sectionLabel}><span>{"//"}</span> {d.ctaLabel}</p>
           <h2 class={sectionHeading}>{d.ctaHeading}</h2>
-          <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">{d.ctaBody}</p>
+          {d.ctaBody && <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">{d.ctaBody}</p>}
           <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href={BOOT_LINKS.source} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-6 py-3 font-mono text-sm font-semibold text-[#0a0a0a] hover:bg-emerald-400">
               {d.ctaPrimary} <span aria-hidden="true">↗</span>
@@ -265,10 +265,10 @@ const tone = {
 
     <footer class="border-t border-zinc-900">
       <div class="mx-auto max-w-6xl px-6 py-8">
-        <p class="text-center font-mono text-xs leading-relaxed text-zinc-600">{d.disclaimer}</p>
+        <p class="text-center font-mono text-xs leading-relaxed text-zinc-400">{d.disclaimer}</p>
         <div class="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p class="font-mono text-xs text-zinc-500">{d.footerLeft}</p>
-          <p class="font-mono text-xs text-zinc-500">{d.footerRight}</p>
+          <p class="font-mono text-xs text-zinc-400">{d.footerLeft}</p>
+          <p class="font-mono text-xs text-zinc-400">{d.footerRight}</p>
         </div>
       </div>
     </footer>
