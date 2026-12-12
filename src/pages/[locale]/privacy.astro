@@ -1,0 +1,11 @@
+---
+import Privacy from "../../components/Privacy.astro";
+import { locales, isLocale, type Locale } from "../../lib/i18n";
+
+export function getStaticPaths() {
+  return locales.filter((l) => l !== "en").map((locale) => ({ params: { locale } }));
+}
+const { locale } = Astro.params;
+if (!locale || !isLocale(locale)) return Astro.redirect("/", 301);
+---
+<Privacy locale={locale as Locale} />

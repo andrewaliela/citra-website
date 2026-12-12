@@ -6,8 +6,34 @@ const ogLocales: Record<Locale, string> = {
   en: "en_GB", sw: "sw_KE", fr: "fr_FR", es: "es_ES", de: "de_DE", ja: "ja_JP", pt: "pt_PT",
 };
 
-export function pageUrl(locale: Locale): string {
-  return `${site.origin}${localePath(locale)}`;
+export function pageUrl(locale: Locale, path = ""): string {
+  return `${site.origin}${localePath(locale)}${path}`;
+}
+
+export function docAlternates(path: string) {
+  return [
+    ...locales.map((locale) => ({ hreflang: locale, href: pageUrl(locale, path) })),
+    { hreflang: "x-default", href: pageUrl(site.defaultLocale, path) },
+  ];
+}
+
+/** Head data for a page other than the home page. */
+export function headForDoc(locale: Locale, title: string, description: string, path: string) {
+  return {
+    title: `${title} | CitraOS`,
+    description,
+    canonical: pageUrl(locale, path),
+    alternates: docAlternates(path),
+    ogLocale: ogLocales[locale],
+    ogAlternateLocales: alternateOgLocales(locale),
+    ogTitle: title,
+    ogDescription: description,
+    ogImage: `${site.origin}${site.ogImage}`,
+    ogImageType: "image/png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: `CitraOS: ${title}`,
+  };
 }
 
 export function alternates() {
