@@ -72,5 +72,9 @@ const skip: Record<Locale, string> = {
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
     <slot />
 
+    <script>
+      import "../scripts/motion";
+      import "../scripts/hero-scene";
+    </script>
   </body>
 </html>

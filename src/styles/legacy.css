@@ -104,3 +104,15 @@ body { background: #0a0a0a; color: #e4e4e7; }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
 }
+
+/* ---------- motion ---------- */
+
+.motion-on .reveal { opacity: 0; transform: translateY(16px); }
+.motion-on .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 620ms cubic-bezier(.22,.61,.36,1), transform 620ms cubic-bezier(.22,.61,.36,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-on .reveal { opacity: 1; transform: none; }
+}
