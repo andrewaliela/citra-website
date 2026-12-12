@@ -76,7 +76,7 @@ const skip: Record<Locale, string> = {
   <body class="selection:bg-emerald-500/30 selection:text-emerald-100">
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
     <slot />
-    <footer class="mx-auto max-w-6xl px-6 pb-10 text-center font-mono text-xs text-zinc-500">
+    <footer class="mx-auto max-w-6xl px-6 pb-10 text-center font-mono text-xs text-zinc-400">
       <a class="underline decoration-zinc-700 underline-offset-4 hover:text-emerald-400" href={locale === "en" ? "/privacy/" : `/${locale}/privacy/`}>privacy</a>
     </footer>
 
