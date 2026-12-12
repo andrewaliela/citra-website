@@ -67,6 +67,11 @@ const skip: Record<Locale, string> = {
     <AnalyticsConsent locale={locale} id="G-0000000000" privacyPath=null />
     <!-- Cloudflare Web Analytics: cookieless request counts, no identifiers. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "a1c12eb50a774b10b2ab3539fee00954"}}'></script>
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion-on");
+      }
+    </script>
 </head>
   <body class="selection:bg-emerald-500/30 selection:text-emerald-100">
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
