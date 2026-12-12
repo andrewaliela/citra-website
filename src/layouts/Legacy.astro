@@ -3,6 +3,7 @@ import type { Locale } from "../lib/i18n";
 import { headFor, jsonLd } from "../lib/seo";
 import { site } from "../lib/site";
 import "../styles/legacy.css";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 
 const { locale } = Astro.props as { locale: Locale };
 const head = headFor(locale);
@@ -63,13 +64,9 @@ const skip: Record<Locale, string> = {
     <meta name="twitter:image:alt" content={head.ogImageAlt} />
     <meta name="theme-color" content="#0a0a0a" />
     <script type="application/ld+json" set:html={jsonLd(locale)} />
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-0000000000"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0000000000');
-    </script>
+    <AnalyticsConsent locale={locale} id="G-0000000000" privacyPath=null />
+    <!-- Cloudflare Web Analytics: cookieless request counts, no identifiers. -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "a1c12eb50a774b10b2ab3539fee00954"}}'></script>
 </head>
   <body class="selection:bg-emerald-500/30 selection:text-emerald-100">
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
