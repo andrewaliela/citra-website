@@ -6,7 +6,7 @@ name: CI - citra-os-website
 
 on:
   push:
-    branches: [main, staging, production]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   validate:
