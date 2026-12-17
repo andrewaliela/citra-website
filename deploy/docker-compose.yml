@@ -11,7 +11,7 @@ services:
       - edge
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=edge"
+      - "traefik.docker.network=${EDGE_NETWORK:-edge}"
       - "traefik.http.routers.citra-os-website.rule=Host(`${SITE_HOST:-citra.andrewaliela.com}`)"
       - "traefik.http.routers.citra-os-website.entrypoints=websecure"
       - "traefik.http.routers.citra-os-website.tls=true"
@@ -20,5 +20,5 @@ services:
 
 networks:
   edge:
-    name: edge
+    name: ${EDGE_NETWORK:?set EDGE_NETWORK}
     external: true

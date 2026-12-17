@@ -36,4 +36,4 @@ npm run build
 ## Deployment
 
 Pushing `staging` or `production` deploys: the host-side agent builds
-`citra-os-website:local` from the branch and restarts the Compose project.
+`citra-website:local` from the branch and restarts the Compose project.
