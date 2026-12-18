@@ -4,8 +4,8 @@
 # same compose serves the public hostname in production and staging.
 services:
   web:
-    image: ${SITE_IMAGE:-citra-os-website:local}
-    container_name: citra-os-website
+    image: ${SITE_IMAGE:-citra-website:local}
+    container_name: citra-website
     restart: unless-stopped
     networks:
       - edge
