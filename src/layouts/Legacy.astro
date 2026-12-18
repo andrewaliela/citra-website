@@ -3,7 +3,6 @@ import type { Locale } from "../lib/i18n";
 import { headFor, jsonLd } from "../lib/seo";
 import { site } from "../lib/site";
 import "../styles/legacy.css";
-import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 
 const { locale, head: providedHead } = Astro.props as { locale: Locale; head?: ReturnType<typeof headFor> };
 const head = providedHead ?? headFor(locale);
@@ -65,9 +64,6 @@ const skip: Record<Locale, string> = {
     <meta name="theme-color" content="#0a0a0a" />
     <script type="application/ld+json" set:html={jsonLd(locale)} />
     <script is:inline src="/telemetry.js" data-endpoint="https://metrics.raven-innovations-ltd.com/beacon" data-surface="citra" defer></script>
-    <AnalyticsConsent locale={locale} id="G-0000000000" privacyPath={locale === "en" ? "/privacy/" : `/${locale}/privacy/`} />
-    <!-- Cloudflare Web Analytics: cookieless request counts, no identifiers. -->
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "a1c12eb50a774b10b2ab3539fee00954"}}'></script>
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("motion-on");
