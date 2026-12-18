@@ -96,6 +96,7 @@ body { background: #0a0a0a; color: #e4e4e7; }
 
 .select-label { display: inline-flex; align-items: center; gap: 0.4rem; }
 .header-select {
+  min-height: 42px;
   padding: 0.28rem 0.5rem;
   border: 1px solid rgb(63 63 70 / 60%);
   border-radius: 0.4rem;
