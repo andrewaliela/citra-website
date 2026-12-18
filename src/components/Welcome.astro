@@ -7,16 +7,9 @@ import { localePath } from "../lib/site";
 const { locale } = Astro.props as { locale: Locale };
 const d = dictionary(locale);
 
-const BOOT_LINKS = {
-  source: "https://github.com/andrewaliela/citra",
-  commands:
-    "https://github.com/andrewaliela/citra/blob/main/README.md#shell-commands",
-} as const;
-
 const RELEASE = {
   tag: "v0.1.1",
   commit: "df7a66d",
-  href: "https://github.com/andrewaliela/citra/tree/v0.1.1",
 } as const;
 
 const EVIDENCE_CMD =
@@ -47,14 +40,6 @@ const tone = {
           <span class="text-emerald-500">$</span> {d.brand}
         </a>
         <div class="flex items-center gap-4">
-          <a
-            href={BOOT_LINKS.source}
-            target="_blank"
-            rel="noreferrer noopener"
-            class="font-mono text-xs text-zinc-400 hover:text-emerald-400"
-          >
-            {d.navSource} <span aria-hidden="true">↗</span>
-          </a>
           <label class="select-label">
             <svg
               viewBox="0 0 24 24"
@@ -238,13 +223,10 @@ const tone = {
           <div class="flex items-center justify-between gap-4 px-5 py-3">
             <dt class="text-zinc-400">{d.releaseCommitLabel}</dt>
             <dd>
-              <a class="text-emerald-400 hover:text-emerald-300" href={RELEASE.href} target="_blank" rel="noreferrer noopener"><code>{RELEASE.commit}</code></a>
+              <code class="text-emerald-400">{RELEASE.commit}</code>
             </dd>
           </div>
         </dl>
-        <p class="mt-5">
-          <a class="font-mono text-sm text-emerald-400 hover:text-emerald-300" href={RELEASE.href} target="_blank" rel="noreferrer noopener">{d.releaseLink} <span aria-hidden="true">↗</span></a>
-        </p>
       </section>
 
       <section class="border-t border-zinc-900 bg-[#0c0c0c]">
@@ -253,11 +235,8 @@ const tone = {
           <h2 class={sectionHeading}>{d.ctaHeading}</h2>
           {d.ctaBody && <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">{d.ctaBody}</p>}
           <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href={BOOT_LINKS.source} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-6 py-3 font-mono text-sm font-semibold text-[#0a0a0a] hover:bg-emerald-400">
+            <a href="mailto:andrew@andrewaliela.com?subject=CitraOS" class="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-6 py-3 font-mono text-sm font-semibold text-[#0a0a0a] hover:bg-emerald-400">
               {d.ctaPrimary} <span aria-hidden="true">↗</span>
-            </a>
-            <a href={BOOT_LINKS.commands} target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-6 py-3 font-mono text-sm text-zinc-200 hover:border-emerald-500/60 hover:text-emerald-400">
-              {d.ctaSecondary} <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

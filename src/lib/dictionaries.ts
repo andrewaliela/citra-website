@@ -232,7 +232,7 @@ const en: Dictionary = {
   ctaHeading: "Read the source",
   ctaBody:
     "The repo contains build instructions, limitations and a roadmap with the shell command reference available in the README.",
-  ctaPrimary: "View the repository",
+  ctaPrimary: "Contact the author",
   ctaSecondary: "Shell command reference",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -377,7 +377,7 @@ const sw: Dictionary = {
   ctaHeading: "Soma chanzo",
   ctaBody:
     "Hazina ina maelekezo ya kujenga, mipaka na ramani ya maendeleo, pamoja na marejeleo ya amri za shell kwenye README.",
-  ctaPrimary: "Tazama hazina",
+  ctaPrimary: "Wasiliana na mwandishi",
   ctaSecondary: "Marejeleo ya amri za ganda",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -522,7 +522,7 @@ const fr: Dictionary = {
   ctaHeading: "Lire le source",
   ctaBody:
     "Le dépôt contient les instructions de compilation, les limites et une feuille de route, avec la référence des commandes du shell dans le README.",
-  ctaPrimary: "Voir le dépôt",
+  ctaPrimary: "Contacter l'auteur",
   ctaSecondary: "Référence des commandes",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -667,7 +667,7 @@ const es: Dictionary = {
   ctaHeading: "Lee el código",
   ctaBody:
     "El repositorio contiene instrucciones de compilación, limitaciones y una hoja de ruta, con la referencia de comandos del shell en el README.",
-  ctaPrimary: "Ver el repositorio",
+  ctaPrimary: "Contactar con el autor",
   ctaSecondary: "Referencia de comandos",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -812,7 +812,7 @@ const de: Dictionary = {
   ctaHeading: "Den Quellcode lesen",
   ctaBody:
     "Das Repository enthält Bauanleitungen, Grenzen und eine Roadmap, mit der Shell-Befehlsreferenz im README.",
-  ctaPrimary: "Repository ansehen",
+  ctaPrimary: "Kontakt aufnehmen",
   ctaSecondary: "Shell-Befehlsreferenz",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -957,7 +957,7 @@ const ja: Dictionary = {
   ctaHeading: "ソースを読む",
   ctaBody:
     "リポジトリにはビルド手順、制限、ロードマップがあり、シェルコマンドのリファレンスは README にあります。",
-  ctaPrimary: "リポジトリを見る",
+  ctaPrimary: "著者に問い合わせる",
   ctaSecondary: "シェルコマンド一覧",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
@@ -1102,7 +1102,7 @@ const pt: Dictionary = {
   ctaHeading: "Leia o código",
   ctaBody:
     "O repositório contém instruções de compilação, limitações e um roteiro, com a referência de comandos da shell no README.",
-  ctaPrimary: "Ver o repositório",
+  ctaPrimary: "Contactar o autor",
   ctaSecondary: "Referência de comandos",
   footerLeft: "$ CitraOs - by Andrew Aliela",
   footerRight: "MIT · c++17 · x86 asm · i686",
