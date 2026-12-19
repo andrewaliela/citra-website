@@ -6,7 +6,6 @@ export const site = {
   locales,
   defaultLocale: "en" as Locale,
   ogImage: "/og-image.png",
-  source: "https://github.com/andrewaliela/citra",
 } as const;
 
 export function localePath(locale: Locale): string {

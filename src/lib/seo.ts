@@ -77,7 +77,6 @@ export function jsonLd(locale: Locale): string {
     operatingSystem: "x86 (i686)",
     description: d.metaDescription,
     url: pageUrl(locale),
-    codeRepository: site.source,
     author: { "@type": "Person", name: "Andrew Aliela", url: "https://andrewaliela.com" },
   }).replace(/</g, "\\u003c");
 }
