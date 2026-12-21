@@ -1,7 +1,6 @@
 # Citra OS website
 
-Showcase for Citra OS at `citra.andrewaliela.com`, served from the Raven
-production host.
+Showcase for Citra OS at `citra.andrewaliela.com`.
 
 Static **Astro** site in seven locales (English at the root; sw, fr, es, de, ja,
 pt under `/<locale>/`). The boot log and config panel are plain HTML and CSS;
@@ -35,5 +34,4 @@ npm run build
 
 ## Deployment
 
-Pushing `staging` or `production` deploys: the host-side agent builds
-`citra-website:local` from the branch and restarts the Compose project.
+Deployment is operator-managed. See `AGENTS.md` for the project contract.
