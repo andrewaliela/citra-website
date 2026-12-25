@@ -76,6 +76,8 @@ const skip: Record<Locale, string> = {
     <a class="sr-only focus:not-sr-only" href="#main">{skip[locale]}</a>
     <slot />
     <footer class="mx-auto max-w-6xl px-6 pb-10 text-center font-mono text-xs text-zinc-400">
+      <a class="underline decoration-zinc-700 underline-offset-4 hover:text-emerald-400" href="https://github.com/andrewaliela/citra" rel="noopener">source</a>
+      <span aria-hidden="true"> · </span>
       <a class="underline decoration-zinc-700 underline-offset-4 hover:text-emerald-400" href={locale === "en" ? "/privacy/" : `/${locale}/privacy/`}>privacy</a>
     </footer>
 
