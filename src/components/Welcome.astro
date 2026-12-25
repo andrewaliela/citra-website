@@ -197,19 +197,21 @@ const tone = {
         </div>
       </section>
 
-      <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <p class={sectionLabel}><span>{"//"}</span> {d.roadmapLabel}</p>
-        <h2 class={sectionHeading}>{d.roadmapHeading}</h2>
-        {d.roadmapBody && <p class={sectionBody}>{d.roadmapBody}</p>}
-        <ol class="mt-8 max-w-3xl space-y-4">
-          {d.roadmap.map((item, index) => (
-            <li class="flex gap-4 border-b border-zinc-900 pb-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              <span class="font-mono text-xs text-emerald-500">{String(index + 1).padStart(2, "0")}</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {d.roadmap.length > 0 && (
+        <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+          <p class={sectionLabel}><span>{"//"}</span> {d.roadmapLabel}</p>
+          <h2 class={sectionHeading}>{d.roadmapHeading}</h2>
+          {d.roadmapBody && <p class={sectionBody}>{d.roadmapBody}</p>}
+          <ol class="mt-8 max-w-3xl space-y-4">
+            {d.roadmap.map((item, index) => (
+              <li class="flex gap-4 border-b border-zinc-900 pb-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                <span class="font-mono text-xs text-emerald-500">{String(index + 1).padStart(2, "0")}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section class="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <p class={sectionLabel}><span>{"//"}</span> {d.releaseLabel}</p>

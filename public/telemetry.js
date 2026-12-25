@@ -1,7 +1,7 @@
 /* First-party telemetry beacon for the public surfaces.
  *
  * Contract with the intake at /beacon:
- *   - only after analytics consent, and never when Do Not Track is set;
+ *   - only when Do Not Track is not set; no consent banner is shown;
  *   - no cookie is read or sent (`credentials: "omit"`);
  *   - the path is sent without its query string or fragment;
  *   - no identifier, address, token or form value is ever collected;
@@ -22,24 +22,11 @@
   if (EXCLUDED.test(location.pathname)) return;
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
 
-  function consented() {
-    try {
-      return localStorage.getItem("analytics-consent") === "granted";
-    } catch (error) {
-      return false;
-    }
-  }
-
-  if (!consented()) {
-    // Consent may arrive later in the session; start only when it does.
-    window.addEventListener("analytics-consent-granted", start, { once: true });
-    return;
-  }
   start();
 
   var started = false;
   function start() {
-    if (started || !consented()) return;
+    if (started) return;
     started = true;
 
     var queue = [];
