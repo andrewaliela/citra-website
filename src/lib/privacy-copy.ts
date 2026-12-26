@@ -9,19 +9,19 @@ export type PrivacyCopy = {
 export const privacyCopy: Record<Locale, PrivacyCopy> = {
   "en": {
     "title": "Privacy notice",
-    "intro": "CitraOS is an independent project page. It has no accounts, no forms and no third-party analytics.",
+    "intro": "CitraOS is an independent project page. It has no accounts, no forms, no cookies and no analytics.",
     "sections": [
       {
         "heading": "What this site processes",
-        "body": "Nothing beyond the request your browser makes and the analytics choice you make. There is no account, form, upload or newsletter."
+        "body": "Only the request your browser makes to load the page, including the standard request details handled by the web server. There is no account, form, upload or newsletter."
       },
       {
-        "heading": "Analytics and consent",
-        "body": "This site loads a first-party telemetry script that sends page views without query strings, Web Vitals and script errors to metrics.raven-innovations-ltd.com only when your browser does not send Do Not Track. It sets no cookies, stores nothing in your browser, sends no identifier and never runs on legal pages. Web Vitals are kept 30 days and error groups 90 days. There are no third-party analytics or advertising trackers."
+        "heading": "Analytics and tracking",
+        "body": "This site runs no analytics, telemetry, advertising or third-party tracking scripts, and sets no cookies."
       },
       {
         "heading": "Storage in your browser",
-        "body": "The only value stored in your browser is your theme preference. It is never sent anywhere else."
+        "body": "This site stores nothing in your browser."
       },
       {
         "heading": "Contact",
@@ -35,19 +35,19 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   "sw": {
     "title": "Sera ya faragha",
-    "intro": "CitraOS ni ukurasa huru wa mradi. Hauna akaunti, fomu wala uchambuzi wa wahusika wengine.",
+    "intro": "CitraOS ni ukurasa huru wa mradi. Hauna akaunti, fomu, cookies wala uchambuzi.",
     "sections": [
       {
         "heading": "Kinachoshughulikiwa hapa",
-        "body": "Hakuna zaidi ya ombi linalotuma kivinjari chako na chaguo la uchambuzi unalofanya. Hakuna akaunti, fomu, upakiaji au jarida."
+        "body": "Ombi pekee ambalo kivinjari chako hutuma ili kupakia ukurasa, pamoja na maelezo ya kawaida ya ombi yanayoshughulikiwa na seva ya wavuti. Hakuna akaunti, fomu, upakiaji au jarida."
       },
       {
-        "heading": "Uchambuzi na idhini",
-        "body": "Tovuti hii hupakia script ya telemetry ya wahusika wa kwanza inayotuma michango ya kurasa bila sehemu za hoja, Vitals za wavuti na makosa ya script kwa metrics.raven-innovations-ltd.com wakati kivinjari chako hakikutuma Do Not Track pekee. Haiweki cookies, haihifadhi kitu kwenye kivinjari chako, haitumi kitambulisho, na haiendeshwi kwenye kurasa za kisheria. Vitals huhifadhiwa siku 30 na makosa siku 90. Hakuna uchambuzi wa wahusika wengine wala vifuatiliaji vya matangazo."
+        "heading": "Uchambuzi na ufuatiliaji",
+        "body": "Tovuti hii haiendeshi uchambuzi, telemetry, matangazo wala script za ufuatiliaji za wahusika wengine, na haiweki cookies."
       },
       {
         "heading": "Uhifadhi kwenye kivinjari",
-        "body": "Thamani pekee inayohifadhiwa kwenye kivinjari chako ni mapendeleo ya mandhari. Haitumwi mahali pengine."
+        "body": "Tovuti hii haihifadhi kitu chochote kwenye kivinjari chako."
       },
       {
         "heading": "Mawasiliano",
@@ -61,19 +61,19 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   "fr": {
     "title": "Notice de confidentialite",
-    "intro": "CitraOS est une page de projet indépendante. Elle n'a pas de comptes, pas de formulaires et aucune analyse tierce.",
+    "intro": "CitraOS est une page de projet indépendante. Elle n'a pas de comptes, pas de formulaires, pas de cookies et aucune analyse.",
     "sections": [
       {
         "heading": "Ce que ce site traite",
-        "body": "Rien de plus que la requete de votre navigateur et le choix d'analyse que vous faites. Il n'y a ni compte, ni formulaire, ni envoi, ni newsletter."
+        "body": "Uniquement la requête que votre navigateur envoie pour charger la page, y compris les détails standards traités par le serveur web. Il n'y a ni compte, ni formulaire, ni envoi, ni newsletter."
       },
       {
-        "heading": "Analyse et consentement",
-        "body": "Ce site charge un script de télémétrie interne qui envoie les pages vues sans chaîne de requête, les Web Vitals et les erreurs de script à metrics.raven-innovations-ltd.com uniquement si votre navigateur n'envoie pas Do Not Track. Il ne dépose aucun cookie, ne stocke rien dans votre navigateur, n'envoie aucun identifiant et ne s'exécute jamais sur les pages légales. Les Vitals sont conservés 30 jours et les erreurs 90 jours. Aucune analyse tierce ni traceur publicitaire."
+        "heading": "Analyse et suivi",
+        "body": "Ce site n'exécute aucun script d'analyse, de télémétrie, de publicité ou de suivi tiers, et ne dépose aucun cookie."
       },
       {
         "heading": "Stockage dans le navigateur",
-        "body": "La seule valeur stockée dans votre navigateur est votre préférence de thème. Elle n'est jamais envoyée ailleurs."
+        "body": "Ce site ne stocke rien dans votre navigateur."
       },
       {
         "heading": "Contact",
@@ -87,19 +87,19 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   "es": {
     "title": "Aviso de privacidad",
-    "intro": "CitraOS es una página de proyecto independiente. No tiene cuentas, formularios ni análisis de terceros.",
+    "intro": "CitraOS es una página de proyecto independiente. No tiene cuentas, formularios, cookies ni analítica.",
     "sections": [
       {
         "heading": "Que procesa este sitio",
-        "body": "Nada mas alla de la peticion de su navegador y la eleccion de analitica que hace. No hay cuenta, formulario, envio ni boletin."
+        "body": "Solo la petición que su navegador hace para cargar la página, incluidos los detalles estándar de la petición que trata el servidor web. No hay cuenta, formulario, envío ni boletín."
       },
       {
-        "heading": "Analitica y consentimiento",
-        "body": "Este sitio carga un script de telemetría propio que envía vistas de página sin cadena de consulta, Web Vitals y errores de script a metrics.raven-innovations-ltd.com solo cuando su navegador no envía Do Not Track. No usa cookies, no guarda nada en su navegador, no envía identificadores y nunca se ejecuta en páginas legales. Los Vitals se guardan 30 días y los errores 90 días. No hay analítica de terceros ni rastreadores publicitarios."
+        "heading": "Analítica y seguimiento",
+        "body": "Este sitio no ejecuta scripts de analítica, telemetría, publicidad ni seguimiento de terceros, y no usa cookies."
       },
       {
         "heading": "Almacenamiento en el navegador",
-        "body": "El único valor guardado en su navegador es su preferencia de tema. Nunca se envía a otro lugar."
+        "body": "Este sitio no guarda nada en su navegador."
       },
       {
         "heading": "Contacto",
@@ -113,45 +113,45 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   "de": {
     "title": "Datenschutzhinweis",
-    "intro": "CitraOS ist eine unabhängige Projektseite. Sie hat keine Konten, keine Formulare und keine Analyse von Drittanbietern.",
+    "intro": "CitraOS ist eine unabhängige Projektseite. Sie hat keine Konten, keine Formulare, keine Cookies und keine Analyse.",
     "sections": [
       {
         "heading": "Was diese Seite verarbeitet",
-        "body": "Nichts ausser der Anfrage Ihres Browsers und Ihrer Analyse-Entscheidung. Es gibt kein Konto, kein Formular, keinen Upload und keinen Newsletter."
+        "body": "Nur die Anfrage Ihres Browsers zum Laden der Seite, einschließlich der üblichen Anfragedaten, die der Webserver verarbeitet. Es gibt kein Konto, kein Formular, keinen Upload und keinen Newsletter."
       },
       {
-        "heading": "Analyse und Einwilligung",
-        "body": "Diese Seite lädt ein eigenes Telemetrie-Skript, das Seitenaufrufe ohne Abfrageparameter, Web Vitals und Skriptfehler an metrics.raven-innovations-ltd.com sendet, nur wenn Ihr Browser kein Do Not Track sendet. Es setzt keine Cookies, speichert nichts in Ihrem Browser, sendet keine Kennung und läuft nie auf rechtlichen Seiten. Vitals werden 30 Tage, Fehler 90 Tage aufbewahrt. Es gibt keine Analysen Dritter und keine Werbetracker."
+        "heading": "Analyse und Tracking",
+        "body": "Diese Seite führt keine Analyse-, Telemetrie-, Werbe- oder Tracking-Skripte Dritter aus und setzt keine Cookies."
       },
       {
         "heading": "Speicherung im Browser",
-        "body": "Der einzige im Browser gespeicherte Wert ist Ihre Theme-Einstellung. Sie wird nirgendwohin gesendet."
+        "body": "Diese Seite speichert nichts in Ihrem Browser."
       },
       {
         "heading": "Kontakt",
         "body": "Für dieses Projekt kontaktieren Sie Andrew Aliela unter andrew@andrewaliela.com. Der Quellcode liegt unter https://github.com/andrewaliela/citra."
       },
       {
-        "heading": "Personenbezogene Daten auf der Gruendersseite",
+        "heading": "Personenbezogene Daten auf der Gruenderseite",
         "body": "Wenn Sie den Hinweis fuer andrewaliela.com und seine Formulare suchen, lesen Sie den Hinweis auf dieser Seite."
       }
     ]
   },
   "ja": {
     "title": "プライバシー通知",
-    "intro": "CitraOS は独立したプロジェクトページです。アカウント、フォーム、第三者の分析はありません。",
+    "intro": "CitraOS は独立したプロジェクトページです。アカウント、フォーム、Cookie、分析はありません。",
     "sections": [
       {
         "heading": "このサイトが処理するもの",
-        "body": "ブラウザのリクエストと、あなたが選んだ分析の同意以外は何も処理しません。アカウント、フォーム、アップロード、ニュースレターはありません。"
+        "body": "ページを読み込むためにブラウザが送るリクエストと、Web サーバーが処理する標準的なリクエスト情報のみです。アカウント、フォーム、アップロード、ニュースレターはありません。"
       },
       {
-        "heading": "分析と同意",
-        "body": "このサイトは、ブラウザが Do Not Track を送らない場合に限り、クエリ文字列を除いたページビュー、Web Vitals、スクリプトエラーを metrics.raven-innovations-ltd.com に送る自社テレメトリス クリプトを読み込みます。Cookie を設定せず、ブラウザに何も保存せず、識別子を送信せず、法的ページでは実行しません。Vitals は 30 日、エラーは 90 日保持します。第三者の分析や広告トラッカーはありません。"
+        "heading": "分析とトラッキング",
+        "body": "このサイトは、分析、テレメトリ、広告、第三者のトラッキングスクリプトを実行せず、Cookie も設定しません。"
       },
       {
         "heading": "ブラウザ内の保存",
-        "body": "ブラウザに保存されるのはテーマ設定のみです。他の場所には送信されません。"
+        "body": "このサイトはブラウザに何も保存しません。"
       },
       {
         "heading": "連絡先",
@@ -165,19 +165,19 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   "pt": {
     "title": "Aviso de privacidade",
-    "intro": "O CitraOS é uma página de projeto independente. Não tem contas, formulários nem análises de terceiros.",
+    "intro": "O CitraOS é uma página de projeto independente. Não tem contas, formulários, cookies nem análises.",
     "sections": [
       {
         "heading": "O que este site processa",
-        "body": "Nada alem do pedido do seu navegador e da escolha de analitica que faz. Nao ha conta, formulario, envio ou newsletter."
+        "body": "Apenas o pedido que o seu navegador faz para carregar a página, incluindo os dados padrão do pedido tratados pelo servidor web. Não há conta, formulário, envio nem newsletter."
       },
       {
-        "heading": "Analitica e consentimento",
-        "body": "Este site carrega um script de telemetria próprio que envia visualizações de página sem cadeia de consulta, Web Vitals e erros de script para metrics.raven-innovations-ltd.com apenas quando o navegador não envia Do Not Track. Não define cookies, não guarda nada no navegador, não envia identificadores e nunca corre em páginas legais. Os Vitals são guardados 30 dias e os erros 90 dias. Não há análise de terceiros nem rastreadores publicitários."
+        "heading": "Análise e rastreamento",
+        "body": "Este site não executa scripts de análise, telemetria, publicidade ou rastreamento de terceiros, e não define cookies."
       },
       {
         "heading": "Armazenamento no navegador",
-        "body": "O único valor guardado no seu navegador é a preferência de tema. Nunca é enviado para outro lugar."
+        "body": "Este site não guarda nada no seu navegador."
       },
       {
         "heading": "Contacto",

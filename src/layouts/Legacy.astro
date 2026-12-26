@@ -65,7 +65,6 @@ const skip: Record<Locale, string> = {
     <meta name="twitter:image:alt" content={head.ogImageAlt} />
     <meta name="theme-color" content="#0a0a0a" />
     <script type="application/ld+json" set:html={jsonLd(locale)} />
-    <script is:inline src="/telemetry.js" data-endpoint="https://metrics.raven-innovations-ltd.com/beacon" data-surface="citra" defer></script>
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("motion-on");

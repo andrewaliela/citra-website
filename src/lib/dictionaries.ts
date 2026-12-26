@@ -40,10 +40,10 @@ export type Dictionary = {
   evidenceBody: string;
   evidenceCaption: string;
   evidenceNote: string;
-  limitsLabel: string;
-  limitsHeading: string;
-  limitsBody: string;
-  limits: string[];
+  scopeLabel: string;
+  scopeHeading: string;
+  scopeBody: string;
+  scope: string[];
   roadmapLabel: string;
   roadmapHeading: string;
   roadmapBody: string;
@@ -97,14 +97,14 @@ const BOOT_LOG: BootLine[] = [
 
 const en: Dictionary = {
   metaTitle: "CitraOS - Minimal i686 Kernel and Shell",
-  metaDescription: "CitraOS is an independent systems engineering project: a minimal freestanding x86 kernel and shell in C++17 and NASM. Source, limits and build instructions are published.",
+  metaDescription: "CitraOS is an independent systems engineering project: a minimal freestanding x86 kernel and shell in C++17 and NASM. Source, operating scope and build instructions are published.",
   brand: "CitraOS",
   navSource: "source",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "A minimal freestanding x86 kernel and shell",
-  heroBody: "i686 kernel written in C++17 and NASM assembly. Boots from a GRUB Multiboot image under QEMU, with no host operating system underneath. BIOS hardware is still being tested.",
+  heroBody: "i686 kernel written in C++17 and NASM assembly. Boots from a GRUB Multiboot image under QEMU, with no host operating system underneath. QEMU is the verified runtime for this release.",
   terminalLabel: "qemu - serial log",
   bootLog: [
     {
@@ -214,7 +214,7 @@ const en: Dictionary = {
     },
     {
       key: "Source",
-      value: "3,166 lines / 29 files"
+      value: "3,205 lines / 30 files"
     },
     {
       key: "License",
@@ -228,25 +228,25 @@ const en: Dictionary = {
     "Scans: file contents in the in-memory filesystem, in 4,096-byte buffers.",
     "Signatures: Name|HexPattern|Severity lines from signatures.db, four examples by default.",
     "Reports: first matching signature, offset and severity (LOW to CRITICAL).",
-    "Not provided: isolation, privilege separation, sandboxing, memory protection or a durable audit log."
+    "Out of scope: isolation, privilege separation, sandboxing, memory protection and a durable audit log."
   ],
   evidenceLabel: "05 - evidence",
   evidenceHeading: "Verified in QEMU",
   evidenceBody: "",
-  evidenceCaption: "Build artifacts: citra.bin 44,040 bytes; citra.iso 5,111,808 bytes.",
+  evidenceCaption: "Build artifacts: citra.bin 44,088 bytes; citra.iso 5,111,808 bytes.",
   evidenceNote: "",
-  limitsLabel: "06 - limits",
-  limitsHeading: "Known limitations",
-  limitsBody: "",
-  limits: [
-    "Callback task registry: at most 16 callbacks run to completion when the shell dispatches them; no per-task stacks, context switch, preemption or priority.",
-    "No memory protection: no paging, user mode or syscall boundary; everything runs in ring 0.",
-    "Flat in-memory filesystem: 64 files, 4 KB each; data is lost on reboot.",
-    "64 KB heap: 1,024 fixed 64-byte blocks.",
-    "Single core, text mode only, no networking.",
-    "The scanner is pattern matching only, with four example signatures.",
-    "Host tests cover the heap allocator, in-memory filesystem, callback task registry and pure scanner helpers (24 tests); a QEMU smoke test checks that the kernel reaches the shell.",
-    "No recorded hardware validation."
+  scopeLabel: "06 - operating scope",
+  scopeHeading: "What this release covers",
+  scopeBody: "This release implements a focused kernel and shell. Each item below states what is included and what is out of scope.",
+  scope: [
+    "Callback task registry: up to 16 callbacks run to completion when the shell dispatches them. Per-task stacks, context switches, preemption and priority are out of scope.",
+    "Ring-0 memory model: everything runs in ring 0. Paging, virtual memory, user mode and a syscall boundary are out of scope.",
+    "Flat in-memory filesystem: 64 files, 32-character names and 4 KB each; directories, disk drivers and persistence are out of scope, so data resets on reboot.",
+    "64 KB heap: 1,024 fixed 64-byte blocks; a request up to 64 bytes consumes one block, and larger requests are out of scope.",
+    "Platform: single core and VGA text mode 80x25. SMP, APIC, ACPI, framebuffer graphics and networking are out of scope.",
+    "Signature scanner: byte-pattern matching against file contents with four example signatures; isolation, privilege separation, sandboxing and detection quality are out of scope.",
+    "IDT: gates 0-33 are populated; gates 34-255 are out of scope.",
+    "Verification: a QEMU boot and shell smoke test plus 24 host tests covering the allocator, in-memory filesystem, callback task registry and pure scanner helpers. Unit tests for the GDT, IDT, interrupt stubs, screen and live shell integration, and physical hardware validation, are out of scope for this release."
   ],
   roadmapLabel: "07 - roadmap",
   roadmapHeading: "Roadmap",
@@ -260,7 +260,7 @@ const en: Dictionary = {
   releaseLink: "Read the source at this tag",
   ctaLabel: "09 - source",
   ctaHeading: "Read the source",
-  ctaBody: "The repo contains build instructions, limitations and the shell command reference in the README.",
+  ctaBody: "The repo contains build instructions, operating scope and the shell command reference in the README.",
   ctaPrimary: "Contact the author",
   ctaSecondary: "Shell command reference",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -270,14 +270,14 @@ const en: Dictionary = {
 
 const sw: Dictionary = {
   metaTitle: "CitraOS - Kiini na Ganda Dogo la i686",
-  metaDescription: "CitraOS ni mradi huru wa uhandisi wa mifumo: kiini na ganda dogo vya x86 kwa C++17 na NASM. Chanzo, mipaka na maelekezo ya ujenzi vimechapishwa.",
+  metaDescription: "CitraOS ni mradi huru wa uhandisi wa mifumo: kiini na ganda dogo vya x86 kwa C++17 na NASM. Chanzo, wigo wa uendeshaji na maelekezo ya ujenzi vimechapishwa.",
   brand: "CitraOS",
   navSource: "chanzo",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "Kiini na ganda dogo vya x86 visivyotegemea mfumo mwingine",
-  heroBody: "Kernel ya i686 iliyoandikwa katika C++17 na lugha ya NASM. Inaanza kutoka picha ya GRUB Multiboot chini ya QEMU, bila mfumo mwingine wa uendeshaji chini yake. Vifaa vya BIOS bado viko kwenye majaribio.",
+  heroBody: "Kernel ya i686 iliyoandikwa katika C++17 na lugha ya NASM. Inaanza kutoka picha ya GRUB Multiboot chini ya QEMU, bila mfumo mwingine wa uendeshaji chini yake. QEMU ndiyo mazingira yaliyothibitishwa kwa toleo hili.",
   terminalLabel: "qemu - kumbukumbu ya serial",
   bootLog: [
     {
@@ -387,7 +387,7 @@ const sw: Dictionary = {
     },
     {
       key: "Chanzo",
-      value: "Mistari 3,177 / faili 29"
+      value: "Mistari 3,205 / faili 30"
     },
     {
       key: "Leseni",
@@ -401,25 +401,25 @@ const sw: Dictionary = {
     "Huskena: maudhui ya faili kwenye mfumo wa kumbukumbu, katika bafa za baiti 4,096.",
     "Saini: mistari ya Name|HexPattern|Severity kutoka signatures.db, mifano minne kwa chaguo-msingi.",
     "Huripoti: saini ya kwanza inayolingana, nafasi na kiwango (LOW hadi CRITICAL).",
-    "Haikutolewa: kutenganisha, kutenganisha mapendeleo, sandbox, ulinzi wa kumbukumbu au kumbukumbu ya ukaguzi ya kudumu."
+    "Nje ya wigo: kutenganisha, kutenganisha mapendeleo, sandbox, ulinzi wa kumbukumbu na kumbukumbu ya ukaguzi ya kudumu."
   ],
   evidenceLabel: "05 - ushahidi",
   evidenceHeading: "Imethibitishwa katika QEMU",
   evidenceBody: "",
-  evidenceCaption: "Matokeo ya ujenzi: citra.bin baiti 44,040; citra.iso baiti 5,111,808.",
+  evidenceCaption: "Matokeo ya ujenzi: citra.bin baiti 44,088; citra.iso baiti 5,111,808.",
   evidenceNote: "",
-  limitsLabel: "06 - mipaka",
-  limitsHeading: "Mipaka inayojulikana",
-  limitsBody: "",
-  limits: [
-    "Rejista ya kazi za mwitikio: kazi 16 za juu hukimbia hadi mwisho ganda linapozituma; hakuna rafu za kila kazi, ubadilishaji wa muktadha, ukiritimba wala kipaumbele.",
-    "Hakuna ulinzi wa kumbukumbu: hakuna paging, hali ya mtumiaji wala mpaka wa syscall; kila kitu hukimbia katika ring 0.",
-    "Mfumo wa faili tambarare wa kumbukumbu: faili 64, KB 4 kila moja; data hupotea baada ya kuwasha upya.",
-    "Kitenga cha KB 64: vitalu 1,024 visivyobadilika vya baiti 64.",
-    "Msingi mmoja, hali ya maandishi pekee, hakuna mtandao.",
-    "Skana ni ulinganisho wa mifumo pekee, na saini nne za mfano.",
-    "Majaribio ya mwenyeji hufunika kitenga, mfumo wa faili wa kumbukumbu, rejista ya kazi za callback na wasaidizi safi wa skana (majaribio 24); jaribio la moshi la QEMU hukagua kuwa kiini kinafika kwenye ganda.",
-    "Hakuna uthibitisho wa maunzi uliorekodiwa."
+  scopeLabel: "06 - wigo wa uendeshaji",
+  scopeHeading: "Toleo hili linafunika nini",
+  scopeBody: "Toleo hili hutekeleza kiini na ganda lenye mwelekeo mahususi. Kila kipengele hapa chini kinaeleza kilichojumuishwa na kilicho nje ya wigo.",
+  scope: [
+    "Rejista ya kazi za mwitikio: hadi kazi 16 za mwitikio hukimbia hadi mwisho ganda linapozituma. Rafu za kila kazi, ubadilishaji wa muktadha, ukiritimba na kipaumbele viko nje ya wigo.",
+    "Mfumo wa kumbukumbu wa ring 0: kila kitu hukimbia katika ring 0. Paging, kumbukumbu pepe, hali ya mtumiaji na mpaka wa syscall viko nje ya wigo.",
+    "Mfumo tambarare wa faili kwenye kumbukumbu: faili 64, majina ya herufi 32 na KB 4 kila moja; folda, viendeshi vya diski na uhifadhi wa kudumu viko nje ya wigo, hivyo data huanza upya baada ya kuwasha upya.",
+    "Kitenga cha KB 64: vitalu 1,024 visivyobadilika vya baiti 64; ombi la hadi baiti 64 hutumia kizuia kimoja, na maombi makubwa zaidi yako nje ya wigo.",
+    "Jukwaa: msingi mmoja na hali ya maandishi ya VGA 80x25. SMP, APIC, ACPI, michoro ya framebuffer na mtandao viko nje ya wigo.",
+    "Skana ya saini: ulinganisho wa mifumo ya baiti za hex na maudhui ya faili kwa saini nne za mfano; kutenganisha, kutenganisha mapendeleo, sandbox na ubora wa utambuzi viko nje ya wigo.",
+    "IDT: milango 0-33 imejazwa; milango 34-255 iko nje ya wigo.",
+    "Uthibitisho: jaribio la moshi la kuwasha QEMU na ganda pamoja na majaribio 24 ya mwenyeji yanayofunika kitenga, mfumo wa faili wa kumbukumbu, rejista ya kazi za callback na wasaidizi safi wa skana. Majaribio ya kitengo kwa GDT, IDT, stubs za kukatiza, skrini na ushirikiano wa moja kwa moja wa ganda, pamoja na uthibitisho wa maunzi halisi, viko nje ya wigo wa toleo hili."
   ],
   roadmapLabel: "07 - mpango",
   roadmapHeading: "Mpango wa maendeleo",
@@ -433,7 +433,7 @@ const sw: Dictionary = {
   releaseLink: "Soma chanzo kwenye lebo hii",
   ctaLabel: "09 - chanzo",
   ctaHeading: "Soma chanzo",
-  ctaBody: "Hazina ina maelekezo ya kujenga, mipaka na marejeleo ya amri za shell kwenye README.",
+  ctaBody: "Hazina ina maelekezo ya kujenga, wigo wa uendeshaji na marejeleo ya amri za shell kwenye README.",
   ctaPrimary: "Wasiliana na mwandishi",
   ctaSecondary: "Marejeleo ya amri za ganda",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -443,14 +443,14 @@ const sw: Dictionary = {
 
 const fr: Dictionary = {
   metaTitle: "CitraOS - Noyau et shell i686 minimalistes",
-  metaDescription: "CitraOS est un projet indépendant d'ingénierie système : un noyau et un shell x86 minimalistes en C++17 et NASM. Source, limites et instructions de compilation publiées.",
+  metaDescription: "CitraOS est un projet indépendant d'ingénierie système : un noyau et un shell x86 minimalistes en C++17 et NASM. Source, périmètre de fonctionnement et instructions de compilation publiées.",
   brand: "CitraOS",
   navSource: "source",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "Un noyau et un shell x86 minimalistes, sans système hôte",
-  heroBody: "Noyau i686 écrit en C++17 et en assembleur NASM. Démarre depuis une image GRUB Multiboot sous QEMU, sans système d'exploitation hôte en dessous. Le matériel BIOS est encore en cours de test.",
+  heroBody: "Noyau i686 écrit en C++17 et en assembleur NASM. Démarre depuis une image GRUB Multiboot sous QEMU, sans système d'exploitation hôte en dessous. QEMU est l'environnement vérifié pour cette version.",
   terminalLabel: "qemu - journal série",
   bootLog: [
     {
@@ -560,7 +560,7 @@ const fr: Dictionary = {
     },
     {
       key: "Source",
-      value: "3 166 lignes / 29 fichiers"
+      value: "3 205 lignes / 30 fichiers"
     },
     {
       key: "Licence",
@@ -574,25 +574,25 @@ const fr: Dictionary = {
     "Analyse : le contenu des fichiers du système en mémoire, par tampons de 4 096 octets.",
     "Signatures : lignes Name|HexPattern|Severity de signatures.db, quatre exemples par défaut.",
     "Signale : la première signature correspondante, son décalage et sa sévérité (LOW à CRITICAL).",
-    "Non fourni : isolation, séparation des privilèges, bac à sable, protection mémoire ou journal d'audit durable."
+    "Hors périmètre : isolation, séparation des privilèges, bac à sable, protection mémoire et journal d'audit durable."
   ],
   evidenceLabel: "05 - preuves",
   evidenceHeading: "Vérifié dans QEMU",
   evidenceBody: "",
-  evidenceCaption: "Artefacts : citra.bin 44 040 octets ; citra.iso 5 111 808 octets.",
+  evidenceCaption: "Artefacts : citra.bin 44 088 octets ; citra.iso 5 111 808 octets.",
   evidenceNote: "",
-  limitsLabel: "06 - limites",
-  limitsHeading: "Limites connues",
-  limitsBody: "",
-  limits: [
-    "Registre de tâches de rappel : au plus 16 rappels s'exécutent jusqu'au bout lorsque le shell les distribue ; ni pile par tâche, ni changement de contexte, ni préemption, ni priorité.",
-    "Aucune protection mémoire : ni pagination, ni mode utilisateur, ni frontière syscall ; tout tourne en ring 0.",
-    "Système de fichiers plat en mémoire : 64 fichiers de 4 Ko ; données perdues au redémarrage.",
-    "Tas de 64 Ko : 1 024 blocs fixes de 64 octets.",
-    "Un seul cœur, mode texte uniquement, aucun réseau.",
-    "L'analyseur ne fait que de la correspondance de motifs, avec quatre signatures d'exemple.",
-    "Les tests hôtes couvrent l'allocateur, le système de fichiers en mémoire, le registre de tâches callback et les assistants purs de l'analyseur (24 tests) ; un test de fumée QEMU vérifie que le noyau atteint le shell.",
-    "Aucune validation matérielle enregistrée."
+  scopeLabel: "06 - périmètre de fonctionnement",
+  scopeHeading: "Ce que couvre cette version",
+  scopeBody: "Cette version implémente un noyau et un shell ciblés. Chaque élément ci-dessous indique ce qui est inclus et ce qui est hors périmètre.",
+  scope: [
+    "Registre de tâches de rappel : jusqu'à 16 rappels s'exécutent jusqu'au bout lorsque le shell les distribue. Piles par tâche, changement de contexte, préemption et priorité sont hors périmètre.",
+    "Modèle mémoire ring 0 : tout s'exécute en ring 0. Pagination, mémoire virtuelle, mode utilisateur et frontière syscall sont hors périmètre.",
+    "Système de fichiers plat en mémoire : 64 fichiers, noms de 32 caractères et 4 Ko chacun ; répertoires, pilotes de disque et persistance sont hors périmètre, les données repartent donc de zéro au redémarrage.",
+    "Tas de 64 Ko : 1 024 blocs fixes de 64 octets ; une requête jusqu'à 64 octets consomme un bloc, et les requêtes plus grandes sont hors périmètre.",
+    "Plateforme : un seul cœur et mode texte VGA 80x25. SMP, APIC, ACPI, graphismes framebuffer et réseau sont hors périmètre.",
+    "Analyseur de signatures : correspondance de motifs d'octets avec le contenu des fichiers, avec quatre signatures d'exemple ; isolation, séparation des privilèges, bac à sable et qualité de détection sont hors périmètre.",
+    "IDT : les portes 0-33 sont renseignées ; les portes 34-255 sont hors périmètre.",
+    "Vérification : un test de fumée de démarrage et de shell sous QEMU plus 24 tests hôtes couvrant l'allocateur, le système de fichiers en mémoire, le registre de tâches callback et les assistants purs de l'analyseur. Les tests unitaires du GDT, de l'IDT, des stubs d'interruption, de l'écran et de l'intégration du shell en direct, ainsi que la validation matérielle physique, sont hors périmètre pour cette version."
   ],
   roadmapLabel: "07 - feuille de route",
   roadmapHeading: "Feuille de route",
@@ -606,7 +606,7 @@ const fr: Dictionary = {
   releaseLink: "Lire la source à cette étiquette",
   ctaLabel: "09 - version",
   ctaHeading: "Lire le source",
-  ctaBody: "Le dépôt contient les instructions de compilation, les limites et la référence des commandes du shell dans le README.",
+  ctaBody: "Le dépôt contient les instructions de compilation, le périmètre de fonctionnement et la référence des commandes du shell dans le README.",
   ctaPrimary: "Contacter l'auteur",
   ctaSecondary: "Référence des commandes",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -616,14 +616,14 @@ const fr: Dictionary = {
 
 const es: Dictionary = {
   metaTitle: "CitraOS - Núcleo y shell i686 minimalistas",
-  metaDescription: "CitraOS es un proyecto independiente de ingeniería de sistemas: un núcleo y un shell x86 minimalistas en C++17 y NASM. Código, límites e instrucciones de compilación publicados.",
+  metaDescription: "CitraOS es un proyecto independiente de ingeniería de sistemas: un núcleo y un shell x86 minimalistas en C++17 y NASM. Código, alcance de funcionamiento e instrucciones de compilación publicados.",
   brand: "CitraOS",
   navSource: "código",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "Un núcleo y un shell x86 minimalistas, sin sistema anfitrión",
-  heroBody: "Núcleo i686 escrito en C++17 y ensamblador NASM. Arranca desde una imagen GRUB Multiboot bajo QEMU, sin sistema operativo anfitrión debajo. El hardware BIOS sigue en pruebas.",
+  heroBody: "Núcleo i686 escrito en C++17 y ensamblador NASM. Arranca desde una imagen GRUB Multiboot bajo QEMU, sin sistema operativo anfitrión debajo. QEMU es el entorno verificado para esta versión.",
   terminalLabel: "qemu - registro serie",
   bootLog: [
     {
@@ -733,7 +733,7 @@ const es: Dictionary = {
     },
     {
       key: "Código",
-      value: "3.166 líneas / 29 archivos"
+      value: "3.205 líneas / 30 archivos"
     },
     {
       key: "Licencia",
@@ -747,25 +747,25 @@ const es: Dictionary = {
     "Escanea: el contenido de los archivos del sistema en memoria, en búferes de 4.096 bytes.",
     "Firmas: líneas Name|HexPattern|Severity de signatures.db, cuatro ejemplos por defecto.",
     "Reporta: la primera firma coincidente, su desplazamiento y su severidad (LOW a CRITICAL).",
-    "No incluye: aislamiento, separación de privilegios, sandbox, protección de memoria ni registro de auditoría duradero."
+    "Fuera de alcance: aislamiento, separación de privilegios, sandbox, protección de memoria y registro de auditoría duradero."
   ],
   evidenceLabel: "05 - evidencia",
   evidenceHeading: "Verificado en QEMU",
   evidenceBody: "",
-  evidenceCaption: "Artefactos: citra.bin 44.040 bytes; citra.iso 5.111.808 bytes.",
+  evidenceCaption: "Artefactos: citra.bin 44.088 bytes; citra.iso 5.111.808 bytes.",
   evidenceNote: "",
-  limitsLabel: "06 - límites",
-  limitsHeading: "Limitaciones conocidas",
-  limitsBody: "",
-  limits: [
-    "Registro de tareas de callback: como máximo 16 callbacks se ejecutan hasta el final cuando el shell los despacha; sin pilas por tarea, cambio de contexto, apropiamiento ni prioridad.",
-    "Sin protección de memoria: sin paginación, modo usuario ni frontera de syscall; todo corre en ring 0.",
-    "Sistema de archivos plano en memoria: 64 archivos de 4 KB; los datos se pierden al reiniciar.",
-    "Montón de 64 KB: 1.024 bloques fijos de 64 bytes.",
-    "Un solo núcleo, solo modo texto, sin red.",
-    "El escáner solo hace coincidencia de patrones, con cuatro firmas de ejemplo.",
-    "Las pruebas de host cubren el asignador, el sistema de archivos en memoria, el registro de tareas callback y los ayudantes puros del escáner (24 pruebas); una prueba de humo de QEMU comprueba que el núcleo llega al shell.",
-    "Sin validación de hardware registrada."
+  scopeLabel: "06 - alcance de funcionamiento",
+  scopeHeading: "Qué cubre esta versión",
+  scopeBody: "Esta versión implementa un núcleo y un shell acotados. Cada elemento siguiente indica lo incluido y lo que queda fuera de alcance.",
+  scope: [
+    "Registro de tareas de callback: hasta 16 callbacks se ejecutan hasta el final cuando el shell los despacha. Pilas por tarea, cambio de contexto, apropiación y prioridad quedan fuera de alcance.",
+    "Modelo de memoria en ring 0: todo se ejecuta en ring 0. Paginación, memoria virtual, modo usuario y frontera de syscall quedan fuera de alcance.",
+    "Sistema de archivos plano en memoria: 64 archivos, nombres de 32 caracteres y 4 KB cada uno; directorios, controladores de disco y persistencia quedan fuera de alcance, por lo que los datos se reinician al reiniciar.",
+    "Montón de 64 KB: 1.024 bloques fijos de 64 bytes; una solicitud de hasta 64 bytes consume un bloque y las solicitudes mayores quedan fuera de alcance.",
+    "Plataforma: un solo núcleo y modo texto VGA 80x25. SMP, APIC, ACPI, gráficos framebuffer y red quedan fuera de alcance.",
+    "Escáner de firmas: coincidencia de patrones de bytes con el contenido de los archivos y cuatro firmas de ejemplo; aislamiento, separación de privilegios, sandbox y calidad de detección quedan fuera de alcance.",
+    "IDT: las puertas 0-33 están pobladas; las puertas 34-255 quedan fuera de alcance.",
+    "Verificación: una prueba de humo de arranque y shell en QEMU más 24 pruebas de host que cubren el asignador, el sistema de archivos en memoria, el registro de tareas callback y los ayudantes puros del escáner. Las pruebas unitarias del GDT, la IDT, los stubs de interrupción, la pantalla y la integración del shell en vivo, y la validación de hardware físico, quedan fuera de alcance en esta versión."
   ],
   roadmapLabel: "07 - hoja de ruta",
   roadmapHeading: "Hoja de ruta",
@@ -779,7 +779,7 @@ const es: Dictionary = {
   releaseLink: "Leer el código en esta etiqueta",
   ctaLabel: "09 - código",
   ctaHeading: "Lee el código",
-  ctaBody: "El repositorio contiene instrucciones de compilación, limitaciones y la referencia de comandos del shell en el README.",
+  ctaBody: "El repositorio contiene instrucciones de compilación, alcance de funcionamiento y la referencia de comandos del shell en el README.",
   ctaPrimary: "Contactar con el autor",
   ctaSecondary: "Referencia de comandos",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -789,14 +789,14 @@ const es: Dictionary = {
 
 const de: Dictionary = {
   metaTitle: "CitraOS - Minimaler i686-Kernel und Shell",
-  metaDescription: "CitraOS ist ein unabhängiges Systemtechnik-Projekt: ein minimaler freistehender x86-Kernel und eine Shell in C++17 und NASM. Quellcode, Grenzen und Bauanleitung sind veröffentlicht.",
+  metaDescription: "CitraOS ist ein unabhängiges Systemtechnik-Projekt: ein minimaler freistehender x86-Kernel und eine Shell in C++17 und NASM. Quellcode, Betriebsumfang und Bauanleitung sind veröffentlicht.",
   brand: "CitraOS",
   navSource: "Quellcode",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "Ein minimaler freistehender x86-Kernel und eine Shell",
-  heroBody: "i686-Kernel in C++17 und NASM-Assembler. Startet aus einem GRUB-Multiboot-Image unter QEMU, ohne hostendes Betriebssystem darunter. BIOS-Hardware wird noch getestet.",
+  heroBody: "i686-Kernel in C++17 und NASM-Assembler. Startet aus einem GRUB-Multiboot-Image unter QEMU, ohne hostendes Betriebssystem darunter. QEMU ist die verifizierte Laufzeitumgebung für dieses Release.",
   terminalLabel: "qemu - serielles Protokoll",
   bootLog: [
     {
@@ -906,7 +906,7 @@ const de: Dictionary = {
     },
     {
       key: "Quellcode",
-      value: "3.166 Zeilen / 29 Dateien"
+      value: "3.205 Zeilen / 30 Dateien"
     },
     {
       key: "Lizenz",
@@ -920,25 +920,25 @@ const de: Dictionary = {
     "Scannt: Dateiinhalte im Speicher-Dateisystem, in 4.096-Byte-Puffern.",
     "Signaturen: Name|HexPattern|Severity-Zeilen aus signatures.db, standardmäßig vier Beispiele.",
     "Meldet: erste passende Signatur, Offset und Schweregrad (LOW bis CRITICAL).",
-    "Nicht vorhanden: Isolation, Privilegientrennung, Sandbox, Speicherschutz oder dauerhaftes Auditprotokoll."
+    "Außerhalb des Umfangs: Isolation, Privilegientrennung, Sandbox, Speicherschutz und dauerhaftes Auditprotokoll."
   ],
   evidenceLabel: "05 - Nachweis",
   evidenceHeading: "In QEMU verifiziert",
   evidenceBody: "",
-  evidenceCaption: "Artefakte: citra.bin 44.040 Byte; citra.iso 5.111.808 Byte.",
+  evidenceCaption: "Artefakte: citra.bin 44.088 Byte; citra.iso 5.111.808 Byte.",
   evidenceNote: "",
-  limitsLabel: "06 - grenzen",
-  limitsHeading: "Bekannte Grenzen",
-  limitsBody: "",
-  limits: [
-    "Callback-Task-Register: höchstens 16 Callbacks laufen vollständig, wenn die Shell sie ausführt; keine Stacks pro Aufgabe, kein Kontextwechsel, keine Präemption, keine Priorität.",
-    "Kein Speicherschutz: kein Paging, kein Usermode, keine Syscall-Grenze; alles läuft in Ring 0.",
-    "Flaches Dateisystem im Speicher: 64 Dateien zu 4 KB; Daten gehen beim Neustart verloren.",
-    "64-KB-Heap: 1.024 feste Blöcke zu 64 Byte.",
-    "Ein Kern, nur Textmodus, kein Netzwerk.",
-    "Der Scanner macht nur Musterabgleich, mit vier Beispielsignaturen.",
-    "Host-Tests decken Allocator, In-Memory-Dateisystem, Callback-Task-Register und die reinen Scanner-Helfer ab (24 Tests); ein QEMU-Smoke-Test prüft, dass der Kernel die Shell erreicht.",
-    "Keine aufgezeichnete Hardware-Validierung."
+  scopeLabel: "06 - Betriebsumfang",
+  scopeHeading: "Was dieses Release umfasst",
+  scopeBody: "Dieses Release implementiert einen fokussierten Kernel und eine Shell. Jeder Punkt unten nennt, was enthalten und was außerhalb des Umfangs ist.",
+  scope: [
+    "Callback-Task-Register: bis zu 16 Callbacks laufen vollständig, wenn die Shell sie ausführt. Stacks pro Aufgabe, Kontextwechsel, Präemption und Priorität liegen außerhalb des Umfangs.",
+    "Ring-0-Speichermodell: alles läuft in Ring 0. Paging, virtueller Speicher, Usermode und Syscall-Grenze liegen außerhalb des Umfangs.",
+    "Flaches Dateisystem im Speicher: 64 Dateien mit 32-Zeichen-Namen und je 4 KB; Verzeichnisse, Festplattentreiber und Persistenz liegen außerhalb des Umfangs, daher werden Daten beim Neustart zurückgesetzt.",
+    "64-KB-Heap: 1.024 feste Blöcke zu 64 Byte; eine Anfrage bis 64 Byte belegt einen Block, größere Anfragen liegen außerhalb des Umfangs.",
+    "Plattform: ein Kern und VGA-Textmodus 80x25. SMP, APIC, ACPI, Framebuffer-Grafik und Netzwerk liegen außerhalb des Umfangs.",
+    "Signatur-Scanner: Byte-Musterabgleich mit Dateiinhalten und vier Beispielsignaturen; Isolation, Privilegientrennung, Sandbox und Erkennungsqualität liegen außerhalb des Umfangs.",
+    "IDT: Gates 0-33 sind belegt; Gates 34-255 liegen außerhalb des Umfangs.",
+    "Verifikation: ein QEMU-Smoke-Test für Boot und Shell sowie 24 Host-Tests für Allocator, In-Memory-Dateisystem, Callback-Task-Register und reine Scanner-Helfer. Unit-Tests für GDT, IDT, Interrupt-Stubs, Bildschirm und Live-Shell-Integration sowie physische Hardware-Validierung liegen bei diesem Release außerhalb des Umfangs."
   ],
   roadmapLabel: "07 - roadmap",
   roadmapHeading: "Roadmap",
@@ -952,7 +952,7 @@ const de: Dictionary = {
   releaseLink: "Quellcode an diesem Tag lesen",
   ctaLabel: "09 - quellcode",
   ctaHeading: "Den Quellcode lesen",
-  ctaBody: "Das Repository enthält Bauanleitungen, Grenzen und die Shell-Befehlsreferenz im README.",
+  ctaBody: "Das Repository enthält Bauanleitungen, Betriebsumfang und die Shell-Befehlsreferenz im README.",
   ctaPrimary: "Kontakt aufnehmen",
   ctaSecondary: "Shell-Befehlsreferenz",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -962,14 +962,14 @@ const de: Dictionary = {
 
 const ja: Dictionary = {
   metaTitle: "CitraOS - 最小限のi686カーネルとシェル",
-  metaDescription: "CitraOSは独立したシステムエンジニアリングプロジェクトです。C++17とNASMで書かれた最小限のx86カーネルとシェル。ソース、制約、ビルド手順を公開しています。",
+  metaDescription: "CitraOSは独立したシステムエンジニアリングプロジェクトです。C++17とNASMで書かれた最小限のx86カーネルとシェル。ソース、動作範囲、ビルド手順を公開しています。",
   brand: "CitraOS",
   navSource: "ソース",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "最小限のx86カーネルとシェル",
-  heroBody: "C++17 と NASM アセンブリで書いた i686 カーネル。QEMU 上の GRUB Multiboot イメージから起動し、下にホスト OS はありません。BIOS 実機での動作はまだ検証中です。",
+  heroBody: "C++17 と NASM アセンブリで書いた i686 カーネル。QEMU 上の GRUB Multiboot イメージから起動し、下にホスト OS はありません。このリリースで検証済みの実行環境は QEMU です。",
   terminalLabel: "qemu - シリアルログ",
   bootLog: [
     {
@@ -1079,7 +1079,7 @@ const ja: Dictionary = {
     },
     {
       key: "ソース",
-      value: "3,166行 / 29ファイル"
+      value: "3,205行 / 30ファイル"
     },
     {
       key: "ライセンス",
@@ -1093,25 +1093,25 @@ const ja: Dictionary = {
     "スキャン対象：メモリ内ファイルシステムのファイル内容、4,096バイトのバッファ単位。",
     "シグネチャ：signatures.dbのName|HexPattern|Severity行。既定では4件の例。",
     "報告：最初に一致したシグネチャ、オフセット、重大度（LOW〜CRITICAL）。",
-    "提供しないもの：分離、特権分離、サンドボックス、メモリ保護、永続的な監査ログ。"
+    "対象外：分離、特権分離、サンドボックス、メモリ保護、永続的な監査ログ。"
   ],
   evidenceLabel: "05 - 証拠",
   evidenceHeading: "QEMUで検証済み",
   evidenceBody: "",
-  evidenceCaption: "ビルド成果物：citra.bin 44,040バイト、citra.iso 5,111,808バイト。",
+  evidenceCaption: "ビルド成果物：citra.bin 44,088バイト、citra.iso 5,111,808バイト。",
   evidenceNote: "",
-  limitsLabel: "06 - 制約",
-  limitsHeading: "既知の制約",
-  limitsBody: "",
-  limits: [
-    "コールバックタスクレジストリ：シェルがディスパッチすると最大16個のコールバックが最後まで実行されます。タスクごとのスタック、コンテキスト切り替え、プリエンプション、優先度はありません。",
-    "メモリ保護なし：ページング、ユーザーモード、syscall境界がなく、すべてリング0で動作します。",
-    "フラットなメモリ内ファイルシステム：64ファイル、各4 KB。再起動でデータは失われます。",
-    "64 KBヒープ：64バイト固定ブロック1,024個。",
-    "シングルコア、テキストモードのみ、ネットワークなし。",
-    "スキャナはパターン照合のみで、例示的なシグネチャ4件。",
-    "ホストテストはヒープアロケータ、メモリ内ファイルシステム、コールバックタスクレジストリ、スキャナの純粋ヘルパーを対象とします（24件）。QEMUスモークテストがカーネルのシェル到達を確認します。",
-    "記録されたハードウェア検証はありません。"
+  scopeLabel: "06 - 動作範囲",
+  scopeHeading: "このリリースの対象範囲",
+  scopeBody: "このリリースは、範囲を絞ったカーネルとシェルを実装しています。各項目に含まれるものと対象外のものを示します。",
+  scope: [
+    "コールバックタスクレジストリ：シェルがディスパッチすると最大16個のコールバックが最後まで実行されます。タスクごとのスタック、コンテキスト切り替え、プリエンプション、優先度は対象外です。",
+    "リング0のメモリモデル：すべてリング0で動作します。ページング、仮想メモリ、ユーザーモード、syscall境界は対象外です。",
+    "フラットなメモリ内ファイルシステム：64ファイル、32文字の名前、各4 KB。ディレクトリ、ディスクドライバ、永続化は対象外のため、再起動でデータは初期化されます。",
+    "64 KBヒープ：64バイト固定ブロック1,024個。64バイトまでの要求は1ブロックを消費し、それ以上の要求は対象外です。",
+    "プラットフォーム：シングルコア、VGAテキストモード80x25。SMP、APIC、ACPI、フレームバッファグラフィックス、ネットワークは対象外です。",
+    "シグネチャスキャナ：ファイル内容に対するバイトパターン照合と4件の例示シグネチャ。分離、特権分離、サンドボックス、検出品質は対象外です。",
+    "IDT：ゲート0-33は設定済み、ゲート34-255は対象外です。",
+    "検証：QEMUでの起動とシェルのスモークテスト、およびアロケータ、メモリ内ファイルシステム、コールバックタスクレジストリ、スキャナの純粋ヘルパーを対象とする24件のホストテスト。GDT、IDT、割り込みスタブ、画面、ライブシェル統合の単体テストと実機ハードウェア検証は、このリリースでは対象外です。"
   ],
   roadmapLabel: "07 - ロードマップ",
   roadmapHeading: "ロードマップ",
@@ -1125,7 +1125,7 @@ const ja: Dictionary = {
   releaseLink: "このタグのソースを読む",
   ctaLabel: "09 - ソース",
   ctaHeading: "ソースを読む",
-  ctaBody: "リポジトリにはビルド手順、制限、シェルコマンドのリファレンスが README にあります。",
+  ctaBody: "リポジトリにはビルド手順、動作範囲、シェルコマンドのリファレンスが README にあります。",
   ctaPrimary: "著者に問い合わせる",
   ctaSecondary: "シェルコマンド一覧",
   footerLeft: "$ CitraOs - by Andrew Aliela",
@@ -1135,14 +1135,14 @@ const ja: Dictionary = {
 
 const pt: Dictionary = {
   metaTitle: "CitraOS - Núcleo e shell i686 minimalistas",
-  metaDescription: "CitraOS é um projeto independente de engenharia de sistemas: um núcleo e um shell x86 minimalistas em C++17 e NASM. Código, limites e instruções de compilação publicados.",
+  metaDescription: "CitraOS é um projeto independente de engenharia de sistemas: um núcleo e um shell x86 minimalistas em C++17 e NASM. Código, âmbito de funcionamento e instruções de compilação publicados.",
   brand: "CitraOS",
   navSource: "código",
   heroEyebrow: "$ boot citra-os",
   heroTitle: "Citra",
   heroTitleAccent: "OS",
   heroTagline: "Um núcleo e um shell x86 minimalistas, sem sistema anfitrião",
-  heroBody: "Kernel i686 escrito em C++17 e assembly NASM. Arranca a partir de uma imagem GRUB Multiboot sob QEMU, sem sistema operativo anfitrião por baixo. O hardware BIOS continua em testes.",
+  heroBody: "Kernel i686 escrito em C++17 e assembly NASM. Arranca a partir de uma imagem GRUB Multiboot sob QEMU, sem sistema operativo anfitrião por baixo. O QEMU é o ambiente verificado para esta versão.",
   terminalLabel: "qemu - registro serial",
   bootLog: [
     {
@@ -1252,7 +1252,7 @@ const pt: Dictionary = {
     },
     {
       key: "Código",
-      value: "3.166 linhas / 29 arquivos"
+      value: "3.205 linhas / 30 arquivos"
     },
     {
       key: "Licença",
@@ -1266,25 +1266,25 @@ const pt: Dictionary = {
     "Examina: o conteúdo dos arquivos do sistema em memória, em buffers de 4.096 bytes.",
     "Assinaturas: linhas Name|HexPattern|Severity de signatures.db, quatro exemplos por padrão.",
     "Reporta: a primeira assinatura correspondente, o deslocamento e a severidade (LOW a CRITICAL).",
-    "Não fornece: isolamento, separação de privilégios, sandbox, proteção de memória ou registro de auditoria durável."
+    "Fora do âmbito: isolamento, separação de privilégios, sandbox, proteção de memória e registo de auditoria durável."
   ],
   evidenceLabel: "05 - evidência",
   evidenceHeading: "Verificado no QEMU",
   evidenceBody: "",
-  evidenceCaption: "Artefatos: citra.bin 44.040 bytes; citra.iso 5.111.808 bytes.",
+  evidenceCaption: "Artefatos: citra.bin 44.088 bytes; citra.iso 5.111.808 bytes.",
   evidenceNote: "",
-  limitsLabel: "06 - limites",
-  limitsHeading: "Limitações conhecidas",
-  limitsBody: "",
-  limits: [
-    "Registro de tarefas de callback: no máximo 16 callbacks executam até o fim quando o shell os despacha; sem pilhas por tarefa, troca de contexto, preempção ou prioridade.",
-    "Sem proteção de memória: sem paginação, modo usuário ou fronteira de syscall; tudo roda no ring 0.",
-    "Sistema de arquivos plano em memória: 64 arquivos de 4 KB; os dados são perdidos ao reiniciar.",
-    "Heap de 64 KB: 1.024 blocos fixos de 64 bytes.",
-    "Um núcleo, apenas modo texto, sem rede.",
-    "O scanner faz apenas correspondência de padrões, com quatro assinaturas de exemplo.",
-    "Os testes de host cobrem o alocador, o sistema de arquivos em memória, o registro de tarefas callback e os auxiliares puros do scanner (24 testes); um teste de fumaça do QEMU verifica que o núcleo chega ao shell.",
-    "Nenhuma validação de hardware registrada."
+  scopeLabel: "06 - âmbito de funcionamento",
+  scopeHeading: "O que esta versão cobre",
+  scopeBody: "Esta versão implementa um núcleo e uma shell focados. Cada item abaixo indica o que está incluído e o que está fora do âmbito.",
+  scope: [
+    "Registo de tarefas de callback: até 16 callbacks executam até ao fim quando a shell os despacha. Pilhas por tarefa, troca de contexto, preempção e prioridade estão fora do âmbito.",
+    "Modelo de memória ring 0: tudo corre em ring 0. Paginação, memória virtual, modo utilizador e fronteira de syscall estão fora do âmbito.",
+    "Sistema de ficheiros plano em memória: 64 ficheiros, nomes de 32 caracteres e 4 KB cada; diretórios, controladores de disco e persistência estão fora do âmbito, pelo que os dados são reiniciados ao reiniciar.",
+    "Heap de 64 KB: 1.024 blocos fixos de 64 bytes; um pedido até 64 bytes consome um bloco e pedidos maiores estão fora do âmbito.",
+    "Plataforma: um núcleo e modo texto VGA 80x25. SMP, APIC, ACPI, gráficos framebuffer e rede estão fora do âmbito.",
+    "Scanner de assinaturas: correspondência de padrões de bytes com o conteúdo dos ficheiros e quatro assinaturas de exemplo; isolamento, separação de privilégios, sandbox e qualidade de deteção estão fora do âmbito.",
+    "IDT: as portas 0-33 estão preenchidas; as portas 34-255 estão fora do âmbito.",
+    "Verificação: um teste de fumo de arranque e shell no QEMU mais 24 testes de anfitrião que cobrem o alocador, o sistema de ficheiros em memória, o registo de tarefas callback e os auxiliares puros do scanner. Testes unitários do GDT, IDT, stubs de interrupção, ecrã e integração da shell ao vivo, bem como validação de hardware físico, estão fora do âmbito desta versão."
   ],
   roadmapLabel: "07 - roteiro",
   roadmapHeading: "Roteiro",
@@ -1298,7 +1298,7 @@ const pt: Dictionary = {
   releaseLink: "Ler o código nesta etiqueta",
   ctaLabel: "09 - versão",
   ctaHeading: "Leia o código",
-  ctaBody: "O repositório contém instruções de compilação, limitações e a referência de comandos da shell no README.",
+  ctaBody: "O repositório contém instruções de compilação, âmbito de funcionamento e a referência de comandos da shell no README.",
   ctaPrimary: "Contactar o autor",
   ctaSecondary: "Referência de comandos",
   footerLeft: "$ CitraOs - by Andrew Aliela",

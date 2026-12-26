@@ -1,8 +1,7 @@
 name: CI - citra-os-website
 
-# Static Astro showcase served by nginx on the Raven production host. CI
-# validates the source and the built export; the deployment process builds
-# the image from the pushed branch. Runners never reach the hosts.
+# Static Astro showcase served by nginx. CI validates the source and the built
+# export; deployment is operator-managed.
 
 on:
   push:

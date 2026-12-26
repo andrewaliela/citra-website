@@ -1,8 +1,18 @@
 {
   "name": "citra-os-website",
   "version": "0.2.0",
-  "private": true,
+  "private": false,
+  "license": "MIT",
   "type": "module",
+  "author": "Andrew Aliela (https://andrewaliela.com)",
+  "homepage": "https://citra.andrewaliela.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewaliela/citra-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/andrewaliela/citra-website/issues"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/check-copy.mjs && astro build",

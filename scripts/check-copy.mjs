@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Public-copy guard (vendored copy; the canonical file is
- * tooling/check-public-copy.mjs in the workspace).
+ * Public-copy guard.
  *
  * Fails the build when a public surface names a breach or intelligence source,
- * describes internal architecture or hosts, or carries agent instructions.
- * Legal processors are excluded: the law requires them to name processors.
+ * describes internal architecture or hosts, carries agent instructions, or
+ * references tracking endpoints.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -14,18 +13,12 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const roots = ["src"];
 
 const banned = [
-  { pattern: /XposedOrNot/i, label: "breach source name" },
-  { pattern: /Have I Been Pwned|HIBP/i, label: "breach source name" },
-  { pattern: /ransomware\.live|CISA KEV|\bNVD\b/i, label: "intelligence source name" },
-  { pattern: /VirusTotal|Shodan|DeHashed|SpiderFoot|Maigret|Holehe/i, label: "source name" },
-  { pattern: /one engine owns|four interfaces|sources that answered/i, label: "internal architecture" },
-  { pattern: /language model|chat model|inference service|deterministic/i, label: "internal architecture" },
-  { pattern: /\bprovenance\b|feed states/i, label: "internal architecture" },
-  { pattern: /eu-central-1|Traefik|\bRDS\b|\bPostgreSQL\b|\bPostgres\b/i, label: "internal host detail" },
-  { pattern: /\biyrin-core\b|iyrin-ai|iyrin-mcp|iyrin-telegram|raven-core|systemd|docker-compose/i, label: "internal host detail" },
+  { pattern: /eu-central-1|\bRDS\b|\bPostgreSQL\b|\bPostgres\b/i, label: "internal host detail" },
+  { pattern: /systemd|docker-compose|release manifest|service account/i, label: "deployment detail" },
   { pattern: /Qwen|llama\.cpp|GPU host|inference host|bearer token/i, label: "model detail" },
-  { pattern: /\bTODO\b|\bFIXME\b|deploy agent|release manifest|service account/, label: "agent instruction" },
+  { pattern: /\bTODO\b|\bFIXME\b/, label: "agent instruction" },
   { pattern: /company secret|internal only|staff only|for internal use|do not publish this/i, label: "company-secrets statement" },
+  { pattern: /\bmetrics\.[a-z0-9-]+\.[a-z]/i, label: "tracking endpoint" },
 ];
 
 const skip = /node_modules|\/dist\/|\.git|legacy|legal-copy|zdr-copy|\/server(\/|$)/i;

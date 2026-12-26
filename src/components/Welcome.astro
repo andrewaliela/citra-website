@@ -9,7 +9,7 @@ const d = dictionary(locale);
 
 const RELEASE = {
   tag: "v0.1.1",
-  commit: "df7a66d",
+  commit: "d5c5b33",
 } as const;
 
 const EVIDENCE_CMD =
@@ -183,14 +183,14 @@ const tone = {
 
       <section class="border-t border-zinc-900 bg-[#0c0c0c]">
         <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <p class={sectionLabel}><span>{"//"}</span> {d.limitsLabel}</p>
-          <h2 class={sectionHeading}>{d.limitsHeading}</h2>
-          {d.limitsBody && <p class={sectionBody}>{d.limitsBody}</p>}
+          <p class={sectionLabel}><span>{"//"}</span> {d.scopeLabel}</p>
+          <h2 class={sectionHeading}>{d.scopeHeading}</h2>
+          {d.scopeBody && <p class={sectionBody}>{d.scopeBody}</p>}
           <ul class="mt-8 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
-            {d.limits.map((limit) => (
+            {d.scope.map((item) => (
               <li class="flex gap-3 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-4 py-3 text-[13px] leading-relaxed text-zinc-400">
-                <span aria-hidden="true" class="font-mono text-zinc-400">[!]</span>
-                <span>{limit}</span>
+                <span aria-hidden="true" class="font-mono text-emerald-500">&gt;</span>
+                <span>{item}</span>
               </li>
             ))}
           </ul>

@@ -10,8 +10,8 @@ const required = [
   "aboutHeading", "aboutBody1", "aboutBody2", "configLabel", "configArch", "config",
   "featuresLabel", "featuresHeading", "featuresBody", "features", "specsLabel", "specsHeading",
   "specs", "scannerLabel", "scannerHeading", "scannerBody", "scannerPoints", "evidenceLabel",
-  "evidenceHeading", "evidenceBody", "evidenceCaption", "evidenceNote", "limitsLabel",
-  "limitsHeading", "limitsBody", "limits", "roadmapLabel", "roadmapHeading", "roadmapBody",
+  "evidenceHeading", "evidenceBody", "evidenceCaption", "evidenceNote", "scopeLabel",
+  "scopeHeading", "scopeBody", "scope", "roadmapLabel", "roadmapHeading", "roadmapBody",
   "roadmap", "ctaLabel", "ctaHeading", "ctaBody", "ctaPrimary", "ctaSecondary", "footerLeft",
   "footerRight", "disclaimer",
 ];

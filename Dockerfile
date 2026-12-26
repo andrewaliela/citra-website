@@ -9,8 +9,7 @@ RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
 
-# The deploy agent passes the commit this image was built from, so the running
-# version can be compared with the branch instead of trusted.
+# Optional build argument recording the source commit in the image metadata.
 ARG SOURCE_SHA=unknown
 LABEL org.opencontainers.image.revision=$SOURCE_SHA
 COPY --from=build /app/dist /usr/share/nginx/html

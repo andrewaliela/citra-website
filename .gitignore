@@ -3,4 +3,5 @@ dist
 .astro
 .env
 .env.*
-!.env.exampledist/
+!.env.example
+.toolchain

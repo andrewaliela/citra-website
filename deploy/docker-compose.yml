@@ -1,7 +1,5 @@
-# Release compose: image-only (built by the host deploy agent) so
-# /opt/infra/deploy-project.sh can bring it up without any source tree.
-# The Traefik host rule comes from SITE_HOST in the host-managed .env, so the
-# same compose serves the public hostname in production and staging.
+# Image-only compose file for the static site container.
+# SITE_HOST supplies the public hostname for the current environment.
 services:
   web:
     image: ${SITE_IMAGE:-citra-website:local}
