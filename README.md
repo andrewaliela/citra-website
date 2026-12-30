@@ -32,7 +32,7 @@ deploy/                         container deployment definitions
 
 ## How this was built
 
-This website was built with an approximately 99% agentic workflow under Andrew Aliela’s direction and review.
+I built this website and maintain it.
 
 ## Local work
 

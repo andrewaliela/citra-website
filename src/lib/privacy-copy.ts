@@ -25,7 +25,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Contact",
-        "body": "For this project, contact Andrew Aliela at andrew@andrewaliela.com. The source code is at https://github.com/andrewaliela/citra."
+        "body": "For this project, contact me at andrew@andrewaliela.com. The source code is at https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Personal data on the founder site",
@@ -51,7 +51,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Mawasiliano",
-        "body": "Kwa mradi huu, wasiliana na Andrew Aliela kupitia andrew@andrewaliela.com. Msimbo wa chanzo uko https://github.com/andrewaliela/citra."
+        "body": "Kwa mradi huu, wasiliana nami kupitia andrew@andrewaliela.com. Msimbo wa chanzo uko https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Data binafsi kwenye tovuti ya mwanzilishi",
@@ -77,7 +77,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Contact",
-        "body": "Pour ce projet, contactez Andrew Aliela à andrew@andrewaliela.com. Le code source se trouve sur https://github.com/andrewaliela/citra."
+        "body": "Pour ce projet, contactez-moi à andrew@andrewaliela.com. Le code source se trouve sur https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Donnees personnelles sur le site du fondateur",
@@ -103,7 +103,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Contacto",
-        "body": "Para este proyecto, contacte con Andrew Aliela en andrew@andrewaliela.com. El código fuente está en https://github.com/andrewaliela/citra."
+        "body": "Para este proyecto, póngase en contacto conmigo en andrew@andrewaliela.com. El código fuente está en https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Datos personales en el sitio del fundador",
@@ -129,7 +129,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Kontakt",
-        "body": "Für dieses Projekt kontaktieren Sie Andrew Aliela unter andrew@andrewaliela.com. Der Quellcode liegt unter https://github.com/andrewaliela/citra."
+        "body": "Für dieses Projekt kontaktieren Sie mich unter andrew@andrewaliela.com. Der Quellcode liegt unter https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Personenbezogene Daten auf der Gruenderseite",
@@ -155,7 +155,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "連絡先",
-        "body": "このプロジェクトについては andrew@andrewaliela.com で Andrew Aliela にご連絡ください。ソースコードは https://github.com/andrewaliela/citra にあります。"
+        "body": "このプロジェクトについては andrew@andrewaliela.com で私にご連絡ください。ソースコードは https://github.com/andrewaliela/citra にあります。"
       },
       {
         "heading": "創業者サイトの個人データ",
@@ -181,7 +181,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       },
       {
         "heading": "Contacto",
-        "body": "Para este projeto, contacte Andrew Aliela em andrew@andrewaliela.com. O código-fonte está em https://github.com/andrewaliela/citra."
+        "body": "Para este projeto, contacte-me em andrew@andrewaliela.com. O código-fonte está em https://github.com/andrewaliela/citra."
       },
       {
         "heading": "Dados pessoais no site do fundador",

@@ -19,6 +19,7 @@ const banned = [
   { pattern: /\bTODO\b|\bFIXME\b/, label: "agent instruction" },
   { pattern: /company secret|internal only|staff only|for internal use|do not publish this/i, label: "company-secrets statement" },
   { pattern: /\bmetrics\.[a-z0-9-]+\.[a-z]/i, label: "tracking endpoint" },
+  { pattern: /written by Andrew Aliela|by Andrew Aliela|agentic workflow/i, label: "AI-workflow/provenance public voice" },
 ];
 
 const skip = /node_modules|\/dist\/|\.git|legacy|legal-copy|zdr-copy|\/server(\/|$)/i;
@@ -37,6 +38,8 @@ function walk(dir, files) {
 
 const files = [];
 for (const root of roots) walk(join(ROOT, root), files);
+const readme = join(ROOT, "README.md");
+if (statSync(readme).isFile()) files.push(readme);
 
 let failures = 0;
 for (const file of files) {

@@ -263,7 +263,7 @@ const en: Dictionary = {
   ctaBody: "The repo contains build instructions, operating scope and the shell command reference in the README.",
   ctaPrimary: "View the source",
   ctaSecondary: "Shell command reference",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Not affiliated with the Citra emulator. The similar name is coincidental."
 };
@@ -436,7 +436,7 @@ const sw: Dictionary = {
   ctaBody: "Hazina ina maelekezo ya kujenga, wigo wa uendeshaji na marejeleo ya amri za shell kwenye README.",
   ctaPrimary: "Tazama chanzo",
   ctaSecondary: "Marejeleo ya amri za ganda",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Hauhusiani na emulator ya Citra. Kufanana kwa jina ni bahati mbaya."
 };
@@ -609,7 +609,7 @@ const fr: Dictionary = {
   ctaBody: "Le dépôt contient les instructions de compilation, le périmètre de fonctionnement et la référence des commandes du shell dans le README.",
   ctaPrimary: "Voir le code source",
   ctaSecondary: "Référence des commandes",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Non affilié à l'émulateur Citra. La ressemblance des noms est fortuite."
 };
@@ -782,7 +782,7 @@ const es: Dictionary = {
   ctaBody: "El repositorio contiene instrucciones de compilación, alcance de funcionamiento y la referencia de comandos del shell en el README.",
   ctaPrimary: "Ver el código fuente",
   ctaSecondary: "Referencia de comandos",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "No está afiliado al emulador Citra. La similitud del nombre es casual."
 };
@@ -955,7 +955,7 @@ const de: Dictionary = {
   ctaBody: "Das Repository enthält Bauanleitungen, Betriebsumfang und die Shell-Befehlsreferenz im README.",
   ctaPrimary: "Quellcode ansehen",
   ctaSecondary: "Shell-Befehlsreferenz",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Nicht mit dem Citra-Emulator verbunden. Die Namensähnlichkeit ist zufällig."
 };
@@ -1128,7 +1128,7 @@ const ja: Dictionary = {
   ctaBody: "リポジトリにはビルド手順、動作範囲、シェルコマンドのリファレンスが README にあります。",
   ctaPrimary: "ソースを見る",
   ctaSecondary: "シェルコマンド一覧",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Citraエミュレータとは無関係です。名前の類似は偶然です。"
 };
@@ -1301,7 +1301,7 @@ const pt: Dictionary = {
   ctaBody: "O repositório contém instruções de compilação, âmbito de funcionamento e a referência de comandos da shell no README.",
   ctaPrimary: "Ver o código-fonte",
   ctaSecondary: "Referência de comandos",
-  footerLeft: "$ CitraOs - by Andrew Aliela",
+  footerLeft: "$ CitraOs - I built this",
   footerRight: "MIT · c++17 · x86 asm · i686",
   disclaimer: "Não é afiliado ao emulador Citra. A semelhança de nome é coincidência."
 };
